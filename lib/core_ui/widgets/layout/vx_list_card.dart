@@ -1,0 +1,69 @@
+import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart' show None, Option;
+import 'package:voxo/core_ui/core_ui.dart';
+
+class VxListCard extends StatelessWidget {
+  const VxListCard({
+    required this.title,
+    this.subtitle = const None(),
+    this.leading = const None(),
+    this.trailing = const None(),
+    this.bottom = const None(),
+    this.onTap = const None(),
+    super.key,
+  });
+
+  final String title;
+  final Option<String> subtitle;
+  final Option<Widget> leading;
+  final Option<Widget> trailing;
+  final Option<Widget> bottom;
+  final Option<VoidCallback> onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: VxColors.surface,
+    shape: const RoundedRectangleBorder(
+      borderRadius: VxRadius.card,
+      side: BorderSide(color: VxColors.line),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap.toNullable(),
+      child: Padding(
+        padding: const EdgeInsets.all(VxSpacing.fieldGap),
+        child: Row(
+          children: <Widget>[
+            ...leading.match(
+              () => const <Widget>[],
+              (Widget leading) => <Widget>[leading, const SizedBox(width: VxSpacing.fieldGap)],
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(title, style: VxTextStyles.itemTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ...subtitle.match(
+                    () => const <Widget>[],
+                    (String subtitle) => <Widget>[
+                      const SizedBox(height: 2),
+                      Text(subtitle, style: VxTextStyles.detail, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ],
+                  ),
+                  ...bottom.match(
+                    () => const <Widget>[],
+                    (Widget bottom) => <Widget>[const SizedBox(height: VxSpacing.small), bottom],
+                  ),
+                ],
+              ),
+            ),
+            ...trailing.match(
+              () => const <Widget>[],
+              (Widget trailing) => <Widget>[const SizedBox(width: VxSpacing.small), trailing],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}

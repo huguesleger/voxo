@@ -1,0 +1,24 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:voxo/core/router/route_paths.dart';
+import 'package:voxo/features/account/presentation/account_screen.dart';
+import 'package:voxo/features/account/presentation/bloc/account_cubit.dart';
+import 'package:voxo/features/auth/presentation/auth_screen.dart';
+import 'package:voxo/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:voxo/features/auth/presentation/bloc/auth_mode.dart';
+import 'package:voxo/features/auth/presentation/bloc/forgot_password_cubit.dart';
+import 'package:voxo/features/auth/presentation/forgot_password_screen.dart';
+import 'package:voxo/features/classes/presentation/classes_screen.dart';
+import 'package:voxo/features/gallery/presentation/gallery_screen.dart';
+import 'package:voxo/features/session/presentation/launch_screen.dart';
+import 'package:voxo/features/welcome/presentation/welcome_screen.dart';
+
+part 'routes.g.dart';
+part 'package:voxo/features/account/presentation/account_page_route.dart';
+part 'package:voxo/features/auth/presentation/auth_page_route.dart';
+part 'package:voxo/features/auth/presentation/forgot_password_page_route.dart';
+part 'package:voxo/features/classes/presentation/classes_page_route.dart';
+part 'package:voxo/features/gallery/presentation/gallery_page_route.dart';
+part 'package:voxo/features/session/presentation/launch_page_route.dart';
+part 'package:voxo/features/welcome/presentation/welcome_page_route.dart';

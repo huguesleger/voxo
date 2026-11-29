@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:voxo/core/i18n/translations.g.dart';
+import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/gallery/presentation/widgets/gallery_section.dart';
+
+class GalleryFeedbackSection extends StatelessWidget {
+  const GalleryFeedbackSection({super.key});
+
+  @override
+  Widget build(BuildContext context) => GallerySection(
+    title: t.gallery.feedback,
+    children: <Widget>[
+      VxMessageView(
+        title: Some(t.gallery.emptyTitle),
+        message: t.gallery.emptyMessage,
+        icon: const Some(VxIcons.classes),
+        action: Some(VxMessageAction(label: t.gallery.emptyAction, onPressed: () {})),
+      ),
+      const SizedBox(height: VxSpacing.tapTarget, child: VxLoader()),
+      VxSkeletonizer(
+        child: VxListCard(
+          title: t.gallery.studentDone,
+          subtitle: Some(t.gallery.studentDoneText),
+          leading: const Some(VxAvatar(initials: 'IB')),
+        ),
+      ),
+    ],
+  );
+}

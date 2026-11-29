@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:voxo/core/i18n/translations.g.dart';
+import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/gallery/presentation/widgets/gallery_section.dart';
+
+class GalleryDictationSection extends StatelessWidget {
+  const GalleryDictationSection({super.key});
+
+  @override
+  Widget build(BuildContext context) => GallerySection(
+    title: t.gallery.dictation,
+    children: <Widget>[
+      VxHighlightCard(
+        child: Column(
+          children: <Widget>[
+            VxTranscriptCard(
+              label: t.gallery.live,
+              counter: t.gallery.count,
+              confirmedText: t.gallery.confirmed,
+              pendingText: t.gallery.pending,
+            ),
+            const SizedBox(height: VxSpacing.large),
+            const VxWaveform(active: true),
+            const SizedBox(height: VxSpacing.small),
+            Text(t.gallery.listening, style: VxTextStyles.chip.copyWith(color: VxColors.onBlue)),
+            const SizedBox(height: VxSpacing.large),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(
+                  child: VxControlButton(icon: VxIcons.restart, label: t.gallery.restart, onPressed: () {}),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: VxRecordButton(icon: VxIcons.pause, label: t.gallery.pause, onPressed: () {}),
+                ),
+                Expanded(
+                  child: VxControlButton(
+                    icon: VxIcons.check,
+                    label: t.gallery.finish,
+                    onPressed: () {},
+                    emphasized: true,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}

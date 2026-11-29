@@ -1,0 +1,218 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'routes.dart';
+
+// **************************************************************************
+// GoRouterGenerator
+// **************************************************************************
+
+List<RouteBase> get $appRoutes => [
+  $accountPageRoute,
+  $signInPageRoute,
+  $registerPageRoute,
+  $forgotPasswordPageRoute,
+  $classesPageRoute,
+  $galleryPageRoute,
+  $launchPageRoute,
+  $welcomePageRoute,
+];
+
+RouteBase get $accountPageRoute => GoRouteData.$route(
+  path: '/account',
+  hasOverriddenOnExit: false,
+  factory: $AccountPageRoute._fromState,
+);
+
+mixin $AccountPageRoute on GoRouteData {
+  static AccountPageRoute _fromState(GoRouterState state) => const AccountPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/account');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $signInPageRoute => GoRouteData.$route(
+  path: '/sign-in',
+  hasOverriddenOnExit: false,
+  factory: $SignInPageRoute._fromState,
+);
+
+mixin $SignInPageRoute on GoRouteData {
+  static SignInPageRoute _fromState(GoRouterState state) => const SignInPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/sign-in');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $registerPageRoute => GoRouteData.$route(
+  path: '/register',
+  hasOverriddenOnExit: false,
+  factory: $RegisterPageRoute._fromState,
+);
+
+mixin $RegisterPageRoute on GoRouteData {
+  static RegisterPageRoute _fromState(GoRouterState state) => const RegisterPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/register');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $forgotPasswordPageRoute => GoRouteData.$route(
+  path: '/forgot-password',
+  hasOverriddenOnExit: false,
+  factory: $ForgotPasswordPageRoute._fromState,
+);
+
+mixin $ForgotPasswordPageRoute on GoRouteData {
+  static ForgotPasswordPageRoute _fromState(GoRouterState state) => const ForgotPasswordPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/forgot-password');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $classesPageRoute => GoRouteData.$route(
+  path: '/classes',
+  hasOverriddenOnExit: false,
+  factory: $ClassesPageRoute._fromState,
+);
+
+mixin $ClassesPageRoute on GoRouteData {
+  static ClassesPageRoute _fromState(GoRouterState state) => const ClassesPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/classes');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $galleryPageRoute => GoRouteData.$route(
+  path: '/gallery',
+  hasOverriddenOnExit: false,
+  factory: $GalleryPageRoute._fromState,
+);
+
+mixin $GalleryPageRoute on GoRouteData {
+  static GalleryPageRoute _fromState(GoRouterState state) => const GalleryPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/gallery');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $launchPageRoute => GoRouteData.$route(
+  path: '/launch',
+  hasOverriddenOnExit: false,
+  factory: $LaunchPageRoute._fromState,
+);
+
+mixin $LaunchPageRoute on GoRouteData {
+  static LaunchPageRoute _fromState(GoRouterState state) => const LaunchPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/launch');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $welcomePageRoute => GoRouteData.$route(
+  path: '/',
+  hasOverriddenOnExit: false,
+  factory: $WelcomePageRoute._fromState,
+);
+
+mixin $WelcomePageRoute on GoRouteData {
+  static WelcomePageRoute _fromState(GoRouterState state) => const WelcomePageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}

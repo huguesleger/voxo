@@ -1,0 +1,1 @@
+enum VxLogoVariant { blue, white }

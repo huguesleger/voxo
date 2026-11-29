@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "526591091672",
+    "project_id": "voxo-appreciations",
+    "storage_bucket": "voxo-appreciations.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:526591091672:android:fd0b9338ff76a419d1c8ad",
+        "android_client_info": {
+          "package_name": "com.voxo.voxo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXBBLf7bRR--32GGX4Khfo91GYv3CObbc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

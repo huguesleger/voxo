@@ -1,0 +1,1 @@
+enum VxMessagePlacement { card, tab }

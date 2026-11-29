@@ -1,0 +1,43 @@
+{
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    }
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "voxo-appreciations",
+          "appId": "1:526591091672:android:fd0b9338ff76a419d1c8ad",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "voxo-appreciations",
+          "appId": "1:526591091672:ios:7af87adf8818c05dd1c8ad",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/core/firebase/firebase_options.dart": {
+          "projectId": "voxo-appreciations",
+          "configurations": {
+            "android": "1:526591091672:android:fd0b9338ff76a419d1c8ad",
+            "ios": "1:526591091672:ios:7af87adf8818c05dd1c8ad"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "europe-west9",
+    "rules": "firestore.rules"
+  }
+}

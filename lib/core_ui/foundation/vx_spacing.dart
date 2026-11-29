@@ -1,0 +1,19 @@
+abstract final class VxSpacing {
+  static const extraSmall = 4.0;
+  static const small = 8.0;
+  static const fieldGap = 12.0;
+  static const medium = 16.0;
+  static const pageGutter = 20.0;
+  static const large = 24.0;
+  static const extraLarge = 32.0;
+  static const buttonHeight = 54.0;
+  static const tapTarget = 44.0;
+  static const contentWidth = 480.0;
+  static const avatar = 38.0;
+  static const avatarLarge = 48.0;
+  static const badgeTile = 44.0;
+  static const statusIcon = 28.0;
+  static const progressHeight = 6.0;
+  static const recordButton = 76.0;
+  static const controlButton = 48.0;
+}

@@ -1,0 +1,121 @@
+rules_version = '2';
+
+// Voxo : chaque professeur ne lit et n'écrit que ses propres données, rangées sous teachers/{uid}.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(teacherId) {
+      return request.auth != null && request.auth.uid == teacherId;
+    }
+
+    function hasOnly(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function hasAll(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function isText(value, minimum, maximum) {
+      return value is string && value.size() >= minimum && value.size() <= maximum;
+    }
+
+    function isOptionalText(value, maximum) {
+      return value == null || isText(value, 0, maximum);
+    }
+
+    function isTimestamp(value) {
+      return value is timestamp;
+    }
+
+    function keepsCreatedAt() {
+      return request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function isPeriodId(value) {
+      return value in ['t1', 't2', 't3', 's1', 's2'];
+    }
+
+    function isTeacher() {
+      return hasOnly(['displayName', 'createdAt'])
+        && hasAll(['displayName', 'createdAt'])
+        && isText(request.resource.data.displayName, 0, 100)
+        && isTimestamp(request.resource.data.createdAt);
+    }
+
+    function isSchoolYear() {
+      let data = request.resource.data;
+      return hasOnly(['label', 'periodKind', 'characterLimit', 'activePeriod', 'createdAt'])
+        && hasAll(['label', 'periodKind', 'characterLimit', 'activePeriod', 'createdAt'])
+        && isText(data.label, 1, 20)
+        && data.periodKind in ['trimester', 'semester']
+        && (data.characterLimit == null
+          || (data.characterLimit is int && data.characterLimit >= 50 && data.characterLimit <= 2000))
+        && (data.periodKind == 'trimester'
+          ? data.activePeriod in ['t1', 't2', 't3']
+          : data.activePeriod in ['s1', 's2'])
+        && isTimestamp(data.createdAt);
+    }
+
+    function isSchoolClass() {
+      let data = request.resource.data;
+      return hasOnly(['name', 'subject', 'createdAt'])
+        && hasAll(['name', 'subject', 'createdAt'])
+        && isText(data.name, 1, 40)
+        && isOptionalText(data.subject, 60)
+        && isTimestamp(data.createdAt);
+    }
+
+    function isStudent() {
+      let data = request.resource.data;
+      return hasOnly(['lastName', 'firstName', 'archived', 'createdAt'])
+        && hasAll(['lastName', 'firstName', 'archived', 'createdAt'])
+        && isText(data.lastName, 1, 80)
+        && isText(data.firstName, 0, 80)
+        && data.archived is bool
+        && isTimestamp(data.createdAt);
+    }
+
+    function isAppreciation(teacherId, yearId, classId, appreciationId) {
+      let data = request.resource.data;
+      return hasOnly(['studentId', 'periodId', 'text', 'status', 'updatedAt'])
+        && hasAll(['studentId', 'periodId', 'text', 'status', 'updatedAt'])
+        && isText(data.studentId, 1, 128)
+        && isPeriodId(data.periodId)
+        && appreciationId == data.periodId + '_' + data.studentId
+        && exists(/databases/$(database)/documents/teachers/$(teacherId)/schoolYears/$(yearId)/classes/$(classId)/students/$(data.studentId))
+        && isText(data.text, 0, 3000)
+        && data.status in ['draft', 'done']
+        && data.updatedAt == request.time;
+    }
+
+    match /teachers/{teacherId} {
+      allow read, delete: if isOwner(teacherId);
+      allow create: if isOwner(teacherId) && isTeacher();
+      allow update: if isOwner(teacherId) && isTeacher() && keepsCreatedAt();
+
+      match /schoolYears/{yearId} {
+        allow read, delete: if isOwner(teacherId);
+        allow create: if isOwner(teacherId) && isSchoolYear();
+        allow update: if isOwner(teacherId) && isSchoolYear() && keepsCreatedAt()
+          && request.resource.data.periodKind == resource.data.periodKind;
+
+        match /classes/{classId} {
+          allow read, delete: if isOwner(teacherId);
+          allow create: if isOwner(teacherId) && isSchoolClass();
+          allow update: if isOwner(teacherId) && isSchoolClass() && keepsCreatedAt();
+
+          match /students/{studentId} {
+            allow read, delete: if isOwner(teacherId);
+            allow create: if isOwner(teacherId) && isStudent();
+            allow update: if isOwner(teacherId) && isStudent() && keepsCreatedAt();
+          }
+
+          match /appreciations/{appreciationId} {
+            allow read, delete: if isOwner(teacherId);
+            allow create, update: if isOwner(teacherId) && isAppreciation(teacherId, yearId, classId, appreciationId);
+          }
+        }
+      }
+    }
+  }
+}

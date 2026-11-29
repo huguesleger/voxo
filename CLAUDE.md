@@ -1,0 +1,62 @@
+# Voxo
+
+Les appréciations des bulletins à la voix : le professeur saisit une fois ses classes et ses élèves, dicte l'appréciation de chaque élève pour chaque période, puis exporte la classe en tableur (Excel, LibreOffice). Plan de construction : `docs/PLAN_DE_CONSTRUCTION.md`.
+
+Une seule app Flutter (iOS, Android), à la racine du dépôt (paquet `voxo`) :
+
+- `lib/core/` : fondations de l'app. `core.dart` réexporte `SafeCubit`, `AppFailure`, `UnknownFailure`, `withMinimalDelay` et `combineLatestEither` ; on y trouve aussi `router/`, `i18n/` et `presentation/`.
+- `lib/core_ui/` : design system (`Vx*`, `VxTheme`, jetons dans `foundation/`), importé d'un seul coup avec `package:voxo/core_ui/core_ui.dart`. Il n'importe jamais rien du reste de l'app : `test/core_ui/core_ui_boundaries_test.dart` le vérifie. Galerie de debug : appui long sur le logo de l'accueil.
+- `assets/fonts/` : police Inter (Regular, Medium, SemiBold, Bold). `assets/logo/` : logo Voxo en SVG, blanc (fichier fourni) et bleu (dérivé, lettres en `#2B3A8C`). Maquettes de référence : `design/maquettes/`.
+
+## Règles de code
+
+@coding_rules.md
+
+## Organisation de l'app
+
+- `lib/main.dart` appelle `configureDependencies()` (`lib/config/setup_get_it.dart`, instance `getIt`) puis lance `App` (`lib/app/app.dart`), qui crée le `SessionCubit` et le routeur.
+- Routes typées `go_router_builder` : `lib/core/router/routes.dart` déclare chaque `<feature>_page_route.dart` en `part`, `routes.g.dart` est généré. Les chemins sont dans `route_paths.dart`, la redirection selon la session dans `session_redirect.dart` (déconnecté : accueil et écrans de connexion ; connecté : `Mes classes`). La navigation passe par les classes de route (`const WelcomePageRoute().go(context)`).
+- Une fonctionnalité : `data/data_sources`, `data/mappers`, `data/repositories/<x>_repository_impl.dart` ; `domain/entities`, `domain/rules`, `domain/<x>_repository.dart`, `domain/<feature>_failure.dart` ; `presentation/bloc` (Cubit et état), `presentation/widgets`, `presentation/<feature>_screen.dart` et `<feature>_page_route.dart`.
+- Les textes d'un échec atteignant l'écran passent par `lib/core/presentation/failure_message.dart`.
+
+## Commandes
+
+Toujours passer par `fvm` (version de Flutter fixée dans `.fvmrc`). `fvm` est dans `~/.pub-cache/bin`.
+
+- Dépendances : `fvm flutter pub get` à la racine.
+- Analyse : `fvm flutter analyze` à la racine.
+- Formatage : `fvm dart format <chemins>` (largeur 120, fixée dans `analysis_options.yaml`).
+- Tests : `fvm flutter test` à la racine.
+- Code généré : `fvm dart run build_runner build` à la racine régénère les routes typées (`lib/core/router/routes.g.dart`) et les assets (`lib/core_ui/gen/assets.gen.dart`, `fonts.gen.dart`). Après ajout ou renommage d'un asset, le déclarer dans `pubspec.yaml` puis relancer cette commande. Ne jamais éditer un `*.g.dart` à la main.
+- Textes de l'app : un fichier `<namespace>_fr.i18n.json` par fonctionnalité (`lib/features/<feature>/`) ou dans `lib/core/presentation/`, sans tiret bas dans le nom du namespace. Après modification : `fvm dart run slang` à la racine pour régénérer `lib/core/i18n/translations*.g.dart`. Dans le code : `t.<namespace>.<clé>`.
+- Lancer l'app : configuration « Mobile (iOS / Android) » de `.vscode/launch.json`, ou `fvm flutter run --dart-define-from-file=config/app_check.json` à la racine.
+- Firebase : `firebase_core` est fixé à 5.0.0 et `firebase_app_check` à 0.5.0, comme dans Mijoo (les versions suivantes demandent un SDK iOS absent de CocoaPods). Le `Podfile` force iOS 15.0 sur tous les pods.
+
+## Firebase
+
+- Projet `voxo-appreciations` (« Voxo »), compte Firebase de l'utilisateur. Configuration générée par `flutterfire configure` : `lib/core/firebase/firebase_options.dart`, `android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`. Accès par `FirebaseConnection` (`lib/core/firebase/firebase_connection.dart`).
+- Authentification : e-mail et mot de passe (Firebase Auth), à activer dans la console (Authentication > Sign-in method), le CLI ne sait pas le faire.
+- App Check : fournisseur de débogage en debug avec le jeton partagé `APP_CHECK_DEBUG_TOKEN` de `config/app_check.json` (ignoré par git, modèle `config/app_check.example.json`), à enregistrer une fois dans la console App Check pour l'app iOS et l'app Android ; en release DeviceCheck et Play Integrity.
+- Base Firestore `(default)` à Paris (`europe-west9`). Modèle : `teachers/{uid}/schoolYears/{yearId}/classes/{classId}` avec les sous-collections `students` et `appreciations` (identifiant `{periodId}_{studentId}`), détaillé dans `docs/PLAN_DE_CONSTRUCTION.md` (section 5).
+- Règles Firestore : `firestore.rules`, chaque professeur n'accède qu'à `teachers/{son uid}` et ses sous-collections, champs validés strictement. Tests : `cd firestore-tests && npm install && npm run test:emulator`. Déploiement : `firebase deploy --only firestore:rules`, uniquement à la demande de l'utilisateur.
+- Émulateurs locaux : `firebase emulators:start --only auth,firestore --project demo-voxo` à la racine, puis `fvm flutter run --dart-define=FIREBASE_EMULATOR=true`. Les comptes de test se créent sur l'émulateur, jamais sur le projet réel.
+
+## Règles produit
+
+- Les élèves et les classes se saisissent une seule fois et restent d'une période à l'autre.
+- Aucun enregistrement audio n'est conservé ni réécouté : seul le texte de l'appréciation est enregistré (décision du 29 novembre 2026, le lecteur audio de la maquette Relecture est retiré).
+- Ne jamais envoyer le nom d'un élève à un service d'IA ni l'écrire dans les journaux (données de mineurs).
+- Isoler les données par professeur.
+- Rédiger la documentation produit en français.
+
+## Vérification
+
+Après l'analyse et les tests, vérifier les parcours modifiés sur le simulateur iOS uniquement : jamais sur l'émulateur Android, que l'utilisateur teste lui-même.
+
+- Lancer l'app avec `fvm flutter run -d <simulateur> --debug --no-resident` (`flutter build ios --simulator` échoue sur les architectures du framework Flutter).
+- Le simulateur n'accepte pas la saisie de texte envoyée depuis le Mac : un parcours qui demande de taper (connexion, dictée corrigée au clavier) se vérifie par des tests de widgets, et l'utilisateur le teste lui-même.
+- Indiquer à la fin ce qui reste à vérifier sur Android et sur un vrai appareil.
+
+## Git
+
+Ne jamais commit, ni proposer de commit : l'utilisateur commit lui-même.
