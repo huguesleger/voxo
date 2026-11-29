@@ -6,6 +6,7 @@ import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
+import 'package:voxo/features/students/presentation/widgets/students_accommodation_tags.dart';
 import 'package:voxo/features/students/presentation/widgets/student_sheet.dart';
 import 'package:voxo/features/students/presentation/widgets/student_sheet_result.dart';
 
@@ -31,8 +32,17 @@ class StudentsStudentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => VxListCard(
     title: studentFullName(student),
+    subtitle: Option<String>.of(
+      student.accommodations.join(' · '),
+    ).filter((String accommodations) => accommodations.isNotEmpty),
     leading: Some(VxAvatar(initials: studentInitials(student), tone: student.archived ? VxTone.neutral : VxTone.mint)),
-    trailing: student.archived ? Some(VxTag(label: t.students.departedTag, tone: VxTone.neutral)) : const None(),
+    trailing: student.archived
+        ? Some(VxTag(label: t.students.departedTag, tone: VxTone.neutral))
+        : Option<List<String>>.of(
+                accommodationCodes(student.accommodations),
+              )
+              .filter((List<String> codes) => codes.isNotEmpty)
+              .map((List<String> codes) => StudentsAccommodationTags(codes: codes)),
     onTap: Some(() => _edit(context)),
   );
 }

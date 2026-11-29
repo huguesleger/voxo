@@ -15,11 +15,13 @@
   "departed": "Ont quitté la classe",
   "departedTag": "Parti",
   "emptyTitle": "Aucun élève dans cette classe",
-  "emptyMessage": "Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.",
+  "emptyMessage": "Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.",
   "noMatch": "Aucun élève ne correspond à « {query} ».",
   "missingTitle": "Classe introuvable",
   "missingMessage": "Cette classe n’existe plus.",
   "boneName": "Prénom Nom",
   "unavailable": "Vos élèves ne sont pas disponibles sur cette version de Voxo.",
-  "accessDenied": "Accès refusé à vos élèves. Reconnectez-vous puis réessayez."
+  "accessDenied": "Accès refusé à vos élèves. Reconnectez-vous puis réessayez.",
+  "accommodations": "Aménagements (facultatif)",
+  "accommodationsHint": "PAP, PPS avec AESH…"
 }

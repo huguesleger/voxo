@@ -46,6 +46,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$classes$fr classes = Translations$classes$fr.internal(_root);
 	late final Translations$failures$fr failures = Translations$failures$fr.internal(_root);
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
+	late final Translations$rosterImport$fr rosterImport = Translations$rosterImport$fr.internal(_root);
 	late final Translations$schoolYears$fr schoolYears = Translations$schoolYears$fr.internal(_root);
 	late final Translations$students$fr students = Translations$students$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
@@ -453,6 +454,63 @@ class Translations$gallery$fr {
 	String get settings => 'Réglages';
 }
 
+// Path: rosterImport
+class Translations$rosterImport$fr {
+	Translations$rosterImport$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Importer une liste'
+	String get title => 'Importer une liste';
+
+	/// fr: 'Choisir le fichier CSV'
+	String get pickFile => 'Choisir le fichier CSV';
+
+	/// fr: 'Export de la liste de la classe depuis Pronote'
+	String get pickFileDetail => 'Export de la liste de la classe depuis Pronote';
+
+	/// fr: 'Voxo garde seulement le nom des élèves et leurs aménagements (PAP, PPS…). Les autres colonnes, comme les dates de naissance ou les adresses e-mail, ne sont pas enregistrées.'
+	String get howTo => 'Voxo garde seulement le nom des élèves et leurs aménagements (PAP, PPS…). Les autres colonnes, comme les dates de naissance ou les adresses e-mail, ne sont pas enregistrées.';
+
+	/// fr: 'Aucun nouvel élève à ajouter'
+	String get summaryZero => 'Aucun nouvel élève à ajouter';
+
+	/// fr: '1 nouvel élève'
+	String get summarySingle => '1 nouvel élève';
+
+	/// fr: '{count} nouveaux élèves'
+	String summarySeveral({required Object count}) => '${count} nouveaux élèves';
+
+	/// fr: '{count} déjà dans la classe, ignorés'
+	String duplicates({required Object count}) => '${count} déjà dans la classe, ignorés';
+
+	/// fr: 'Déjà là'
+	String get duplicateTag => 'Déjà là';
+
+	/// fr: 'Ajouter 1 élève'
+	String get confirmSingle => 'Ajouter 1 élève';
+
+	/// fr: 'Ajouter {count} élèves'
+	String confirmSeveral({required Object count}) => 'Ajouter ${count} élèves';
+
+	/// fr: 'Choisir un autre fichier'
+	String get restart => 'Choisir un autre fichier';
+
+	/// fr: 'Choisissez un fichier .csv : exportez la liste de la classe depuis Pronote au format CSV.'
+	String get unsupportedFormat => 'Choisissez un fichier .csv : exportez la liste de la classe depuis Pronote au format CSV.';
+
+	/// fr: 'Le fichier n’a pas pu être lu. Exportez à nouveau la liste en CSV puis réessayez.'
+	String get unreadable => 'Le fichier n’a pas pu être lu. Exportez à nouveau la liste en CSV puis réessayez.';
+
+	/// fr: 'Aucun élève n’a été trouvé dans ce fichier.'
+	String get empty => 'Aucun élève n’a été trouvé dans ce fichier.';
+
+	/// fr: 'La colonne « Élèves » est introuvable : ce fichier ne ressemble pas à un export Pronote de la liste de la classe.'
+	String get nameColumnMissing => 'La colonne « Élèves » est introuvable : ce fichier ne ressemble pas à un export Pronote de la liste de la classe.';
+}
+
 // Path: schoolYears
 class Translations$schoolYears$fr {
 	Translations$schoolYears$fr.internal(this._root);
@@ -581,8 +639,8 @@ class Translations$students$fr {
 	/// fr: 'Aucun élève dans cette classe'
 	String get emptyTitle => 'Aucun élève dans cette classe';
 
-	/// fr: 'Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.'
-	String get emptyMessage => 'Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.';
+	/// fr: 'Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.'
+	String get emptyMessage => 'Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.';
 
 	/// fr: 'Aucun élève ne correspond à « {query} ».'
 	String noMatch({required Object query}) => 'Aucun élève ne correspond à « ${query} ».';
@@ -601,6 +659,12 @@ class Translations$students$fr {
 
 	/// fr: 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.'
 	String get accessDenied => 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.';
+
+	/// fr: 'Aménagements (facultatif)'
+	String get accommodations => 'Aménagements (facultatif)';
+
+	/// fr: 'PAP, PPS avec AESH…'
+	String get accommodationsHint => 'PAP, PPS avec AESH…';
 }
 
 // Path: welcome
@@ -757,6 +821,22 @@ extension on Translations {
 			'gallery.classes' => 'Classes',
 			'gallery.exports' => 'Exporter',
 			'gallery.settings' => 'Réglages',
+			'rosterImport.title' => 'Importer une liste',
+			'rosterImport.pickFile' => 'Choisir le fichier CSV',
+			'rosterImport.pickFileDetail' => 'Export de la liste de la classe depuis Pronote',
+			'rosterImport.howTo' => 'Voxo garde seulement le nom des élèves et leurs aménagements (PAP, PPS…). Les autres colonnes, comme les dates de naissance ou les adresses e-mail, ne sont pas enregistrées.',
+			'rosterImport.summaryZero' => 'Aucun nouvel élève à ajouter',
+			'rosterImport.summarySingle' => '1 nouvel élève',
+			'rosterImport.summarySeveral' => ({required Object count}) => '${count} nouveaux élèves',
+			'rosterImport.duplicates' => ({required Object count}) => '${count} déjà dans la classe, ignorés',
+			'rosterImport.duplicateTag' => 'Déjà là',
+			'rosterImport.confirmSingle' => 'Ajouter 1 élève',
+			'rosterImport.confirmSeveral' => ({required Object count}) => 'Ajouter ${count} élèves',
+			'rosterImport.restart' => 'Choisir un autre fichier',
+			'rosterImport.unsupportedFormat' => 'Choisissez un fichier .csv : exportez la liste de la classe depuis Pronote au format CSV.',
+			'rosterImport.unreadable' => 'Le fichier n’a pas pu être lu. Exportez à nouveau la liste en CSV puis réessayez.',
+			'rosterImport.empty' => 'Aucun élève n’a été trouvé dans ce fichier.',
+			'rosterImport.nameColumnMissing' => 'La colonne « Élèves » est introuvable : ce fichier ne ressemble pas à un export Pronote de la liste de la classe.',
 			'schoolYears.title' => 'Votre année scolaire',
 			'schoolYears.subtitle' => 'Vos classes et vos élèves seront rangés dans cette année, d’une période à l’autre.',
 			'schoolYears.label' => 'Année scolaire',
@@ -794,13 +874,15 @@ extension on Translations {
 			'students.departed' => 'Ont quitté la classe',
 			'students.departedTag' => 'Parti',
 			'students.emptyTitle' => 'Aucun élève dans cette classe',
-			'students.emptyMessage' => 'Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.',
+			'students.emptyMessage' => 'Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.',
 			'students.noMatch' => ({required Object query}) => 'Aucun élève ne correspond à « ${query} ».',
 			'students.missingTitle' => 'Classe introuvable',
 			'students.missingMessage' => 'Cette classe n’existe plus.',
 			'students.boneName' => 'Prénom Nom',
 			'students.unavailable' => 'Vos élèves ne sont pas disponibles sur cette version de Voxo.',
 			'students.accessDenied' => 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.',
+			'students.accommodations' => 'Aménagements (facultatif)',
+			'students.accommodationsHint' => 'PAP, PPS avec AESH…',
 			'welcome.appName' => 'Voxo',
 			'welcome.tagline' => 'Les appréciations des bulletins à la voix.',
 			'welcome.title' => 'Vos appréciations,\nà voix haute.',

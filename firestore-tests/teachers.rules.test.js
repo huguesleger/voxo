@@ -121,6 +121,14 @@ describe('classes and students', () => {
     await assertFails(setDoc(doc(firestore, 'teachers/claire/schoolYears/y2026/classes/c'), schoolClass({ name: '' })));
   });
 
+  test('accepts a short list of accommodations', async () => {
+    const firestore = await seedClass('claire');
+    const ref = doc(firestore, `${classPath('claire')}/students/x`);
+    await assertSucceeds(setDoc(ref, student({ accommodations: ['PAP', 'PPS avec AESH'] })));
+    await assertFails(setDoc(ref, student({ accommodations: 'PAP' })));
+    await assertFails(setDoc(ref, student({ accommodations: Array(11).fill('PAP') })));
+  });
+
   test('keeps the creation date', async () => {
     const firestore = await seedClass('claire');
     await assertSucceeds(updateDoc(doc(firestore, `${classPath('claire')}/students/lea`), { archived: true }));

@@ -6,6 +6,9 @@ import 'package:voxo/features/auth/domain/auth_repository.dart';
 import 'package:voxo/features/classes/data/data_sources/firestore_classes_data_source.dart';
 import 'package:voxo/features/classes/data/repositories/classes_repository_impl.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
+import 'package:voxo/features/roster_import/data/data_sources/roster_file_data_source.dart';
+import 'package:voxo/features/roster_import/data/repositories/roster_repository_impl.dart';
+import 'package:voxo/features/roster_import/domain/roster_repository.dart';
 import 'package:voxo/features/school_years/data/data_sources/firestore_school_year_data_source.dart';
 import 'package:voxo/features/school_years/data/repositories/school_year_repository_impl.dart';
 import 'package:voxo/features/school_years/domain/school_year_repository.dart';
@@ -24,4 +27,6 @@ void configureDependencies() => getIt
   ..registerLazySingleton<FirestoreClassesDataSource>(() => FirestoreClassesDataSource(getIt.get()))
   ..registerLazySingleton<ClassesRepository>(() => ClassesRepositoryImpl(getIt.get()))
   ..registerLazySingleton<FirestoreStudentsDataSource>(() => FirestoreStudentsDataSource(getIt.get()))
-  ..registerLazySingleton<StudentsRepository>(() => StudentsRepositoryImpl(getIt.get()));
+  ..registerLazySingleton<StudentsRepository>(() => StudentsRepositoryImpl(getIt.get()))
+  ..registerLazySingleton<RosterFileDataSource>(RosterFileDataSource.new)
+  ..registerLazySingleton<RosterRepository>(() => RosterRepositoryImpl(getIt.get()));

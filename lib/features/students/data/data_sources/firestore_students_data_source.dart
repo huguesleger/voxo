@@ -14,6 +14,8 @@ typedef ClassPath = ({String teacherId, String yearId, String classId});
 final class FirestoreStudentsDataSource {
   FirestoreStudentsDataSource(this._connection);
 
+  static const int _batchSize = 400;
+
   final FirebaseConnection _connection;
 
   Stream<Either<AppFailure, List<StudentSnapshot>>> watchStudents(ClassPath path) => _connection.isConfigured
@@ -48,6 +50,23 @@ final class FirestoreStudentsDataSource {
           firestore,
           path,
         ).add(<String, Object?>{...data, 'archived': false, 'createdAt': FieldValue.serverTimestamp()});
+        return unit;
+      });
+
+  TaskEither<AppFailure, Unit> addStudents(ClassPath path, List<StudentData> students) =>
+      _perform((FirebaseFirestore firestore) async {
+        final CollectionReference<StudentData> collection = _students(firestore, path);
+        for (int start = 0; start < students.length; start += _batchSize) {
+          final WriteBatch batch = firestore.batch();
+          for (final StudentData data in students.skip(start).take(_batchSize)) {
+            batch.set(collection.doc(), <String, Object?>{
+              ...data,
+              'archived': false,
+              'createdAt': FieldValue.serverTimestamp(),
+            });
+          }
+          await batch.commit();
+        }
         return unit;
       });
 

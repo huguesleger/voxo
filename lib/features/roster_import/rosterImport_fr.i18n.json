@@ -1,0 +1,18 @@
+{
+  "title": "Importer une liste",
+  "pickFile": "Choisir le fichier CSV",
+  "pickFileDetail": "Export de la liste de la classe depuis Pronote",
+  "howTo": "Voxo garde seulement le nom des élèves et leurs aménagements (PAP, PPS…). Les autres colonnes, comme les dates de naissance ou les adresses e-mail, ne sont pas enregistrées.",
+  "summaryZero": "Aucun nouvel élève à ajouter",
+  "summarySingle": "1 nouvel élève",
+  "summarySeveral": "{count} nouveaux élèves",
+  "duplicates": "{count} déjà dans la classe, ignorés",
+  "duplicateTag": "Déjà là",
+  "confirmSingle": "Ajouter 1 élève",
+  "confirmSeveral": "Ajouter {count} élèves",
+  "restart": "Choisir un autre fichier",
+  "unsupportedFormat": "Choisissez un fichier .csv : exportez la liste de la classe depuis Pronote au format CSV.",
+  "unreadable": "Le fichier n’a pas pu être lu. Exportez à nouveau la liste en CSV puis réessayez.",
+  "empty": "Aucun élève n’a été trouvé dans ce fichier.",
+  "nameColumnMissing": "La colonne « Élèves » est introuvable : ce fichier ne ressemble pas à un export Pronote de la liste de la classe."
+}

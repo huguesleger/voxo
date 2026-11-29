@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
+import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
@@ -12,9 +13,10 @@ import 'package:voxo/features/students/presentation/widgets/students_departed.da
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
 
 class StudentsContent extends StatelessWidget {
-  const StudentsContent({required this.loaded, super.key});
+  const StudentsContent({required this.loaded, required this.target, super.key});
 
   final StudentsLoaded loaded;
+  final RosterImportPageRoute target;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +36,7 @@ class StudentsContent extends StatelessWidget {
             icon: const Some(VxIcons.classes),
             title: Some(t.students.emptyTitle),
             message: t.students.emptyMessage,
+            action: Some(VxMessageAction(label: t.rosterImport.title, onPressed: () => target.push<void>(context))),
           )
         else ...<Widget>[
           VxSearchField(hint: t.students.search, onChanged: Some(context.read<StudentsCubit>().search)),

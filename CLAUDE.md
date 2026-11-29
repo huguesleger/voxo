@@ -41,11 +41,19 @@ Toujours passer par `fvm` (version de Flutter fixée dans `.fvmrc`). `fvm` est d
 - Règles Firestore : `firestore.rules`, chaque professeur n'accède qu'à `teachers/{son uid}` et ses sous-collections, champs validés strictement. Tests : `cd firestore-tests && npm install && npm run test:emulator`. Déploiement : `firebase deploy --only firestore:rules`, uniquement à la demande de l'utilisateur.
 - Émulateurs locaux : `firebase emulators:start --only auth,firestore --project demo-voxo` à la racine, puis `fvm flutter run --dart-define=FIREBASE_EMULATOR=true`. Les comptes de test se créent sur l'émulateur, jamais sur le projet réel.
 
+## Import des listes d'élèves
+
+- `lib/features/roster_import/` : uniquement le CSV exporté par Pronote (liste de la classe), choisi par `file_picker`. Lecture par le paquet `csv` (`data/readers/csv_reader.dart`, UTF-8 avec BOM ou Windows-1252, séparateur détecté).
+- `roster_rules.dart` garde seulement deux colonnes : « Élèves » (« NOM Prénom », les mots en majuscules forment le nom) et la colonne sans titre, qui contient les aménagements (« PAP, PAP », « PPS avec AESH, PPS »…), nettoyés par `parseAccommodations` (`students/domain/rules/student_rules.dart`). Toutes les autres colonnes (date de naissance, e-mail, options, régime…) sont ignorées et jamais enregistrées. Les élèves déjà dans la classe (même nom et prénom, sans accents ni casse) sont écartés.
+- Tests sur un faux export de même structure (`test/features/roster_import/pronote_fixture.dart`) : ne jamais copier un vrai export dans le dépôt.
+- Les paquets `archive` et `xml` restent pour écrire les fichiers `.xlsx` et `.ods` de l'export (étape 10) : `excel` et `spreadsheet_decoder` exigent `archive` 3, incompatible avec `flutter_gen`.
+
 ## Règles produit
 
 - Les élèves et les classes se saisissent une seule fois et restent d'une période à l'autre.
 - Aucun enregistrement audio n'est conservé ni réécouté : seul le texte de l'appréciation est enregistré (décision du 29 novembre 2026, le lecteur audio de la maquette Relecture est retiré).
 - Ne jamais envoyer le nom d'un élève à un service d'IA ni l'écrire dans les journaux (données de mineurs).
+- Les aménagements (PAP, PPS, AESH…) sont des données sensibles liées à la santé : ils ne quittent jamais l'app vers une IA ni les journaux, et l'export des appréciations ne les inclut pas sans demande explicite.
 - Isoler les données par professeur.
 - Rédiger la documentation produit en français.
 

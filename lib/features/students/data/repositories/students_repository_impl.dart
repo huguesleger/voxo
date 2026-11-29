@@ -38,6 +38,14 @@ final class StudentsRepositoryImpl implements StudentsRepository {
   ) => _source.addStudent(_path(teacher, year, schoolClass), studentDraftToFirestore(draft));
 
   @override
+  TaskEither<AppFailure, Unit> addStudents(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+    List<StudentDraft> drafts,
+  ) => _source.addStudents(_path(teacher, year, schoolClass), drafts.map(studentDraftToFirestore).toList());
+
+  @override
   TaskEither<AppFailure, Unit> updateStudent(
     AccountId teacher,
     SchoolYearId year,

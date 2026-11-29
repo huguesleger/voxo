@@ -20,10 +20,18 @@ class StudentSheet extends StatefulWidget {
 class _StudentSheetState extends State<StudentSheet> {
   late String _lastName = widget.student.match(() => '', (Student student) => student.lastName);
   late String _firstName = widget.student.match(() => '', (Student student) => student.firstName);
+  late String _accommodations = widget.student.match(
+    () => '',
+    (Student student) => student.accommodations.join(', '),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final Option<StudentDraft> draft = studentDraft(_lastName, _firstName);
+    final Option<StudentDraft> draft = studentDraft(
+      _lastName,
+      _firstName,
+      accommodations: parseAccommodations(_accommodations),
+    );
     return VxBottomSheet(
       title: widget.student.match(() => t.students.add, (_) => t.students.edit),
       child: Column(
@@ -46,6 +54,15 @@ class _StudentSheetState extends State<StudentSheet> {
             autocorrect: false,
             textCapitalization: TextCapitalization.words,
             onChanged: Some((String value) => setState(() => _firstName = value)),
+          ),
+          const SizedBox(height: VxSpacing.fieldGap),
+          VxTextField(
+            label: t.students.accommodations,
+            hint: Some(t.students.accommodationsHint),
+            initialValue: _accommodations,
+            autocorrect: false,
+            textCapitalization: TextCapitalization.characters,
+            onChanged: Some((String value) => setState(() => _accommodations = value)),
           ),
           const SizedBox(height: VxSpacing.large),
           FilledButton(

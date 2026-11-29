@@ -29,4 +29,6 @@ abstract final class VxIcons {
   static const IconData lock = LucideIcons.lock;
   static const IconData calendar = LucideIcons.calendar;
   static const IconData add = LucideIcons.plus;
+  static const IconData importList = LucideIcons.fileUp;
+  static const IconData paste = LucideIcons.clipboardPaste;
 }

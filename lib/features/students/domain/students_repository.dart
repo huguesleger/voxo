@@ -14,6 +14,12 @@ abstract interface class StudentsRepository {
     ClassId schoolClass,
     StudentDraft draft,
   );
+  TaskEither<AppFailure, Unit> addStudents(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+    List<StudentDraft> drafts,
+  );
   TaskEither<AppFailure, Unit> updateStudent(
     AccountId teacher,
     SchoolYearId year,

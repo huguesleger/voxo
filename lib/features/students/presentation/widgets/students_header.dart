@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
+import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 
 class StudentsHeader extends StatelessWidget {
-  const StudentsHeader({required this.loaded, super.key});
+  const StudentsHeader({required this.loaded, required this.target, super.key});
 
   final Option<StudentsLoaded> loaded;
+  final RosterImportPageRoute target;
 
   String _count(int count) => switch (count) {
     0 => t.students.zero,
@@ -21,5 +23,17 @@ class StudentsHeader extends StatelessWidget {
     title: loaded.match(() => '', (StudentsLoaded loaded) => loaded.schoolClass.name),
     subtitle: loaded.map((StudentsLoaded loaded) => _count(presentStudents(loaded.students).length)),
     onBack: Some(() => Navigator.of(context).maybePop()),
+    actions: <Widget>[
+      ...loaded.match(
+        () => const <Widget>[],
+        (_) => <Widget>[
+          VxRoundIconButton(
+            icon: VxIcons.importList,
+            tooltip: Some(t.rosterImport.title),
+            onPressed: () => target.push<void>(context),
+          ),
+        ],
+      ),
+    ],
   );
 }

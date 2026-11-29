@@ -67,10 +67,11 @@ service cloud.firestore {
 
     function isStudent() {
       let data = request.resource.data;
-      return hasOnly(['lastName', 'firstName', 'archived', 'createdAt'])
+      return hasOnly(['lastName', 'firstName', 'accommodations', 'archived', 'createdAt'])
         && hasAll(['lastName', 'firstName', 'archived', 'createdAt'])
         && isText(data.lastName, 1, 80)
         && isText(data.firstName, 0, 80)
+        && (!('accommodations' in data) || (data.accommodations is list && data.accommodations.size() <= 10))
         && data.archived is bool
         && isTimestamp(data.createdAt);
     }

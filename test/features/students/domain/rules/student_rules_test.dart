@@ -39,4 +39,18 @@ void main() {
     final StudentDraft draft = studentDraft(' Martin ', ' Léa ').getOrElse(() => throw StateError('none'));
     expect((draft.lastName, draft.firstName), ('Martin', 'Léa'));
   });
+
+  test('cleans the accommodations of a Pronote cell', () {
+    expect(parseAccommodations('PAP, PAP'), <String>['PAP']);
+    expect(parseAccommodations('PPS avec AESH, PPS'), <String>['PPS avec AESH']);
+    expect(parseAccommodations('PAP (Troubles spécifiques du langage écrit), PAP'), <String>[
+      'PAP (Troubles spécifiques du langage écrit)',
+    ]);
+    expect(parseAccommodations('PAP (Dysgraphie, Dysorthographie) (PAP EN COURS)'), <String>[
+      'PAP (Dysgraphie, Dysorthographie) (PAP EN COURS)',
+    ]);
+    expect(parseAccommodations(' PAP ,  PPRE '), <String>['PAP', 'PPRE']);
+    expect(parseAccommodations('  '), <String>[]);
+    expect(accommodationCodes(<String>['PAP (Dysgraphie)', 'PPS avec AESH', 'pap']), <String>['PAP', 'PPS']);
+  });
 }
