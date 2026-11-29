@@ -6,10 +6,12 @@ import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_list.dart';
+import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 
 class ClassesContent extends StatelessWidget {
-  const ClassesContent({required this.classes, required this.writeFailure, super.key});
+  const ClassesContent({required this.year, required this.classes, required this.writeFailure, super.key});
 
+  final SchoolYearId year;
   final List<SchoolClass> classes;
   final Option<AppFailure> writeFailure;
 
@@ -28,7 +30,7 @@ class ClassesContent extends StatelessWidget {
               title: Some(t.classes.emptyTitle),
               message: t.classes.emptyMessage,
             )
-          : ClassesList(classes: classes),
+          : ClassesList(year: year, classes: classes),
     ],
   );
 }

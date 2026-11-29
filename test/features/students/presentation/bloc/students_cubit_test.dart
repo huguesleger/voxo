@@ -1,0 +1,143 @@
+import 'dart:async';
+
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:voxo/core/core.dart';
+import 'package:voxo/features/auth/domain/entities/account.dart';
+import 'package:voxo/features/classes/domain/classes_repository.dart';
+import 'package:voxo/features/classes/domain/entities/school_class.dart';
+import 'package:voxo/features/school_years/domain/entities/school_year.dart';
+import 'package:voxo/features/students/domain/entities/student.dart';
+import 'package:voxo/features/students/domain/entities/student_draft.dart';
+import 'package:voxo/features/students/domain/students_repository.dart';
+import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
+
+import '../../../classes/classes_fixtures.dart';
+import '../../students_fixtures.dart';
+
+class MockClassesRepository extends Mock implements ClassesRepository {}
+
+class MockStudentsRepository extends Mock implements StudentsRepository {}
+
+void main() {
+  const SchoolYearId year = SchoolYearId('2026-2027');
+  const ClassId classId = ClassId('4e B');
+  late MockClassesRepository classes;
+  late MockStudentsRepository students;
+  late StreamController<Either<AppFailure, Option<SchoolClass>>> classStream;
+  late StreamController<Either<AppFailure, List<Student>>> studentStream;
+
+  setUpAll(() {
+    registerFallbackValue(const AccountId('x'));
+    registerFallbackValue(const SchoolYearId('x'));
+    registerFallbackValue(const ClassId('x'));
+    registerFallbackValue(const StudentId('x'));
+    registerFallbackValue(const StudentDraft(lastName: 'x', firstName: 'x'));
+  });
+
+  setUp(() {
+    classes = MockClassesRepository();
+    students = MockStudentsRepository();
+    classStream = StreamController<Either<AppFailure, Option<SchoolClass>>>();
+    studentStream = StreamController<Either<AppFailure, List<Student>>>();
+    when(() => classes.watchClass(teacher, year, classId)).thenAnswer((_) => classStream.stream);
+    when(() => students.watchStudents(teacher, year, classId)).thenAnswer((_) => studentStream.stream);
+  });
+
+  tearDown(() async {
+    await classStream.close();
+    await studentStream.close();
+  });
+
+  StudentsCubit build() => StudentsCubit(
+    teacher: teacher,
+    year: year,
+    schoolClass: classId,
+    classes: classes,
+    students: students,
+    minimalLoading: Duration.zero,
+  );
+
+  Future<void> load(StudentsCubit cubit) async {
+    cubit.watch();
+    await pumpEventQueue();
+    classStream.add(right(Some(schoolClass('4e B'))));
+    studentStream.add(right(<Student>[student('Léa', 'Martin')]));
+    await pumpEventQueue();
+  }
+
+  blocTest<StudentsCubit, StudentsState>(
+    'shows the class with its students and keeps the search',
+    build: build,
+    act: (StudentsCubit cubit) async {
+      await load(cubit);
+      cubit.search('lea');
+      studentStream.add(right(<Student>[student('Léa', 'Martin'), student('Hugo', 'Moreau')]));
+    },
+    expect: () => <Matcher>[
+      isA<StudentsLoading>(),
+      isA<StudentsLoaded>().having((StudentsLoaded s) => s.schoolClass.name, 'class', '4e B'),
+      isA<StudentsLoaded>().having((StudentsLoaded s) => s.query, 'query', 'lea'),
+      isA<StudentsLoaded>()
+          .having((StudentsLoaded s) => s.students.length, 'students', 2)
+          .having((StudentsLoaded s) => s.query, 'query', 'lea'),
+    ],
+  );
+
+  blocTest<StudentsCubit, StudentsState>(
+    'says the class is missing',
+    build: build,
+    act: (StudentsCubit cubit) async {
+      cubit.watch();
+      await pumpEventQueue();
+      classStream.add(right(const None()));
+      studentStream.add(right(const <Student>[]));
+    },
+    expect: () => <Matcher>[isA<StudentsLoading>(), isA<StudentsMissing>()],
+  );
+
+  blocTest<StudentsCubit, StudentsState>(
+    'adds, renames, archives and restores students',
+    setUp: () {
+      when(() => students.addStudent(any(), any(), any(), any())).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+      when(
+        () => students.updateStudent(any(), any(), any(), any(), any()),
+      ).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+      when(
+        () => students.setArchived(any(), any(), any(), any(), archived: any(named: 'archived')),
+      ).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+    },
+    build: build,
+    act: (StudentsCubit cubit) async {
+      await load(cubit);
+      await cubit.addStudent(const StudentDraft(lastName: 'Moreau', firstName: 'Hugo'));
+      await cubit.updateStudent(const StudentId('lea'), const StudentDraft(lastName: 'Martin', firstName: 'Léa'));
+      await cubit.archive(const StudentId('lea'));
+      await cubit.restore(const StudentId('lea'));
+    },
+    verify: (_) {
+      verify(() => students.addStudent(teacher, year, classId, any())).called(1);
+      verify(() => students.updateStudent(teacher, year, classId, const StudentId('lea'), any())).called(1);
+      verify(() => students.setArchived(teacher, year, classId, const StudentId('lea'), archived: true)).called(1);
+      verify(() => students.setArchived(teacher, year, classId, const StudentId('lea'), archived: false)).called(1);
+    },
+  );
+
+  blocTest<StudentsCubit, StudentsState>(
+    'shows a write failure without leaving the list',
+    setUp: () => when(
+      () => students.addStudent(any(), any(), any(), any()),
+    ).thenReturn(TaskEither<AppFailure, Unit>.left(const UnknownFailure())),
+    build: build,
+    act: (StudentsCubit cubit) async {
+      await load(cubit);
+      await cubit.addStudent(const StudentDraft(lastName: 'Moreau', firstName: 'Hugo'));
+    },
+    skip: 2,
+    expect: () => <Matcher>[
+      isA<StudentsLoaded>().having((StudentsLoaded s) => s.writeFailure.isSome(), 'failure', isTrue),
+    ],
+  );
+}

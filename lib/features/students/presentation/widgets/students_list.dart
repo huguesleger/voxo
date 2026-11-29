@@ -1,0 +1,22 @@
+import 'package:flutter/material.dart';
+import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/students/domain/entities/student.dart';
+import 'package:voxo/features/students/presentation/widgets/students_student_card.dart';
+
+class StudentsList extends StatelessWidget {
+  const StudentsList({required this.students, super.key});
+
+  final List<Student> students;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: <Widget>[
+      for (final Student student in students)
+        Padding(
+          padding: const EdgeInsets.only(bottom: VxSpacing.small),
+          child: StudentsStudentCard(student: student),
+        ),
+    ],
+  );
+}

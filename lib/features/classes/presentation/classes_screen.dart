@@ -11,6 +11,7 @@ import 'package:voxo/features/classes/presentation/widgets/classes_header.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_list.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_new_class_button.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_no_year_view.dart';
+import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 
 class ClassesScreen extends StatelessWidget {
   const ClassesScreen({super.key});
@@ -33,9 +34,12 @@ class ClassesScreen extends StatelessWidget {
           ),
           const SizedBox(height: VxSpacing.large),
           switch (state) {
-            ClassesLoading() => VxSkeletonizer(child: ClassesList(classes: classesBoneMock)),
+            ClassesLoading() => VxSkeletonizer(
+              child: ClassesList(year: const SchoolYearId(''), classes: classesBoneMock),
+            ),
             ClassesWithoutYear() => const ClassesNoYearView(),
-            ClassesLoaded(:final classes, :final writeFailure) => ClassesContent(
+            ClassesLoaded(:final year, :final classes, :final writeFailure) => ClassesContent(
+              year: year.id,
               classes: classes,
               writeFailure: writeFailure,
             ),

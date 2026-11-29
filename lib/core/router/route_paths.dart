@@ -5,5 +5,6 @@ const String registerPath = '/register';
 const String forgotPasswordPath = '/forgot-password';
 const String classesPath = '/classes';
 const String schoolYearPath = '/school-year';
+const String studentsPath = '/years/:yearId/classes/:classId';
 const String accountPath = '/account';
 const String galleryPath = '/gallery';

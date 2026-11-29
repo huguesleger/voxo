@@ -15,6 +15,7 @@ List<RouteBase> get $appRoutes => [
   $galleryPageRoute,
   $schoolYearPageRoute,
   $launchPageRoute,
+  $studentsPageRoute,
   $welcomePageRoute,
 ];
 
@@ -204,6 +205,38 @@ mixin $LaunchPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/launch');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $studentsPageRoute => GoRouteData.$route(
+  path: '/years/:yearId/classes/:classId',
+  hasOverriddenOnExit: false,
+  factory: $StudentsPageRoute._fromState,
+);
+
+mixin $StudentsPageRoute on GoRouteData {
+  static StudentsPageRoute _fromState(GoRouterState state) => StudentsPageRoute(
+    yearId: state.pathParameters['yearId']!,
+    classId: state.pathParameters['classId']!,
+  );
+
+  StudentsPageRoute get _self => this as StudentsPageRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/years/${Uri.encodeComponent(_self.yearId)}/classes/${Uri.encodeComponent(_self.classId)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

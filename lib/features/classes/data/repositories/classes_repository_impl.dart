@@ -26,6 +26,20 @@ final class ClassesRepositoryImpl implements ClassesRepository {
       );
 
   @override
+  Stream<Either<AppFailure, Option<SchoolClass>>> watchClass(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+  ) => _source
+      .watchClass(teacher.value, year.value, schoolClass.value)
+      .map(
+        (Either<AppFailure, Option<SchoolClassSnapshot>> result) => result.map(
+          (Option<SchoolClassSnapshot> found) =>
+              found.map((SchoolClassSnapshot snapshot) => firestoreToSchoolClass(snapshot.id, snapshot.data)),
+        ),
+      );
+
+  @override
   TaskEither<AppFailure, Unit> createClass(AccountId teacher, SchoolYearId year, SchoolClassDraft draft) =>
       _source.createClass(teacher.value, year.value, schoolClassDraftToFirestore(draft));
 }

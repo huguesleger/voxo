@@ -47,6 +47,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$failures$fr failures = Translations$failures$fr.internal(_root);
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
 	late final Translations$schoolYears$fr schoolYears = Translations$schoolYears$fr.internal(_root);
+	late final Translations$students$fr students = Translations$students$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 }
 
@@ -524,6 +525,84 @@ class Translations$schoolYears$fr {
 	String get accessDenied => 'Accès refusé à vos données. Reconnectez-vous puis réessayez.';
 }
 
+// Path: students
+class Translations$students$fr {
+	Translations$students$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Aucun élève'
+	String get zero => 'Aucun élève';
+
+	/// fr: '1 élève'
+	String get single => '1 élève';
+
+	/// fr: '{count} élèves'
+	String several({required Object count}) => '${count} élèves';
+
+	/// fr: 'Rechercher un élève'
+	String get search => 'Rechercher un élève';
+
+	/// fr: 'Ajouter un élève'
+	String get add => 'Ajouter un élève';
+
+	/// fr: 'Modifier l’élève'
+	String get edit => 'Modifier l’élève';
+
+	/// fr: 'Nom'
+	String get lastName => 'Nom';
+
+	/// fr: 'MARTIN'
+	String get lastNameHint => 'MARTIN';
+
+	/// fr: 'Prénom'
+	String get firstName => 'Prénom';
+
+	/// fr: 'Léa'
+	String get firstNameHint => 'Léa';
+
+	/// fr: 'Enregistrer'
+	String get save => 'Enregistrer';
+
+	/// fr: 'A quitté la classe'
+	String get archive => 'A quitté la classe';
+
+	/// fr: 'Remettre dans la classe'
+	String get restore => 'Remettre dans la classe';
+
+	/// fr: 'Ont quitté la classe'
+	String get departed => 'Ont quitté la classe';
+
+	/// fr: 'Parti'
+	String get departedTag => 'Parti';
+
+	/// fr: 'Aucun élève dans cette classe'
+	String get emptyTitle => 'Aucun élève dans cette classe';
+
+	/// fr: 'Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.'
+	String get emptyMessage => 'Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.';
+
+	/// fr: 'Aucun élève ne correspond à « {query} ».'
+	String noMatch({required Object query}) => 'Aucun élève ne correspond à « ${query} ».';
+
+	/// fr: 'Classe introuvable'
+	String get missingTitle => 'Classe introuvable';
+
+	/// fr: 'Cette classe n’existe plus.'
+	String get missingMessage => 'Cette classe n’existe plus.';
+
+	/// fr: 'Prénom Nom'
+	String get boneName => 'Prénom Nom';
+
+	/// fr: 'Vos élèves ne sont pas disponibles sur cette version de Voxo.'
+	String get unavailable => 'Vos élèves ne sont pas disponibles sur cette version de Voxo.';
+
+	/// fr: 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.'
+	String get accessDenied => 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.';
+}
+
 // Path: welcome
 class Translations$welcome$fr {
 	Translations$welcome$fr.internal(this._root);
@@ -699,6 +778,29 @@ extension on Translations {
 			'schoolYears.choosePeriod' => 'Période en cours',
 			'schoolYears.unavailable' => 'Vos données ne sont pas disponibles sur cette version de Voxo.',
 			'schoolYears.accessDenied' => 'Accès refusé à vos données. Reconnectez-vous puis réessayez.',
+			'students.zero' => 'Aucun élève',
+			'students.single' => '1 élève',
+			'students.several' => ({required Object count}) => '${count} élèves',
+			'students.search' => 'Rechercher un élève',
+			'students.add' => 'Ajouter un élève',
+			'students.edit' => 'Modifier l’élève',
+			'students.lastName' => 'Nom',
+			'students.lastNameHint' => 'MARTIN',
+			'students.firstName' => 'Prénom',
+			'students.firstNameHint' => 'Léa',
+			'students.save' => 'Enregistrer',
+			'students.archive' => 'A quitté la classe',
+			'students.restore' => 'Remettre dans la classe',
+			'students.departed' => 'Ont quitté la classe',
+			'students.departedTag' => 'Parti',
+			'students.emptyTitle' => 'Aucun élève dans cette classe',
+			'students.emptyMessage' => 'Ajoutez vos élèves un par un. L’import d’une liste complète arrive bientôt.',
+			'students.noMatch' => ({required Object query}) => 'Aucun élève ne correspond à « ${query} ».',
+			'students.missingTitle' => 'Classe introuvable',
+			'students.missingMessage' => 'Cette classe n’existe plus.',
+			'students.boneName' => 'Prénom Nom',
+			'students.unavailable' => 'Vos élèves ne sont pas disponibles sur cette version de Voxo.',
+			'students.accessDenied' => 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.',
 			'welcome.appName' => 'Voxo',
 			'welcome.tagline' => 'Les appréciations des bulletins à la voix.',
 			'welcome.title' => 'Vos appréciations,\nà voix haute.',

@@ -7,5 +7,6 @@ import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 
 abstract interface class ClassesRepository {
   Stream<Either<AppFailure, List<SchoolClass>>> watchClasses(AccountId teacher, SchoolYearId year);
+  Stream<Either<AppFailure, Option<SchoolClass>>> watchClass(AccountId teacher, SchoolYearId year, ClassId schoolClass);
   TaskEither<AppFailure, Unit> createClass(AccountId teacher, SchoolYearId year, SchoolClassDraft draft);
 }

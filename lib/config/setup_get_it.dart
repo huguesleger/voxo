@@ -9,6 +9,9 @@ import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/school_years/data/data_sources/firestore_school_year_data_source.dart';
 import 'package:voxo/features/school_years/data/repositories/school_year_repository_impl.dart';
 import 'package:voxo/features/school_years/domain/school_year_repository.dart';
+import 'package:voxo/features/students/data/data_sources/firestore_students_data_source.dart';
+import 'package:voxo/features/students/data/repositories/students_repository_impl.dart';
+import 'package:voxo/features/students/domain/students_repository.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -19,4 +22,6 @@ void configureDependencies() => getIt
   ..registerLazySingleton<FirestoreSchoolYearDataSource>(() => FirestoreSchoolYearDataSource(getIt.get()))
   ..registerLazySingleton<SchoolYearRepository>(() => SchoolYearRepositoryImpl(getIt.get()))
   ..registerLazySingleton<FirestoreClassesDataSource>(() => FirestoreClassesDataSource(getIt.get()))
-  ..registerLazySingleton<ClassesRepository>(() => ClassesRepositoryImpl(getIt.get()));
+  ..registerLazySingleton<ClassesRepository>(() => ClassesRepositoryImpl(getIt.get()))
+  ..registerLazySingleton<FirestoreStudentsDataSource>(() => FirestoreStudentsDataSource(getIt.get()))
+  ..registerLazySingleton<StudentsRepository>(() => StudentsRepositoryImpl(getIt.get()));

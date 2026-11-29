@@ -34,6 +34,7 @@ class _ClassesNewClassSheetState extends State<ClassesNewClassSheet> {
           VxTextField(
             label: t.classes.subject,
             hint: Some(t.classes.subjectHint),
+            textCapitalization: TextCapitalization.sentences,
             onChanged: Some((String subject) => setState(() => _subject = subject)),
           ),
           const SizedBox(height: VxSpacing.large),

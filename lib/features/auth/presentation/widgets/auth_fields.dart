@@ -31,6 +31,7 @@ class AuthFields extends StatelessWidget {
                 icon: const Some(VxIcons.person),
                 initialValue: draft.name,
                 autofillHints: const <String>[AutofillHints.name],
+                textCapitalization: TextCapitalization.words,
                 onChanged: Some((String name) => cubit.update(name: Some(name))),
               ),
               gap,

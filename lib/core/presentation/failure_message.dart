@@ -3,6 +3,7 @@ import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/features/auth/domain/auth_failure.dart';
 import 'package:voxo/features/classes/domain/classes_failure.dart';
 import 'package:voxo/features/school_years/domain/school_year_failure.dart';
+import 'package:voxo/features/students/domain/students_failure.dart';
 
 String failureMessage(AppFailure failure) => switch (failure) {
   FirebaseUnavailable() => t.auth.firebaseUnavailable,
@@ -15,5 +16,7 @@ String failureMessage(AppFailure failure) => switch (failure) {
   SchoolYearAccessDenied() => t.schoolYears.accessDenied,
   ClassesUnavailable() => t.classes.unavailable,
   ClassesAccessDenied() => t.classes.accessDenied,
+  StudentsUnavailable() => t.students.unavailable,
+  StudentsAccessDenied() => t.students.accessDenied,
   _ => t.failures.unknown,
 };

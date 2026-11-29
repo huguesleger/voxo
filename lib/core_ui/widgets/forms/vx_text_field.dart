@@ -13,6 +13,7 @@ class VxTextField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.autofillHints = const <String>[],
     this.autocorrect = true,
+    this.textCapitalization = TextCapitalization.none,
     this.minLines = 1,
     this.maxLines = 1,
     super.key,
@@ -27,6 +28,7 @@ class VxTextField extends StatelessWidget {
   final TextInputType keyboardType;
   final List<String> autofillHints;
   final bool autocorrect;
+  final TextCapitalization textCapitalization;
   final int minLines;
   final int maxLines;
 
@@ -39,6 +41,7 @@ class VxTextField extends StatelessWidget {
       keyboardType: keyboardType,
       autofillHints: autofillHints,
       autocorrect: autocorrect,
+      textCapitalization: textCapitalization,
       minLines: minLines,
       maxLines: maxLines,
       style: VxTextStyles.reading,

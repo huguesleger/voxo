@@ -42,6 +42,35 @@ final class FirestoreClassesDataSource {
           Either<AppFailure, List<SchoolClassSnapshot>>.left(const ClassesUnavailable()),
         );
 
+  Stream<Either<AppFailure, Option<SchoolClassSnapshot>>> watchClass(String teacherId, String yearId, String classId) =>
+      _connection.isConfigured
+      ? Stream<FirebaseFirestore>.fromFuture(_connection.firestore)
+            .asyncExpand(
+              (FirebaseFirestore firestore) => _classes(firestore, teacherId, yearId).doc(classId).snapshots(),
+            )
+            .map(
+              (DocumentSnapshot<SchoolClassData> document) => Either<AppFailure, Option<SchoolClassSnapshot>>.right(
+                Option<SchoolClassData>.fromNullable(
+                  document.data(),
+                ).map((SchoolClassData data) => (id: document.id, data: data)),
+              ),
+            )
+            .transform(
+              StreamTransformer<
+                Either<AppFailure, Option<SchoolClassSnapshot>>,
+                Either<AppFailure, Option<SchoolClassSnapshot>>
+              >.fromHandlers(
+                handleError:
+                    (Object error, StackTrace stack, EventSink<Either<AppFailure, Option<SchoolClassSnapshot>>> sink) {
+                      log('watchClass', name: 'voxo.classes', stackTrace: stack);
+                      sink.add(Either<AppFailure, Option<SchoolClassSnapshot>>.left(_failure(error)));
+                    },
+              ),
+            )
+      : Stream<Either<AppFailure, Option<SchoolClassSnapshot>>>.value(
+          Either<AppFailure, Option<SchoolClassSnapshot>>.left(const ClassesUnavailable()),
+        );
+
   TaskEither<AppFailure, Unit> createClass(String teacherId, String yearId, SchoolClassData data) =>
       _perform((FirebaseFirestore firestore) async {
         await _classes(
