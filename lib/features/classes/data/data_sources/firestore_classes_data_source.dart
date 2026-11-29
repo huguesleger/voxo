@@ -1,0 +1,72 @@
+import 'dart:async';
+import 'dart:developer';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:voxo/core/core.dart';
+import 'package:voxo/core/firebase/firebase_connection.dart';
+import 'package:voxo/features/classes/data/mappers/school_class_mapper.dart';
+import 'package:voxo/features/classes/domain/classes_failure.dart';
+
+typedef SchoolClassSnapshot = ({String id, SchoolClassData data});
+
+final class FirestoreClassesDataSource {
+  FirestoreClassesDataSource(this._connection);
+
+  final FirebaseConnection _connection;
+
+  Stream<Either<AppFailure, List<SchoolClassSnapshot>>> watchClasses(String teacherId, String yearId) =>
+      _connection.isConfigured
+      ? Stream<FirebaseFirestore>.fromFuture(_connection.firestore)
+            .asyncExpand((FirebaseFirestore firestore) => _classes(firestore, teacherId, yearId).snapshots())
+            .map(
+              (QuerySnapshot<SchoolClassData> snapshot) =>
+                  Either<AppFailure, List<SchoolClassSnapshot>>.right(<SchoolClassSnapshot>[
+                    for (final QueryDocumentSnapshot<SchoolClassData> document in snapshot.docs)
+                      (id: document.id, data: document.data()),
+                  ]),
+            )
+            .transform(
+              StreamTransformer<
+                Either<AppFailure, List<SchoolClassSnapshot>>,
+                Either<AppFailure, List<SchoolClassSnapshot>>
+              >.fromHandlers(
+                handleError:
+                    (Object error, StackTrace stack, EventSink<Either<AppFailure, List<SchoolClassSnapshot>>> sink) {
+                      log('watch', name: 'voxo.classes', stackTrace: stack);
+                      sink.add(Either<AppFailure, List<SchoolClassSnapshot>>.left(_failure(error)));
+                    },
+              ),
+            )
+      : Stream<Either<AppFailure, List<SchoolClassSnapshot>>>.value(
+          Either<AppFailure, List<SchoolClassSnapshot>>.left(const ClassesUnavailable()),
+        );
+
+  TaskEither<AppFailure, Unit> createClass(String teacherId, String yearId, SchoolClassData data) =>
+      _perform((FirebaseFirestore firestore) async {
+        await _classes(
+          firestore,
+          teacherId,
+          yearId,
+        ).add(<String, Object?>{...data, 'createdAt': FieldValue.serverTimestamp()});
+        return unit;
+      });
+
+  CollectionReference<SchoolClassData> _classes(FirebaseFirestore firestore, String teacherId, String yearId) =>
+      firestore.collection('teachers').doc(teacherId).collection('schoolYears').doc(yearId).collection('classes');
+
+  TaskEither<AppFailure, T> _perform<T>(Future<T> Function(FirebaseFirestore) action) => _connection.isConfigured
+      ? TaskEither<AppFailure, T>.tryCatch(() async => action(await _connection.firestore), (
+          Object error,
+          StackTrace stack,
+        ) {
+          log('write', name: 'voxo.classes', stackTrace: stack);
+          return _failure(error);
+        })
+      : TaskEither<AppFailure, T>.left(const ClassesUnavailable());
+
+  AppFailure _failure(Object error) => switch (error) {
+    FirebaseException(code: 'permission-denied') => const ClassesAccessDenied(),
+    _ => const UnknownFailure(),
+  };
+}

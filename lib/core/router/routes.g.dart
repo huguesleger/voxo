@@ -13,6 +13,7 @@ List<RouteBase> get $appRoutes => [
   $forgotPasswordPageRoute,
   $classesPageRoute,
   $galleryPageRoute,
+  $schoolYearPageRoute,
   $launchPageRoute,
   $welcomePageRoute,
 ];
@@ -153,6 +154,31 @@ mixin $GalleryPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/gallery');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $schoolYearPageRoute => GoRouteData.$route(
+  path: '/school-year',
+  hasOverriddenOnExit: false,
+  factory: $SchoolYearPageRoute._fromState,
+);
+
+mixin $SchoolYearPageRoute on GoRouteData {
+  static SchoolYearPageRoute _fromState(GoRouterState state) => const SchoolYearPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/school-year');
 
   @override
   void go(BuildContext context) => context.go(location);

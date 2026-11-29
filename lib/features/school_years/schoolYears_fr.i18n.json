@@ -1,0 +1,23 @@
+{
+  "title": "Votre année scolaire",
+  "subtitle": "Vos classes et vos élèves seront rangés dans cette année, d’une période à l’autre.",
+  "label": "Année scolaire",
+  "labelHint": "2026-2027",
+  "periodKind": "Découpage de l’année",
+  "trimesters": "Trimestres",
+  "trimestersDetail": "3 bulletins",
+  "semesters": "Semestres",
+  "semestersDetail": "2 bulletins",
+  "characterLimit": "Limite de caractères de l’ENT (facultatif)",
+  "characterLimitHint": "Par exemple 400",
+  "characterLimitError": "Saisissez un nombre entre {minimum} et {maximum}, ou laissez vide.",
+  "submit": "Commencer l’année",
+  "t1": "1er trimestre",
+  "t2": "2e trimestre",
+  "t3": "3e trimestre",
+  "s1": "1er semestre",
+  "s2": "2e semestre",
+  "choosePeriod": "Période en cours",
+  "unavailable": "Vos données ne sont pas disponibles sur cette version de Voxo.",
+  "accessDenied": "Accès refusé à vos données. Reconnectez-vous puis réessayez."
+}

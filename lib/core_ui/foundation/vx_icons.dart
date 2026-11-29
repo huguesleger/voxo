@@ -27,4 +27,6 @@ abstract final class VxIcons {
   static const IconData hide = LucideIcons.eyeOff;
   static const IconData signOut = LucideIcons.logOut;
   static const IconData lock = LucideIcons.lock;
+  static const IconData calendar = LucideIcons.calendar;
+  static const IconData add = LucideIcons.plus;
 }

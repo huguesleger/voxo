@@ -46,6 +46,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$classes$fr classes = Translations$classes$fr.internal(_root);
 	late final Translations$failures$fr failures = Translations$failures$fr.internal(_root);
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
+	late final Translations$schoolYears$fr schoolYears = Translations$schoolYears$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 }
 
@@ -207,11 +208,47 @@ class Translations$classes$fr {
 	/// fr: 'Mon compte'
 	String get settings => 'Mon compte';
 
+	/// fr: 'Préparez votre année'
+	String get noYearTitle => 'Préparez votre année';
+
+	/// fr: 'Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.'
+	String get noYearMessage => 'Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.';
+
+	/// fr: 'Préparer l’année'
+	String get noYearAction => 'Préparer l’année';
+
 	/// fr: 'Aucune classe pour l’instant'
 	String get emptyTitle => 'Aucune classe pour l’instant';
 
-	/// fr: 'Vos classes apparaîtront ici. La création et l’import des listes d’élèves arrivent bientôt.'
-	String get emptyMessage => 'Vos classes apparaîtront ici. La création et l’import des listes d’élèves arrivent bientôt.';
+	/// fr: 'Créez votre première classe : vous y ajouterez ensuite vos élèves.'
+	String get emptyMessage => 'Créez votre première classe : vous y ajouterez ensuite vos élèves.';
+
+	/// fr: 'Nouvelle classe'
+	String get newClass => 'Nouvelle classe';
+
+	/// fr: 'Nom de la classe'
+	String get name => 'Nom de la classe';
+
+	/// fr: '4e B'
+	String get nameHint => '4e B';
+
+	/// fr: 'Matière (facultatif)'
+	String get subject => 'Matière (facultatif)';
+
+	/// fr: 'Français'
+	String get subjectHint => 'Français';
+
+	/// fr: 'Créer la classe'
+	String get create => 'Créer la classe';
+
+	/// fr: '4e B'
+	String get boneName => '4e B';
+
+	/// fr: 'Vos classes ne sont pas disponibles sur cette version de Voxo.'
+	String get unavailable => 'Vos classes ne sont pas disponibles sur cette version de Voxo.';
+
+	/// fr: 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.'
+	String get accessDenied => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.';
 }
 
 // Path: failures
@@ -415,6 +452,78 @@ class Translations$gallery$fr {
 	String get settings => 'Réglages';
 }
 
+// Path: schoolYears
+class Translations$schoolYears$fr {
+	Translations$schoolYears$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Votre année scolaire'
+	String get title => 'Votre année scolaire';
+
+	/// fr: 'Vos classes et vos élèves seront rangés dans cette année, d’une période à l’autre.'
+	String get subtitle => 'Vos classes et vos élèves seront rangés dans cette année, d’une période à l’autre.';
+
+	/// fr: 'Année scolaire'
+	String get label => 'Année scolaire';
+
+	/// fr: '2026-2027'
+	String get labelHint => '2026-2027';
+
+	/// fr: 'Découpage de l’année'
+	String get periodKind => 'Découpage de l’année';
+
+	/// fr: 'Trimestres'
+	String get trimesters => 'Trimestres';
+
+	/// fr: '3 bulletins'
+	String get trimestersDetail => '3 bulletins';
+
+	/// fr: 'Semestres'
+	String get semesters => 'Semestres';
+
+	/// fr: '2 bulletins'
+	String get semestersDetail => '2 bulletins';
+
+	/// fr: 'Limite de caractères de l’ENT (facultatif)'
+	String get characterLimit => 'Limite de caractères de l’ENT (facultatif)';
+
+	/// fr: 'Par exemple 400'
+	String get characterLimitHint => 'Par exemple 400';
+
+	/// fr: 'Saisissez un nombre entre {minimum} et {maximum}, ou laissez vide.'
+	String characterLimitError({required Object minimum, required Object maximum}) => 'Saisissez un nombre entre ${minimum} et ${maximum}, ou laissez vide.';
+
+	/// fr: 'Commencer l’année'
+	String get submit => 'Commencer l’année';
+
+	/// fr: '1er trimestre'
+	String get t1 => '1er trimestre';
+
+	/// fr: '2e trimestre'
+	String get t2 => '2e trimestre';
+
+	/// fr: '3e trimestre'
+	String get t3 => '3e trimestre';
+
+	/// fr: '1er semestre'
+	String get s1 => '1er semestre';
+
+	/// fr: '2e semestre'
+	String get s2 => '2e semestre';
+
+	/// fr: 'Période en cours'
+	String get choosePeriod => 'Période en cours';
+
+	/// fr: 'Vos données ne sont pas disponibles sur cette version de Voxo.'
+	String get unavailable => 'Vos données ne sont pas disponibles sur cette version de Voxo.';
+
+	/// fr: 'Accès refusé à vos données. Reconnectez-vous puis réessayez.'
+	String get accessDenied => 'Accès refusé à vos données. Reconnectez-vous puis réessayez.';
+}
+
 // Path: welcome
 class Translations$welcome$fr {
 	Translations$welcome$fr.internal(this._root);
@@ -494,8 +603,20 @@ extension on Translations {
 			'auth.rememberPassword' => 'Vous vous en souvenez ?',
 			'classes.title' => 'Mes classes',
 			'classes.settings' => 'Mon compte',
+			'classes.noYearTitle' => 'Préparez votre année',
+			'classes.noYearMessage' => 'Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.',
+			'classes.noYearAction' => 'Préparer l’année',
 			'classes.emptyTitle' => 'Aucune classe pour l’instant',
-			'classes.emptyMessage' => 'Vos classes apparaîtront ici. La création et l’import des listes d’élèves arrivent bientôt.',
+			'classes.emptyMessage' => 'Créez votre première classe : vous y ajouterez ensuite vos élèves.',
+			'classes.newClass' => 'Nouvelle classe',
+			'classes.name' => 'Nom de la classe',
+			'classes.nameHint' => '4e B',
+			'classes.subject' => 'Matière (facultatif)',
+			'classes.subjectHint' => 'Français',
+			'classes.create' => 'Créer la classe',
+			'classes.boneName' => '4e B',
+			'classes.unavailable' => 'Vos classes ne sont pas disponibles sur cette version de Voxo.',
+			'classes.accessDenied' => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.',
 			'failures.unknown' => 'Une erreur est survenue. Réessayez dans un instant.',
 			'gallery.title' => 'Galerie',
 			'gallery.subtitle' => 'Composants du design system Voxo',
@@ -557,6 +678,27 @@ extension on Translations {
 			'gallery.classes' => 'Classes',
 			'gallery.exports' => 'Exporter',
 			'gallery.settings' => 'Réglages',
+			'schoolYears.title' => 'Votre année scolaire',
+			'schoolYears.subtitle' => 'Vos classes et vos élèves seront rangés dans cette année, d’une période à l’autre.',
+			'schoolYears.label' => 'Année scolaire',
+			'schoolYears.labelHint' => '2026-2027',
+			'schoolYears.periodKind' => 'Découpage de l’année',
+			'schoolYears.trimesters' => 'Trimestres',
+			'schoolYears.trimestersDetail' => '3 bulletins',
+			'schoolYears.semesters' => 'Semestres',
+			'schoolYears.semestersDetail' => '2 bulletins',
+			'schoolYears.characterLimit' => 'Limite de caractères de l’ENT (facultatif)',
+			'schoolYears.characterLimitHint' => 'Par exemple 400',
+			'schoolYears.characterLimitError' => ({required Object minimum, required Object maximum}) => 'Saisissez un nombre entre ${minimum} et ${maximum}, ou laissez vide.',
+			'schoolYears.submit' => 'Commencer l’année',
+			'schoolYears.t1' => '1er trimestre',
+			'schoolYears.t2' => '2e trimestre',
+			'schoolYears.t3' => '3e trimestre',
+			'schoolYears.s1' => '1er semestre',
+			'schoolYears.s2' => '2e semestre',
+			'schoolYears.choosePeriod' => 'Période en cours',
+			'schoolYears.unavailable' => 'Vos données ne sont pas disponibles sur cette version de Voxo.',
+			'schoolYears.accessDenied' => 'Accès refusé à vos données. Reconnectez-vous puis réessayez.',
 			'welcome.appName' => 'Voxo',
 			'welcome.tagline' => 'Les appréciations des bulletins à la voix.',
 			'welcome.title' => 'Vos appréciations,\nà voix haute.',

@@ -1,6 +1,18 @@
 {
   "title": "Mes classes",
   "settings": "Mon compte",
+  "noYearTitle": "Préparez votre année",
+  "noYearMessage": "Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.",
+  "noYearAction": "Préparer l’année",
   "emptyTitle": "Aucune classe pour l’instant",
-  "emptyMessage": "Vos classes apparaîtront ici. La création et l’import des listes d’élèves arrivent bientôt."
+  "emptyMessage": "Créez votre première classe : vous y ajouterez ensuite vos élèves.",
+  "newClass": "Nouvelle classe",
+  "name": "Nom de la classe",
+  "nameHint": "4e B",
+  "subject": "Matière (facultatif)",
+  "subjectHint": "Français",
+  "create": "Créer la classe",
+  "boneName": "4e B",
+  "unavailable": "Vos classes ne sont pas disponibles sur cette version de Voxo.",
+  "accessDenied": "Accès refusé à vos classes. Reconnectez-vous puis réessayez."
 }

@@ -6,7 +6,7 @@ Une seule app Flutter (iOS, Android), à la racine du dépôt (paquet `voxo`) :
 
 - `lib/core/` : fondations de l'app. `core.dart` réexporte `SafeCubit`, `AppFailure`, `UnknownFailure`, `withMinimalDelay` et `combineLatestEither` ; on y trouve aussi `router/`, `i18n/` et `presentation/`.
 - `lib/core_ui/` : design system (`Vx*`, `VxTheme`, jetons dans `foundation/`), importé d'un seul coup avec `package:voxo/core_ui/core_ui.dart`. Il n'importe jamais rien du reste de l'app : `test/core_ui/core_ui_boundaries_test.dart` le vérifie. Galerie de debug : appui long sur le logo de l'accueil.
-- `assets/fonts/` : police Inter (Regular, Medium, SemiBold, Bold). `assets/logo/` : logo Voxo en SVG, blanc (fichier fourni) et bleu (dérivé, lettres en `#2B3A8C`). Maquettes de référence : `design/maquettes/`.
+- `assets/fonts/` : police Inter (Regular, Medium, SemiBold, Bold). `assets/logo/` : logo Voxo en SVG, blanc (fichier fourni, sans son bloc `<metadata>` que flutter_svg ne gère pas) et bleu (même tracé, lettres en `#2B3A8C`). Maquettes de référence : `design/maquettes/`.
 
 ## Règles de code
 
@@ -36,8 +36,8 @@ Toujours passer par `fvm` (version de Flutter fixée dans `.fvmrc`). `fvm` est d
 
 - Projet `voxo-appreciations` (« Voxo »), compte Firebase de l'utilisateur. Configuration générée par `flutterfire configure` : `lib/core/firebase/firebase_options.dart`, `android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`. Accès par `FirebaseConnection` (`lib/core/firebase/firebase_connection.dart`).
 - Authentification : e-mail et mot de passe (Firebase Auth), à activer dans la console (Authentication > Sign-in method), le CLI ne sait pas le faire.
-- App Check : fournisseur de débogage en debug avec le jeton partagé `APP_CHECK_DEBUG_TOKEN` de `config/app_check.json` (ignoré par git, modèle `config/app_check.example.json`), à enregistrer une fois dans la console App Check pour l'app iOS et l'app Android ; en release DeviceCheck et Play Integrity.
-- Base Firestore `(default)` à Paris (`europe-west9`). Modèle : `teachers/{uid}/schoolYears/{yearId}/classes/{classId}` avec les sous-collections `students` et `appreciations` (identifiant `{periodId}_{studentId}`), détaillé dans `docs/PLAN_DE_CONSTRUCTION.md` (section 5).
+- App Check : fournisseur de débogage en debug avec le jeton partagé `APP_CHECK_DEBUG_TOKEN` de `config/app_check.json` (ignoré par git, modèle `config/app_check.example.json`), à enregistrer une fois dans la console App Check pour l'app iOS et l'app Android ; en release DeviceCheck et Play Integrity. Sur iOS, le journal affiche au démarrage un autre jeton de débogage (« To use this token for app debugging, register it ») : c'est le jeton local du SDK, ignoré quand `APP_CHECK_DEBUG_TOKEN` est fourni, rien à enregistrer.
+- Base Firestore `(default)` à Paris (`europe-west9`). Modèle : `teachers/{uid}/schoolYears/{yearId}/classes/{classId}` avec les sous-collections `students` et `appreciations` (identifiant `{periodId}_{studentId}`), détaillé dans `docs/PLAN_DE_CONSTRUCTION.md` (section 5). L'identifiant d'une année est son libellé (`2026-2027`) ; l'année en cours est la plus récente (`currentYear`, `lib/features/school_years/domain/rules/school_year_rules.dart`), choisie dans l'app : aucune requête ne demande d'index composite.
 - Règles Firestore : `firestore.rules`, chaque professeur n'accède qu'à `teachers/{son uid}` et ses sous-collections, champs validés strictement. Tests : `cd firestore-tests && npm install && npm run test:emulator`. Déploiement : `firebase deploy --only firestore:rules`, uniquement à la demande de l'utilisateur.
 - Émulateurs locaux : `firebase emulators:start --only auth,firestore --project demo-voxo` à la racine, puis `fvm flutter run --dart-define=FIREBASE_EMULATOR=true`. Les comptes de test se créent sur l'émulateur, jamais sur le projet réel.
 
