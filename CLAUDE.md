@@ -6,7 +6,7 @@ Une seule app Flutter (iOS, Android), à la racine du dépôt (paquet `voxo`) :
 
 - `lib/core/` : fondations de l'app. `core.dart` réexporte `SafeCubit`, `AppFailure`, `UnknownFailure`, `withMinimalDelay` et `combineLatestEither` ; on y trouve aussi `router/`, `i18n/` et `presentation/`.
 - `lib/core_ui/` : design system (`Vx*`, `VxTheme`, jetons dans `foundation/`), importé d'un seul coup avec `package:voxo/core_ui/core_ui.dart`. Il n'importe jamais rien du reste de l'app : `test/core_ui/core_ui_boundaries_test.dart` le vérifie. Galerie de debug : appui long sur le logo de l'accueil.
-- `assets/fonts/` : police Inter (Regular, Medium, SemiBold, Bold). `assets/logo/` : logo Voxo en SVG, blanc (fichier fourni, sans son bloc `<metadata>` que flutter_svg ne gère pas) et bleu (même tracé, lettres en `#2B3A8C`). Maquettes de référence : `design/maquettes/`.
+- `assets/fonts/` : police Inter (Regular, Medium, SemiBold, Bold). `assets/logo/` : logo Voxo en SVG, blanc (fichier fourni, sans son bloc `<metadata>` que flutter_svg ne gère pas) et bleu (même tracé, lettres en `#2B3A8C`). Maquettes de référence : `design/maquettes/`. `assets/icon/` : icône de l'app, la bulle du logo avec les barres menthe, centrée à 72 % : `voxo_icon.png` sur le bleu `#2B3A8C` (iOS, ancien Android) et `voxo_icon_foreground.png` sur fond transparent (premier plan et icône monochrome Android adaptative, fond `#2B3A8C`). Configuration `flutter_launcher_icons` dans `pubspec.yaml`, régénération par `fvm dart run flutter_launcher_icons` ; le paquet remplace à tort `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES` par `AppIcon` dans `ios/Runner.xcodeproj/project.pbxproj` : remettre `YES` après chaque génération.
 
 ## Règles de code
 
