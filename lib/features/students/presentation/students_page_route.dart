@@ -12,9 +12,7 @@ class StudentsPageRoute extends GoRouteData with $StudentsPageRoute {
     SignedIn(:final Account account) => BlocProvider<StudentsCubit>(
       create: (_) =>
           StudentsCubit(teacher: account.id, year: SchoolYearId(yearId), schoolClass: ClassId(classId))..watch(),
-      child: StudentsScreen(
-        target: RosterImportPageRoute(yearId: yearId, classId: classId),
-      ),
+      child: StudentsScreen(location: (year: SchoolYearId(yearId), schoolClass: ClassId(classId))),
     ),
     SessionUnknown() || SignedOut() => const LaunchScreen(),
   };

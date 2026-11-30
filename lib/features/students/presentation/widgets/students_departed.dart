@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/classes/domain/entities/class_location.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
 
 class StudentsDeparted extends StatelessWidget {
-  const StudentsDeparted({required this.students, super.key});
+  const StudentsDeparted({required this.location, required this.students, super.key});
+
+  final ClassLocation location;
 
   final List<Student> students;
 
@@ -16,7 +19,7 @@ class StudentsDeparted extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         VxSectionTitle(title: t.students.departed),
-        StudentsList(students: students),
+        StudentsList(location: location, students: students),
       ],
     ),
   );

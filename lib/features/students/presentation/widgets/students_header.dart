@@ -3,14 +3,15 @@ import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/classes/domain/entities/class_location.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 
 class StudentsHeader extends StatelessWidget {
-  const StudentsHeader({required this.loaded, required this.target, super.key});
+  const StudentsHeader({required this.loaded, required this.location, super.key});
 
   final Option<StudentsLoaded> loaded;
-  final RosterImportPageRoute target;
+  final ClassLocation location;
 
   String _count(int count) => switch (count) {
     0 => t.students.zero,
@@ -30,7 +31,10 @@ class StudentsHeader extends StatelessWidget {
           VxRoundIconButton(
             icon: VxIcons.importList,
             tooltip: Some(t.rosterImport.title),
-            onPressed: () => target.push<void>(context),
+            onPressed: () => RosterImportPageRoute(
+              yearId: location.year.value,
+              classId: location.schoolClass.value,
+            ).push<void>(context),
           ),
         ],
       ),

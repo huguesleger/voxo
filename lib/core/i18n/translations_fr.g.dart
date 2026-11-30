@@ -42,8 +42,10 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$account$fr account = Translations$account$fr.internal(_root);
+	late final Translations$appreciations$fr appreciations = Translations$appreciations$fr.internal(_root);
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$classes$fr classes = Translations$classes$fr.internal(_root);
+	late final Translations$dictation$fr dictation = Translations$dictation$fr.internal(_root);
 	late final Translations$failures$fr failures = Translations$failures$fr.internal(_root);
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
 	late final Translations$rosterImport$fr rosterImport = Translations$rosterImport$fr.internal(_root);
@@ -68,6 +70,81 @@ class Translations$account$fr {
 
 	/// fr: 'Professeur'
 	String get noName => 'Professeur';
+}
+
+// Path: appreciations
+class Translations$appreciations$fr {
+	Translations$appreciations$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Relecture'
+	String get title => 'Relecture';
+
+	/// fr: 'Élève précédent'
+	String get previous => 'Élève précédent';
+
+	/// fr: 'Élève suivant'
+	String get next => 'Élève suivant';
+
+	/// fr: '{schoolClass} · {period}'
+	String caption({required Object schoolClass, required Object period}) => '${schoolClass} · ${period}';
+
+	/// fr: '{schoolClass} · élève {index} sur {total}'
+	String position({required Object schoolClass, required Object index, required Object total}) => '${schoolClass} · élève ${index} sur ${total}';
+
+	/// fr: 'Appréciation'
+	String get label => 'Appréciation';
+
+	/// fr: 'Dictez l’appréciation ou écrivez-la ici.'
+	String get hint => 'Dictez l’appréciation ou écrivez-la ici.';
+
+	/// fr: 'Dicter l’appréciation'
+	String get dictate => 'Dicter l’appréciation';
+
+	/// fr: 'Redicter'
+	String get redictate => 'Redicter';
+
+	/// fr: 'Compléter'
+	String get complete => 'Compléter';
+
+	/// fr: 'Valider et continuer'
+	String get validate => 'Valider et continuer';
+
+	/// fr: 'Valider'
+	String get validateLast => 'Valider';
+
+	/// fr: 'Suivant : {name}'
+	String nextStudent({required Object name}) => 'Suivant : ${name}';
+
+	/// fr: 'Dernier élève de la classe'
+	String get lastStudent => 'Dernier élève de la classe';
+
+	/// fr: 'Garder en brouillon'
+	String get keepDraft => 'Garder en brouillon';
+
+	/// fr: 'Rédigée'
+	String get statusDone => 'Rédigée';
+
+	/// fr: 'Brouillon'
+	String get statusDraft => 'Brouillon';
+
+	/// fr: '{count} caractères de trop pour l’ENT.'
+	String overLimit({required Object count}) => '${count} caractères de trop pour l’ENT.';
+
+	/// fr: 'Élève introuvable'
+	String get missingTitle => 'Élève introuvable';
+
+	/// fr: 'Cet élève ou sa classe n’existe plus.'
+	String get missingMessage => 'Cet élève ou sa classe n’existe plus.';
+
+	/// fr: 'Les appréciations ne sont pas disponibles sur cette version de Voxo.'
+	String get unavailable => 'Les appréciations ne sont pas disponibles sur cette version de Voxo.';
+
+	/// fr: 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.'
+	String get accessDenied => 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.';
 }
 
 // Path: auth
@@ -251,6 +328,60 @@ class Translations$classes$fr {
 
 	/// fr: 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.'
 	String get accessDenied => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.';
+}
+
+// Path: dictation
+class Translations$dictation$fr {
+	Translations$dictation$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Transcription en direct'
+	String get live => 'Transcription en direct';
+
+	/// fr: '{count} caractères'
+	String characters({required Object count}) => '${count} caractères';
+
+	/// fr: '{count} / {limit} caractères'
+	String charactersOfLimit({required Object count, required Object limit}) => '${count} / ${limit} caractères';
+
+	/// fr: '{time} · En écoute…'
+	String listening({required Object time}) => '${time} · En écoute…';
+
+	/// fr: '{time} · En pause'
+	String paused({required Object time}) => '${time} · En pause';
+
+	/// fr: 'Préparation du micro…'
+	String get starting => 'Préparation du micro…';
+
+	/// fr: 'Recommencer'
+	String get restart => 'Recommencer';
+
+	/// fr: 'Mettre en pause'
+	String get pause => 'Mettre en pause';
+
+	/// fr: 'Reprendre'
+	String get resume => 'Reprendre';
+
+	/// fr: 'Terminer'
+	String get finish => 'Terminer';
+
+	/// fr: 'Parlez, le texte apparaît ici.'
+	String get placeholder => 'Parlez, le texte apparaît ici.';
+
+	/// fr: 'Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.'
+	String get permissionDenied => 'Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.';
+
+	/// fr: 'La reconnaissance vocale n’est pas disponible sur cet appareil.'
+	String get unavailable => 'La reconnaissance vocale n’est pas disponible sur cet appareil.';
+
+	/// fr: 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.'
+	String get interrupted => 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.';
+
+	/// fr: 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.'
+	String get onDeviceUnavailable => 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.';
 }
 
 // Path: failures
@@ -705,6 +836,28 @@ extension on Translations {
 			'account.title' => 'Mon compte',
 			'account.signOut' => 'Se déconnecter',
 			'account.noName' => 'Professeur',
+			'appreciations.title' => 'Relecture',
+			'appreciations.previous' => 'Élève précédent',
+			'appreciations.next' => 'Élève suivant',
+			'appreciations.caption' => ({required Object schoolClass, required Object period}) => '${schoolClass} · ${period}',
+			'appreciations.position' => ({required Object schoolClass, required Object index, required Object total}) => '${schoolClass} · élève ${index} sur ${total}',
+			'appreciations.label' => 'Appréciation',
+			'appreciations.hint' => 'Dictez l’appréciation ou écrivez-la ici.',
+			'appreciations.dictate' => 'Dicter l’appréciation',
+			'appreciations.redictate' => 'Redicter',
+			'appreciations.complete' => 'Compléter',
+			'appreciations.validate' => 'Valider et continuer',
+			'appreciations.validateLast' => 'Valider',
+			'appreciations.nextStudent' => ({required Object name}) => 'Suivant : ${name}',
+			'appreciations.lastStudent' => 'Dernier élève de la classe',
+			'appreciations.keepDraft' => 'Garder en brouillon',
+			'appreciations.statusDone' => 'Rédigée',
+			'appreciations.statusDraft' => 'Brouillon',
+			'appreciations.overLimit' => ({required Object count}) => '${count} caractères de trop pour l’ENT.',
+			'appreciations.missingTitle' => 'Élève introuvable',
+			'appreciations.missingMessage' => 'Cet élève ou sa classe n’existe plus.',
+			'appreciations.unavailable' => 'Les appréciations ne sont pas disponibles sur cette version de Voxo.',
+			'appreciations.accessDenied' => 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.',
 			'auth.signIn' => 'Se connecter',
 			'auth.register' => 'Créer un compte',
 			'auth.name' => 'Nom',
@@ -760,6 +913,21 @@ extension on Translations {
 			'classes.boneName' => '4e B',
 			'classes.unavailable' => 'Vos classes ne sont pas disponibles sur cette version de Voxo.',
 			'classes.accessDenied' => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.',
+			'dictation.live' => 'Transcription en direct',
+			'dictation.characters' => ({required Object count}) => '${count} caractères',
+			'dictation.charactersOfLimit' => ({required Object count, required Object limit}) => '${count} / ${limit} caractères',
+			'dictation.listening' => ({required Object time}) => '${time} · En écoute…',
+			'dictation.paused' => ({required Object time}) => '${time} · En pause',
+			'dictation.starting' => 'Préparation du micro…',
+			'dictation.restart' => 'Recommencer',
+			'dictation.pause' => 'Mettre en pause',
+			'dictation.resume' => 'Reprendre',
+			'dictation.finish' => 'Terminer',
+			'dictation.placeholder' => 'Parlez, le texte apparaît ici.',
+			'dictation.permissionDenied' => 'Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.',
+			'dictation.unavailable' => 'La reconnaissance vocale n’est pas disponible sur cet appareil.',
+			'dictation.interrupted' => 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.',
+			'dictation.onDeviceUnavailable' => 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.',
 			'failures.unknown' => 'Une erreur est survenue. Réessayez dans un instant.',
 			'gallery.title' => 'Galerie',
 			'gallery.subtitle' => 'Composants du design system Voxo',

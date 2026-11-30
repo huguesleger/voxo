@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Voxo utilise le micro pour dicter les appréciations de vos élèves. Aucun enregistrement n’est conservé.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Voxo transcrit votre dictée sur l’iPhone, sans l’envoyer à un serveur, pour rédiger les appréciations. Aucun enregistrement n’est conservé.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

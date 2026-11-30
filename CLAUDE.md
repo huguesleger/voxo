@@ -48,10 +48,17 @@ Toujours passer par `fvm` (version de Flutter fixée dans `.fvmrc`). `fvm` est d
 - Tests sur un faux export de même structure (`test/features/roster_import/pronote_fixture.dart`) : ne jamais copier un vrai export dans le dépôt.
 - Les paquets `archive` et `xml` restent pour écrire les fichiers `.xlsx` et `.ods` de l'export (étape 10) : `excel` et `spreadsheet_decoder` exigent `archive` 3, incompatible avec `flutter_gen`.
 
+## Dictée et fiche élève
+
+- `lib/features/dictation/` : `SpeechRecognizer` (domaine) et `SpeechToTextRecognizer` (paquet `speech_to_text`, français, ponctuation automatique, mode dictée, `onDevice: true`). Reconnaissance sur l'appareil uniquement (décision du 30 novembre 2026) : la voix n'est jamais envoyée à Apple ni à un serveur ; si l'appareil ne le permet pas, la dictée s'arrête avec `SpeechOnDeviceUnavailable` et un message qui explique d'activer la dictée en français. Sur Android, `onDevice` demande seulement de préférer le hors ligne (`EXTRA_PREFER_OFFLINE`) : à vérifier sur un vrai téléphone. Le `DictationCubit` relance l'écoute dès que le système la coupe (silence, fin de session) tant que le professeur n'a pas mis en pause ou terminé ; « Terminer » renvoie le texte à la fiche (`DictationPageRoute`, `push<String>`).
+- `lib/features/appreciations/` : la fiche élève (`AppreciationPageRoute`) lit l'année (période en cours, limite de caractères), la classe, les élèves et les appréciations de la période ; le brouillon s'enregistre une seconde après la dernière frappe et après chaque dictée ; « Valider et continuer » enregistre en « done » et passe à l'élève suivant (ordre alphabétique). Les écritures sont silencieuses : l'écran ne les attend pas, ce qui permet de travailler hors ligne.
+- Liste des élèves : un appui court ouvre la fiche, un appui long ouvre la modification du nom et des aménagements.
+- Permissions : `NSMicrophoneUsageDescription` et `NSSpeechRecognitionUsageDescription` (iOS), `RECORD_AUDIO` et la requête `RecognitionService` (Android).
+
 ## Règles produit
 
 - Les élèves et les classes se saisissent une seule fois et restent d'une période à l'autre.
-- Aucun enregistrement audio n'est conservé ni réécouté : seul le texte de l'appréciation est enregistré (décision du 29 novembre 2026, le lecteur audio de la maquette Relecture est retiré).
+- La dictée est transcrite sur l'appareil, jamais par un serveur. Aucun enregistrement audio n'est conservé ni réécouté : seul le texte de l'appréciation est enregistré (décision du 29 novembre 2026, le lecteur audio de la maquette Relecture est retiré).
 - Ne jamais envoyer le nom d'un élève à un service d'IA ni l'écrire dans les journaux (données de mineurs).
 - Les aménagements (PAP, PPS, AESH…) sont des données sensibles liées à la santé : ils ne quittent jamais l'app vers une IA ni les journaux, et l'export des appréciations ne les inclut pas sans demande explicite.
 - Isoler les données par professeur.

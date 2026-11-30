@@ -4,8 +4,8 @@ import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
-import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/classes/domain/entities/class_location.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/students_bone_mock.dart';
 import 'package:voxo/features/students/presentation/widgets/students_add_button.dart';
@@ -14,9 +14,9 @@ import 'package:voxo/features/students/presentation/widgets/students_header.dart
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
 
 class StudentsScreen extends StatelessWidget {
-  const StudentsScreen({required this.target, super.key});
+  const StudentsScreen({required this.location, super.key});
 
-  final RosterImportPageRoute target;
+  final ClassLocation location;
 
   @override
   Widget build(BuildContext context) => BlocBuilder<StudentsCubit, StudentsState>(
@@ -29,7 +29,7 @@ class StudentsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           StudentsHeader(
-            target: target,
+            location: location,
             loaded: switch (state) {
               final StudentsLoaded loaded => Some(loaded),
               StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
@@ -37,13 +37,15 @@ class StudentsScreen extends StatelessWidget {
           ),
           const SizedBox(height: VxSpacing.large),
           switch (state) {
-            StudentsLoading() => VxSkeletonizer(child: StudentsList(students: studentsBoneMock)),
+            StudentsLoading() => VxSkeletonizer(
+              child: StudentsList(location: location, students: studentsBoneMock),
+            ),
             StudentsMissing() => VxMessageView(
               placement: VxMessagePlacement.tab,
               title: Some(t.students.missingTitle),
               message: t.students.missingMessage,
             ),
-            final StudentsLoaded loaded => StudentsContent(loaded: loaded, target: target),
+            final StudentsLoaded loaded => StudentsContent(loaded: loaded, location: location),
             StudentsFailed(:final AppFailure failure) => FailureView(failure: failure),
           },
         ],

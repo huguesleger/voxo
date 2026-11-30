@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
+import 'package:voxo/core/router/routes.dart';
+import 'package:voxo/features/classes/domain/entities/class_location.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
@@ -11,7 +13,9 @@ import 'package:voxo/features/students/presentation/widgets/student_sheet.dart';
 import 'package:voxo/features/students/presentation/widgets/student_sheet_result.dart';
 
 class StudentsStudentCard extends StatelessWidget {
-  const StudentsStudentCard({required this.student, super.key});
+  const StudentsStudentCard({required this.location, required this.student, super.key});
+
+  final ClassLocation location;
 
   final Student student;
 
@@ -43,6 +47,13 @@ class StudentsStudentCard extends StatelessWidget {
               )
               .filter((List<String> codes) => codes.isNotEmpty)
               .map((List<String> codes) => StudentsAccommodationTags(codes: codes)),
-    onTap: Some(() => _edit(context)),
+    onTap: Some(
+      () => AppreciationPageRoute(
+        yearId: location.year.value,
+        classId: location.schoolClass.value,
+        studentId: student.id.value,
+      ).push<void>(context),
+    ),
+    onLongPress: Some(() => _edit(context)),
   );
 }

@@ -29,3 +29,6 @@ Option<SchoolYear> currentYear(List<SchoolYear> years) => years.fold(
     (SchoolYear latest) => year.id.value.compareTo(latest.id.value) > 0 ? Some(year) : Some(latest),
   ),
 );
+
+Option<SchoolYear> yearById(List<SchoolYear> years, SchoolYearId id) =>
+    Option<SchoolYear>.fromNullable(years.where((SchoolYear year) => year.id == id).firstOrNull);

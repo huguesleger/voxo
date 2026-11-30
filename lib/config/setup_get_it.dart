@@ -1,8 +1,13 @@
 import 'package:get_it/get_it.dart';
+import 'package:voxo/features/appreciations/data/data_sources/firestore_appreciations_data_source.dart';
+import 'package:voxo/features/appreciations/data/repositories/appreciations_repository_impl.dart';
+import 'package:voxo/features/appreciations/domain/appreciations_repository.dart';
 import 'package:voxo/core/firebase/firebase_connection.dart';
 import 'package:voxo/features/auth/data/data_sources/firebase_auth_data_source.dart';
 import 'package:voxo/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:voxo/features/auth/domain/auth_repository.dart';
+import 'package:voxo/features/dictation/data/speech_to_text_recognizer.dart';
+import 'package:voxo/features/dictation/domain/speech_recognizer.dart';
 import 'package:voxo/features/classes/data/data_sources/firestore_classes_data_source.dart';
 import 'package:voxo/features/classes/data/repositories/classes_repository_impl.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
@@ -29,4 +34,7 @@ void configureDependencies() => getIt
   ..registerLazySingleton<FirestoreStudentsDataSource>(() => FirestoreStudentsDataSource(getIt.get()))
   ..registerLazySingleton<StudentsRepository>(() => StudentsRepositoryImpl(getIt.get()))
   ..registerLazySingleton<RosterFileDataSource>(RosterFileDataSource.new)
-  ..registerLazySingleton<RosterRepository>(() => RosterRepositoryImpl(getIt.get()));
+  ..registerLazySingleton<RosterRepository>(() => RosterRepositoryImpl(getIt.get()))
+  ..registerLazySingleton<FirestoreAppreciationsDataSource>(() => FirestoreAppreciationsDataSource(getIt.get()))
+  ..registerLazySingleton<AppreciationsRepository>(() => AppreciationsRepositoryImpl(getIt.get()))
+  ..registerLazySingleton<SpeechRecognizer>(SpeechToTextRecognizer.new);

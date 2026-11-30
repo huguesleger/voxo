@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
-import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
 import 'package:voxo/features/school_years/domain/entities/school_year.dart';
@@ -46,9 +45,7 @@ void main() {
       tester,
       BlocProvider<StudentsCubit>.value(
         value: cubit,
-        child: const StudentsScreen(
-          target: RosterImportPageRoute(yearId: '2026-2027', classId: '4e B'),
-        ),
+        child: const StudentsScreen(location: (year: year, schoolClass: classId)),
       ),
     );
     await tester.pump();

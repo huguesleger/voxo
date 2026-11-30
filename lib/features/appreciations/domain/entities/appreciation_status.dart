@@ -1,0 +1,1 @@
+enum AppreciationStatus { draft, done }

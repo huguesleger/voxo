@@ -10,6 +10,7 @@ class VxListCard extends StatelessWidget {
     this.trailing = const None(),
     this.bottom = const None(),
     this.onTap = const None(),
+    this.onLongPress = const None(),
     super.key,
   });
 
@@ -19,6 +20,7 @@ class VxListCard extends StatelessWidget {
   final Option<Widget> trailing;
   final Option<Widget> bottom;
   final Option<VoidCallback> onTap;
+  final Option<VoidCallback> onLongPress;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -30,6 +32,7 @@ class VxListCard extends StatelessWidget {
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: onTap.toNullable(),
+      onLongPress: onLongPress.toNullable(),
       child: Padding(
         padding: const EdgeInsets.all(VxSpacing.fieldGap),
         child: Row(

@@ -8,10 +8,12 @@ part of 'routes.dart';
 
 List<RouteBase> get $appRoutes => [
   $accountPageRoute,
+  $appreciationPageRoute,
   $signInPageRoute,
   $registerPageRoute,
   $forgotPasswordPageRoute,
   $classesPageRoute,
+  $dictationPageRoute,
   $galleryPageRoute,
   $rosterImportPageRoute,
   $schoolYearPageRoute,
@@ -31,6 +33,39 @@ mixin $AccountPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/account');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $appreciationPageRoute => GoRouteData.$route(
+  path: '/years/:yearId/classes/:classId/students/:studentId',
+  hasOverriddenOnExit: false,
+  factory: $AppreciationPageRoute._fromState,
+);
+
+mixin $AppreciationPageRoute on GoRouteData {
+  static AppreciationPageRoute _fromState(GoRouterState state) => AppreciationPageRoute(
+    yearId: state.pathParameters['yearId']!,
+    classId: state.pathParameters['classId']!,
+    studentId: state.pathParameters['studentId']!,
+  );
+
+  AppreciationPageRoute get _self => this as AppreciationPageRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/years/${Uri.encodeComponent(_self.yearId)}/classes/${Uri.encodeComponent(_self.classId)}/students/${Uri.encodeComponent(_self.studentId)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -143,6 +178,34 @@ mixin $ClassesPageRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $dictationPageRoute => GoRouteData.$route(
+  path: '/dictation',
+  hasOverriddenOnExit: false,
+  factory: $DictationPageRoute._fromState,
+);
+
+mixin $DictationPageRoute on GoRouteData {
+  static DictationPageRoute _fromState(GoRouterState state) =>
+      DictationPageRoute($extra: state.extra as DictationRequest);
+
+  DictationPageRoute get _self => this as DictationPageRoute;
+
+  @override
+  String get location => GoRouteData.$location('/dictation');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
 }
 
 RouteBase get $galleryPageRoute => GoRouteData.$route(
