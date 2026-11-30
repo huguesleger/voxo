@@ -20,6 +20,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   flutter_localizations:
     sdk: flutter
+  flutter_native_splash: ^2.4.7
   flutter_svg: ^2.3.4
   fpdart: ^1.2.0
   get_it: ^8.3.0
@@ -76,3 +77,11 @@ flutter_launcher_icons:
   adaptive_icon_background: "#2B3A8C"
   adaptive_icon_foreground: "assets/icon/voxo_icon_foreground.png"
   adaptive_icon_monochrome: "assets/icon/voxo_icon_foreground.png"
+
+flutter_native_splash:
+  color: "#2B3A8C"
+  image: assets/splash/voxo_splash.png
+  android_12:
+    color: "#2B3A8C"
+    image: assets/splash/voxo_splash.png
+  web: false
