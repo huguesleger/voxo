@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/firebase/firebase_connection.dart';
+import 'package:voxo/core/firebase/firestore_write.dart';
 import 'package:voxo/features/school_years/data/mappers/school_year_mapper.dart';
 import 'package:voxo/features/school_years/domain/school_year_failure.dart';
 
@@ -45,10 +46,12 @@ final class FirestoreSchoolYearDataSource {
 
   TaskEither<AppFailure, Unit> createYear(String teacherId, String yearId, SchoolYearData data) =>
       _perform((FirebaseFirestore firestore) async {
-        await _years(
-          firestore,
-          teacherId,
-        ).doc(yearId).set(<String, Object?>{...data, 'createdAt': FieldValue.serverTimestamp()});
+        await confirmedOrQueued(
+          _years(
+            firestore,
+            teacherId,
+          ).doc(yearId).set(<String, Object?>{...data, 'createdAt': FieldValue.serverTimestamp()}),
+        );
         return unit;
       });
 

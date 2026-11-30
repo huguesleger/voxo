@@ -129,6 +129,7 @@ void main() {
   testWidgets('invites to import a list into an empty class', (WidgetTester tester) async {
     await pumpWith(tester, const <Student>[], const <Appreciation>[]);
     expect(find.text('Aucun élève dans cette classe'), findsOneWidget);
-    expect(find.text('Importer une liste'), findsWidgets);
+    expect(find.text('Importer une liste'), findsOneWidget);
+    expect(find.text('Ajouter un élève'), findsOneWidget);
   });
 }

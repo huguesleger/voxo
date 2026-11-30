@@ -12,6 +12,7 @@ import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/bloc/students_filter.dart';
+import 'package:voxo/features/students/presentation/widgets/students_add_button.dart';
 import 'package:voxo/features/students/presentation/widgets/students_departed.dart';
 import 'package:voxo/features/students/presentation/widgets/students_filters.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
@@ -43,7 +44,7 @@ class StudentsContent extends StatelessWidget {
           () => const <Widget>[],
           (AppFailure failure) => <Widget>[FailureView(failure: failure), const SizedBox(height: VxSpacing.medium)],
         ),
-        if (present.isEmpty)
+        if (present.isEmpty) ...<Widget>[
           VxMessageView(
             placement: VxMessagePlacement.tab,
             icon: const Some(VxIcons.classes),
@@ -58,8 +59,10 @@ class StudentsContent extends StatelessWidget {
                 ).push<void>(context),
               ),
             ),
-          )
-        else ...<Widget>[
+          ),
+          const SizedBox(height: VxSpacing.small),
+          const StudentsAddButton(),
+        ] else ...<Widget>[
           VxSearchField(hint: t.students.search, onChanged: Some(context.read<StudentsCubit>().search)),
           const SizedBox(height: VxSpacing.medium),
           StudentsFilters(
@@ -76,8 +79,8 @@ class StudentsContent extends StatelessWidget {
             )
           else
             StudentsList(location: location, students: shown, appreciations: loaded.appreciations),
+          StudentsListActions(location: location),
         ],
-        StudentsListActions(location: location),
         if (departed.isNotEmpty)
           StudentsDeparted(location: location, students: departed, appreciations: loaded.appreciations),
       ],

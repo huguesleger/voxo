@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/firebase/firebase_connection.dart';
+import 'package:voxo/core/firebase/firestore_write.dart';
 import 'package:voxo/features/students/data/mappers/student_mapper.dart';
 import 'package:voxo/features/students/domain/students_failure.dart';
 
@@ -56,17 +57,23 @@ final class FirestoreStudentsDataSource {
   TaskEither<AppFailure, Unit> addStudents(ClassPath path, List<StudentData> students) =>
       _perform((FirebaseFirestore firestore) async {
         final CollectionReference<StudentData> collection = _students(firestore, path);
-        for (int start = 0; start < students.length; start += _batchSize) {
-          final WriteBatch batch = firestore.batch();
-          for (final StudentData data in students.skip(start).take(_batchSize)) {
-            batch.set(collection.doc(), <String, Object?>{
-              ...data,
-              'archived': false,
-              'createdAt': FieldValue.serverTimestamp(),
-            });
-          }
-          await batch.commit();
-        }
+        final List<Future<void>> commits = <Future<void>>[
+          for (int start = 0; start < students.length; start += _batchSize)
+            students
+                .skip(start)
+                .take(_batchSize)
+                .fold(
+                  firestore.batch(),
+                  (WriteBatch batch, StudentData data) => batch
+                    ..set(collection.doc(), <String, Object?>{
+                      ...data,
+                      'archived': false,
+                      'createdAt': FieldValue.serverTimestamp(),
+                    }),
+                )
+                .commit(),
+        ];
+        await confirmedOrQueued(Future.wait(commits));
         return unit;
       });
 
