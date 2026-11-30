@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
+import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 
 const int maximumAppreciationLength = 3000;
@@ -38,3 +39,15 @@ Option<Student> neighbour(List<Student> students, StudentId current, int offset)
 
 int studentPosition(List<Student> students, StudentId current) =>
     students.indexWhere((Student student) => student.id == current) + 1;
+
+bool isWritten(Map<StudentId, Appreciation> saved, StudentId student) =>
+    Option<Appreciation>.fromNullable(saved[student]).match(
+      () => false,
+      (Appreciation appreciation) => appreciation.status == AppreciationStatus.done,
+    );
+
+int writtenCount(List<Student> students, Map<StudentId, Appreciation> saved) =>
+    students.where((Student student) => isWritten(saved, student.id)).length;
+
+Option<Student> nextToWrite(List<Student> students, Map<StudentId, Appreciation> saved) =>
+    Option<Student>.fromNullable(students.where((Student student) => !isWritten(saved, student.id)).firstOrNull);

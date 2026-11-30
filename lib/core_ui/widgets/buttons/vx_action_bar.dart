@@ -29,6 +29,7 @@ class VxActionBar extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(title, style: VxTextStyles.button.copyWith(color: VxColors.onBlue)),

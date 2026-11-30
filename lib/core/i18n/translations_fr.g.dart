@@ -796,6 +796,57 @@ class Translations$students$fr {
 
 	/// fr: 'PAP, PPS avec AESH…'
 	String get accommodationsHint => 'PAP, PPS avec AESH…';
+
+	/// fr: 'aucune appréciation rédigée'
+	String get writtenZero => 'aucune appréciation rédigée';
+
+	/// fr: '1 appréciation rédigée'
+	String get writtenSingle => '1 appréciation rédigée';
+
+	/// fr: '{count} appréciations rédigées'
+	String writtenSeveral({required Object count}) => '${count} appréciations rédigées';
+
+	/// fr: '{students} · {written}'
+	String summary({required Object students, required Object written}) => '${students} · ${written}';
+
+	/// fr: 'Tous · {count}'
+	String filterAll({required Object count}) => 'Tous · ${count}';
+
+	/// fr: 'À faire · {count}'
+	String filterTodo({required Object count}) => 'À faire · ${count}';
+
+	/// fr: 'Rédigées · {count}'
+	String filterWritten({required Object count}) => 'Rédigées · ${count}';
+
+	/// fr: 'Aucun élève dans cette liste.'
+	String get filterEmpty => 'Aucun élève dans cette liste.';
+
+	/// fr: 'Pas encore d’appréciation'
+	String get noAppreciation => 'Pas encore d’appréciation';
+
+	/// fr: 'Brouillon'
+	String get draftTag => 'Brouillon';
+
+	/// fr: 'Dicter la suite'
+	String get dictateNext => 'Dicter la suite';
+
+	/// fr: 'Prochaine : {name}'
+	String nextStudent({required Object name}) => 'Prochaine : ${name}';
+
+	/// fr: 'Relire la classe'
+	String get reviewClass => 'Relire la classe';
+
+	/// fr: 'Toutes les appréciations sont rédigées'
+	String get allWritten => 'Toutes les appréciations sont rédigées';
+
+	/// fr: 'Exporter la classe'
+	String get export => 'Exporter la classe';
+
+	/// fr: 'Dicter l’appréciation de {name}'
+	String dictate({required Object name}) => 'Dicter l’appréciation de ${name}';
+
+	/// fr: 'Importer une liste'
+	String get importList => 'Importer une liste';
 }
 
 // Path: welcome
@@ -1051,6 +1102,23 @@ extension on Translations {
 			'students.accessDenied' => 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.',
 			'students.accommodations' => 'Aménagements (facultatif)',
 			'students.accommodationsHint' => 'PAP, PPS avec AESH…',
+			'students.writtenZero' => 'aucune appréciation rédigée',
+			'students.writtenSingle' => '1 appréciation rédigée',
+			'students.writtenSeveral' => ({required Object count}) => '${count} appréciations rédigées',
+			'students.summary' => ({required Object students, required Object written}) => '${students} · ${written}',
+			'students.filterAll' => ({required Object count}) => 'Tous · ${count}',
+			'students.filterTodo' => ({required Object count}) => 'À faire · ${count}',
+			'students.filterWritten' => ({required Object count}) => 'Rédigées · ${count}',
+			'students.filterEmpty' => 'Aucun élève dans cette liste.',
+			'students.noAppreciation' => 'Pas encore d’appréciation',
+			'students.draftTag' => 'Brouillon',
+			'students.dictateNext' => 'Dicter la suite',
+			'students.nextStudent' => ({required Object name}) => 'Prochaine : ${name}',
+			'students.reviewClass' => 'Relire la classe',
+			'students.allWritten' => 'Toutes les appréciations sont rédigées',
+			'students.export' => 'Exporter la classe',
+			'students.dictate' => ({required Object name}) => 'Dicter l’appréciation de ${name}',
+			'students.importList' => 'Importer une liste',
 			'welcome.appName' => 'Voxo',
 			'welcome.tagline' => 'Les appréciations des bulletins à la voix.',
 			'welcome.title' => 'Vos appréciations,\nà voix haute.',

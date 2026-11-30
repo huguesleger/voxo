@@ -6,7 +6,11 @@ import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/features/auth/domain/entities/account.dart';
+import 'package:voxo/features/appreciations/domain/appreciations_repository.dart';
+import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
+import 'package:voxo/features/school_years/domain/entities/period.dart';
+import 'package:voxo/features/school_years/domain/school_year_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
 import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
@@ -21,11 +25,17 @@ class MockClassesRepository extends Mock implements ClassesRepository {}
 
 class MockStudentsRepository extends Mock implements StudentsRepository {}
 
+class MockSchoolYearRepository extends Mock implements SchoolYearRepository {}
+
+class MockAppreciationsRepository extends Mock implements AppreciationsRepository {}
+
 void main() {
   const SchoolYearId year = SchoolYearId('2026-2027');
   const ClassId classId = ClassId('4e B');
   late MockClassesRepository classes;
   late MockStudentsRepository students;
+  late MockSchoolYearRepository years;
+  late MockAppreciationsRepository appreciations;
   late StreamController<Either<AppFailure, Option<SchoolClass>>> classStream;
   late StreamController<Either<AppFailure, List<Student>>> studentStream;
 
@@ -40,10 +50,18 @@ void main() {
   setUp(() {
     classes = MockClassesRepository();
     students = MockStudentsRepository();
+    years = MockSchoolYearRepository();
+    appreciations = MockAppreciationsRepository();
     classStream = StreamController<Either<AppFailure, Option<SchoolClass>>>();
     studentStream = StreamController<Either<AppFailure, List<Student>>>();
     when(() => classes.watchClass(teacher, year, classId)).thenAnswer((_) => classStream.stream);
     when(() => students.watchStudents(teacher, year, classId)).thenAnswer((_) => studentStream.stream);
+    when(
+      () => years.watchYears(teacher),
+    ).thenAnswer((_) => Stream<Either<AppFailure, List<SchoolYear>>>.value(right(<SchoolYear>[schoolYear()])));
+    when(
+      () => appreciations.watchAppreciations(teacher, year, classId, Period.t1),
+    ).thenAnswer((_) => Stream<Either<AppFailure, List<Appreciation>>>.value(right(const <Appreciation>[])));
   });
 
   tearDown(() async {
@@ -55,8 +73,10 @@ void main() {
     teacher: teacher,
     year: year,
     schoolClass: classId,
+    years: years,
     classes: classes,
     students: students,
+    appreciations: appreciations,
     minimalLoading: Duration.zero,
   );
 

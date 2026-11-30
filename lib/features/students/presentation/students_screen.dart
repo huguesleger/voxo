@@ -8,10 +8,10 @@ import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/students_bone_mock.dart';
-import 'package:voxo/features/students/presentation/widgets/students_add_button.dart';
 import 'package:voxo/features/students/presentation/widgets/students_content.dart';
 import 'package:voxo/features/students/presentation/widgets/students_header.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
+import 'package:voxo/features/students/presentation/widgets/students_next_action.dart';
 
 class StudentsScreen extends StatelessWidget {
   const StudentsScreen({required this.location, super.key});
@@ -22,7 +22,7 @@ class StudentsScreen extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<StudentsCubit, StudentsState>(
     builder: (BuildContext context, StudentsState state) => VxPage(
       footer: switch (state) {
-        StudentsLoaded() => const Some(StudentsAddButton()),
+        final StudentsLoaded loaded => Some(StudentsNextAction(loaded: loaded, location: location)),
         StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
       },
       child: Column(
@@ -38,7 +38,7 @@ class StudentsScreen extends StatelessWidget {
           const SizedBox(height: VxSpacing.large),
           switch (state) {
             StudentsLoading() => VxSkeletonizer(
-              child: StudentsList(location: location, students: studentsBoneMock),
+              child: StudentsList(location: location, students: studentsBoneMock, appreciations: const {}),
             ),
             StudentsMissing() => VxMessageView(
               placement: VxMessagePlacement.tab,
