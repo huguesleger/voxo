@@ -20,5 +20,7 @@
   "missingTitle": "Élève introuvable",
   "missingMessage": "Cet élève ou sa classe n’existe plus.",
   "unavailable": "Les appréciations ne sont pas disponibles sur cette version de Voxo.",
-  "accessDenied": "Accès refusé aux appréciations. Reconnectez-vous puis réessayez."
+  "accessDenied": "Accès refusé aux appréciations. Reconnectez-vous puis réessayez.",
+  "copy": "Copier",
+  "copied": "Appréciation copiée : collez-la dans l’ENT."
 }

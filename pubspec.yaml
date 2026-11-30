@@ -26,6 +26,7 @@ dependencies:
   go_router: ^17.5.0
   intl: ^0.20.2
   lucide_icons_flutter: ^4.0.3
+  share_plus: ^13.3.1
   skeletonizer: ^3.0.0
   slang: ^4.19.2
   slang_flutter: ^4.19.0

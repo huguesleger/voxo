@@ -1,0 +1,21 @@
+{
+  "title": "Exporter",
+  "classes": "Classe",
+  "written": "{written} / {total} rédigées",
+  "missingSingle": "1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.",
+  "missingSeveral": "{count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.",
+  "format": "Format du fichier",
+  "excel": "Excel",
+  "libreOffice": "LibreOffice",
+  "preview": "Aperçu",
+  "lastName": "Nom",
+  "firstName": "Prénom",
+  "appreciation": "Appréciation",
+  "exportClass": "Exporter la {name} en .{extension}",
+  "exportAll": "Exporter toutes les classes",
+  "fileClass": "Voxo - {name} - {period}",
+  "fileAll": "Voxo - {year} - {period}",
+  "noClassTitle": "Aucune classe à exporter",
+  "noClassMessage": "Créez une classe et ajoutez vos élèves pour pouvoir exporter leurs appréciations.",
+  "shareFailure": "Le fichier n’a pas pu être partagé. Réessayez dans un instant."
+}

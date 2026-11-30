@@ -14,6 +14,7 @@ List<RouteBase> get $appRoutes => [
   $forgotPasswordPageRoute,
   $classesPageRoute,
   $dictationPageRoute,
+  $exportPageRoute,
   $galleryPageRoute,
   $rosterImportPageRoute,
   $schoolYearPageRoute,
@@ -206,6 +207,39 @@ mixin $DictationPageRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $exportPageRoute => GoRouteData.$route(
+  path: '/years/:yearId/export',
+  hasOverriddenOnExit: false,
+  factory: $ExportPageRoute._fromState,
+);
+
+mixin $ExportPageRoute on GoRouteData {
+  static ExportPageRoute _fromState(GoRouterState state) => ExportPageRoute(
+    yearId: state.pathParameters['yearId']!,
+    classId: state.uri.queryParameters['class-id'],
+  );
+
+  ExportPageRoute get _self => this as ExportPageRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/years/${Uri.encodeComponent(_self.yearId)}/export',
+    queryParams: {if (_self.classId != null) 'class-id': _self.classId},
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
 }
 
 RouteBase get $galleryPageRoute => GoRouteData.$route(

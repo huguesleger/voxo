@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
+import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
@@ -50,7 +51,10 @@ class StudentsHeader extends StatelessWidget {
                   style: VxRoundIconStyle.filled,
                   size: VxSpacing.tapTarget,
                   tooltip: Some(t.students.export),
-                  onPressed: () {},
+                  onPressed: () => ExportPageRoute(
+                    yearId: location.year.value,
+                    classId: location.schoolClass.value,
+                  ).push<void>(context),
                 ),
               ],
             ),

@@ -31,4 +31,5 @@ abstract final class VxIcons {
   static const IconData add = LucideIcons.plus;
   static const IconData importList = LucideIcons.fileUp;
   static const IconData paste = LucideIcons.clipboardPaste;
+  static const IconData copy = LucideIcons.copy;
 }

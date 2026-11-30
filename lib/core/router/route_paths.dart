@@ -11,3 +11,4 @@ const String accountPath = '/account';
 const String galleryPath = '/gallery';
 const String dictationPath = '/dictation';
 const String appreciationPath = '/years/:yearId/classes/:classId/students/:studentId';
+const String exportPath = '/years/:yearId/export';

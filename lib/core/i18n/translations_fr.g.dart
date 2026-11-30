@@ -46,6 +46,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$auth$fr auth = Translations$auth$fr.internal(_root);
 	late final Translations$classes$fr classes = Translations$classes$fr.internal(_root);
 	late final Translations$dictation$fr dictation = Translations$dictation$fr.internal(_root);
+	late final Translations$export$fr export = Translations$export$fr.internal(_root);
 	late final Translations$failures$fr failures = Translations$failures$fr.internal(_root);
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
 	late final Translations$rosterImport$fr rosterImport = Translations$rosterImport$fr.internal(_root);
@@ -145,6 +146,12 @@ class Translations$appreciations$fr {
 
 	/// fr: 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.'
 	String get accessDenied => 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.';
+
+	/// fr: 'Copier'
+	String get copy => 'Copier';
+
+	/// fr: 'Appréciation copiée : collez-la dans l’ENT.'
+	String get copied => 'Appréciation copiée : collez-la dans l’ENT.';
 }
 
 // Path: auth
@@ -382,6 +389,72 @@ class Translations$dictation$fr {
 
 	/// fr: 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.'
 	String get onDeviceUnavailable => 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.';
+}
+
+// Path: export
+class Translations$export$fr {
+	Translations$export$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Exporter'
+	String get title => 'Exporter';
+
+	/// fr: 'Classe'
+	String get classes => 'Classe';
+
+	/// fr: '{written} / {total} rédigées'
+	String written({required Object written, required Object total}) => '${written} / ${total} rédigées';
+
+	/// fr: '1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.'
+	String get missingSingle => '1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.';
+
+	/// fr: '{count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.'
+	String missingSeveral({required Object count}) => '${count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.';
+
+	/// fr: 'Format du fichier'
+	String get format => 'Format du fichier';
+
+	/// fr: 'Excel'
+	String get excel => 'Excel';
+
+	/// fr: 'LibreOffice'
+	String get libreOffice => 'LibreOffice';
+
+	/// fr: 'Aperçu'
+	String get preview => 'Aperçu';
+
+	/// fr: 'Nom'
+	String get lastName => 'Nom';
+
+	/// fr: 'Prénom'
+	String get firstName => 'Prénom';
+
+	/// fr: 'Appréciation'
+	String get appreciation => 'Appréciation';
+
+	/// fr: 'Exporter la {name} en .{extension}'
+	String exportClass({required Object name, required Object extension}) => 'Exporter la ${name} en .${extension}';
+
+	/// fr: 'Exporter toutes les classes'
+	String get exportAll => 'Exporter toutes les classes';
+
+	/// fr: 'Voxo - {name} - {period}'
+	String fileClass({required Object name, required Object period}) => 'Voxo - ${name} - ${period}';
+
+	/// fr: 'Voxo - {year} - {period}'
+	String fileAll({required Object year, required Object period}) => 'Voxo - ${year} - ${period}';
+
+	/// fr: 'Aucune classe à exporter'
+	String get noClassTitle => 'Aucune classe à exporter';
+
+	/// fr: 'Créez une classe et ajoutez vos élèves pour pouvoir exporter leurs appréciations.'
+	String get noClassMessage => 'Créez une classe et ajoutez vos élèves pour pouvoir exporter leurs appréciations.';
+
+	/// fr: 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.'
+	String get shareFailure => 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.';
 }
 
 // Path: failures
@@ -909,6 +982,8 @@ extension on Translations {
 			'appreciations.missingMessage' => 'Cet élève ou sa classe n’existe plus.',
 			'appreciations.unavailable' => 'Les appréciations ne sont pas disponibles sur cette version de Voxo.',
 			'appreciations.accessDenied' => 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.',
+			'appreciations.copy' => 'Copier',
+			'appreciations.copied' => 'Appréciation copiée : collez-la dans l’ENT.',
 			'auth.signIn' => 'Se connecter',
 			'auth.register' => 'Créer un compte',
 			'auth.name' => 'Nom',
@@ -979,6 +1054,25 @@ extension on Translations {
 			'dictation.unavailable' => 'La reconnaissance vocale n’est pas disponible sur cet appareil.',
 			'dictation.interrupted' => 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.',
 			'dictation.onDeviceUnavailable' => 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.',
+			'export.title' => 'Exporter',
+			'export.classes' => 'Classe',
+			'export.written' => ({required Object written, required Object total}) => '${written} / ${total} rédigées',
+			'export.missingSingle' => '1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.',
+			'export.missingSeveral' => ({required Object count}) => '${count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.',
+			'export.format' => 'Format du fichier',
+			'export.excel' => 'Excel',
+			'export.libreOffice' => 'LibreOffice',
+			'export.preview' => 'Aperçu',
+			'export.lastName' => 'Nom',
+			'export.firstName' => 'Prénom',
+			'export.appreciation' => 'Appréciation',
+			'export.exportClass' => ({required Object name, required Object extension}) => 'Exporter la ${name} en .${extension}',
+			'export.exportAll' => 'Exporter toutes les classes',
+			'export.fileClass' => ({required Object name, required Object period}) => 'Voxo - ${name} - ${period}',
+			'export.fileAll' => ({required Object year, required Object period}) => 'Voxo - ${year} - ${period}',
+			'export.noClassTitle' => 'Aucune classe à exporter',
+			'export.noClassMessage' => 'Créez une classe et ajoutez vos élèves pour pouvoir exporter leurs appréciations.',
+			'export.shareFailure' => 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.',
 			'failures.unknown' => 'Une erreur est survenue. Réessayez dans un instant.',
 			'gallery.title' => 'Galerie',
 			'gallery.subtitle' => 'Composants du design system Voxo',

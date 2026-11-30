@@ -11,6 +11,9 @@ import 'package:voxo/features/dictation/domain/speech_recognizer.dart';
 import 'package:voxo/features/classes/data/data_sources/firestore_classes_data_source.dart';
 import 'package:voxo/features/classes/data/repositories/classes_repository_impl.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
+import 'package:voxo/features/export/data/data_sources/share_data_source.dart';
+import 'package:voxo/features/export/data/repositories/export_repository_impl.dart';
+import 'package:voxo/features/export/domain/export_repository.dart';
 import 'package:voxo/features/roster_import/data/data_sources/roster_file_data_source.dart';
 import 'package:voxo/features/roster_import/data/repositories/roster_repository_impl.dart';
 import 'package:voxo/features/roster_import/domain/roster_repository.dart';
@@ -37,4 +40,6 @@ void configureDependencies() => getIt
   ..registerLazySingleton<RosterRepository>(() => RosterRepositoryImpl(getIt.get()))
   ..registerLazySingleton<FirestoreAppreciationsDataSource>(() => FirestoreAppreciationsDataSource(getIt.get()))
   ..registerLazySingleton<AppreciationsRepository>(() => AppreciationsRepositoryImpl(getIt.get()))
-  ..registerLazySingleton<SpeechRecognizer>(SpeechToTextRecognizer.new);
+  ..registerLazySingleton<SpeechRecognizer>(SpeechToTextRecognizer.new)
+  ..registerLazySingleton<ShareDataSource>(ShareDataSource.new)
+  ..registerLazySingleton<ExportRepository>(() => ExportRepositoryImpl(getIt.get()));

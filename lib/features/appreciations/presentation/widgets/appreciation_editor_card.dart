@@ -5,6 +5,7 @@ import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/appreciations/presentation/bloc/appreciation_cubit.dart';
+import 'package:voxo/features/appreciations/presentation/widgets/appreciation_copy_button.dart';
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_counter.dart';
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_text_editor.dart';
 
@@ -24,6 +25,7 @@ class AppreciationEditorCard extends StatelessWidget {
               child: Text(t.appreciations.label, style: VxTextStyles.caption.copyWith(color: VxColors.ink)),
             ),
             AppreciationCounter(text: editing.text, limit: editing.year.characterLimit),
+            AppreciationCopyButton(text: editing.text),
           ],
         ),
         const SizedBox(height: VxSpacing.small),
