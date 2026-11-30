@@ -1,5 +1,6 @@
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
+import 'package:voxo/features/account/domain/account_failure.dart';
 import 'package:voxo/features/auth/domain/auth_failure.dart';
 import 'package:voxo/features/appreciations/domain/appreciations_failure.dart';
 import 'package:voxo/features/classes/domain/classes_failure.dart';
@@ -16,6 +17,8 @@ String failureMessage(AppFailure failure) => switch (failure) {
   WeakPassword() => t.auth.weakPassword,
   InvalidEmail() => t.auth.invalidEmail,
   AuthNetworkFailure() => t.auth.networkFailure,
+  TooManyAttempts() => t.auth.tooManyAttempts,
+  AccountDataDeletionFailure() => t.account.deletionFailure,
   SchoolYearUnavailable() => t.schoolYears.unavailable,
   SchoolYearAccessDenied() => t.schoolYears.accessDenied,
   ClassesUnavailable() => t.classes.unavailable,

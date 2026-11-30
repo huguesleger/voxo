@@ -88,6 +88,25 @@ describe('isolation between teachers', () => {
   });
 });
 
+describe('account deletion', () => {
+  test('a teacher deletes all her data, another teacher cannot', async () => {
+    const firestore = await seedClass('claire');
+    await setDoc(doc(firestore, `${classPath('claire')}/appreciations/t1_lea`), appreciation());
+    const other = db('marc');
+    await assertFails(deleteDoc(doc(other, `${classPath('claire')}/appreciations/t1_lea`)));
+    await assertFails(deleteDoc(doc(other, `${classPath('claire')}/students/lea`)));
+    await assertFails(deleteDoc(doc(other, 'teachers/claire/schoolYears/y2026')));
+    await assertFails(deleteDoc(doc(other, 'teachers/claire')));
+    await assertSucceeds(deleteDoc(doc(firestore, `${classPath('claire')}/appreciations/t1_lea`)));
+    await assertSucceeds(deleteDoc(doc(firestore, `${classPath('claire')}/students/lea`)));
+    await assertSucceeds(deleteDoc(doc(firestore, classPath('claire'))));
+    await assertSucceeds(deleteDoc(doc(firestore, 'teachers/claire/schoolYears/y2026')));
+    await assertSucceeds(deleteDoc(doc(firestore, 'teachers/claire')));
+    const remaining = await getDocs(collection(firestore, 'teachers/claire/schoolYears'));
+    if (!remaining.empty) throw new Error('school years remain');
+  });
+});
+
 describe('school years', () => {
   test('rejects an unknown period or a period of the other kind', async () => {
     const firestore = db('claire');

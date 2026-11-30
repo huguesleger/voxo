@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:voxo/core/core.dart';
+import 'package:voxo/features/account/domain/teacher_data_repository.dart';
 import 'package:voxo/features/account/presentation/account_screen.dart';
 import 'package:voxo/features/account/presentation/bloc/account_cubit.dart';
 import 'package:voxo/features/auth/domain/auth_repository.dart';
@@ -12,9 +15,15 @@ import '../../../helpers/pump_screen.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
+class MockTeacherDataRepository extends Mock implements TeacherDataRepository {}
+
 void main() {
-  testWidgets('shows the signed in teacher and the sign out action', (WidgetTester tester) async {
-    final MockAuthRepository repository = MockAuthRepository();
+  late MockAuthRepository repository;
+  late MockTeacherDataRepository teacherData;
+
+  Future<void> pumpAccount(WidgetTester tester) async {
+    repository = MockAuthRepository();
+    teacherData = MockTeacherDataRepository();
     when(() => repository.watchSession()).thenAnswer(
       (_) => Stream<Option<Account>>.value(
         const Some(Account(id: AccountId('claire'), email: 'claire@example.test', name: Some('Claire Dupont'))),
@@ -28,15 +37,57 @@ void main() {
       MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<SessionCubit>.value(value: session),
-          BlocProvider<AccountCubit>(create: (_) => AccountCubit(repository: repository)),
+          BlocProvider<AccountCubit>(
+            create: (_) => AccountCubit(
+              teacher: const AccountId('claire'),
+              repository: repository,
+              teacherData: teacherData,
+              minimalLoading: Duration.zero,
+            ),
+          ),
         ],
         child: const AccountScreen(),
       ),
     );
+  }
 
+  testWidgets('shows the signed in teacher and the account actions', (WidgetTester tester) async {
+    await pumpAccount(tester);
     expect(find.text('Claire Dupont'), findsOneWidget);
     expect(find.text('claire@example.test'), findsOneWidget);
     expect(find.text('CD'), findsOneWidget);
     expect(find.text('Se déconnecter'), findsOneWidget);
+    expect(find.text('Supprimer mon compte'), findsOneWidget);
+  });
+
+  testWidgets('asks the password before deleting the account', (WidgetTester tester) async {
+    await pumpAccount(tester);
+    when(() => repository.reauthenticate('secret')).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+    when(() => teacherData.deleteAll(const AccountId('claire'))).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+    when(() => repository.deleteAccount()).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+
+    await tester.tap(find.text('Supprimer mon compte'));
+    await tester.pumpAndSettle();
+    final Finder confirm = find.widgetWithText(FilledButton, 'Supprimer définitivement');
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+
+    await tester.enterText(find.byType(TextField), 'secret');
+    await tester.pump();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+
+    verify(() => repository.reauthenticate('secret')).called(1);
+    verify(() => teacherData.deleteAll(const AccountId('claire'))).called(1);
+    verify(() => repository.deleteAccount()).called(1);
+  });
+
+  testWidgets('cancels without deleting anything', (WidgetTester tester) async {
+    await pumpAccount(tester);
+    await tester.tap(find.text('Supprimer mon compte'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    expect(find.text('Supprimer définitivement'), findsNothing);
+    verifyNever(() => repository.reauthenticate(any()));
   });
 }

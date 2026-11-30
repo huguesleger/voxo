@@ -13,6 +13,10 @@ final class AccountSigningOut extends AccountState {
   const AccountSigningOut();
 }
 
+final class AccountDeleting extends AccountState {
+  const AccountDeleting();
+}
+
 final class AccountFailed extends AccountState {
   const AccountFailed(this.failure);
   final AppFailure failure;

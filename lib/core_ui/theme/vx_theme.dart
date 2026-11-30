@@ -11,6 +11,18 @@ abstract final class VxTheme {
     foregroundColor: WidgetStatePropertyAll<Color>(VxColors.onBlue),
   );
 
+  static const ButtonStyle dangerButton = ButtonStyle(
+    backgroundColor: WidgetStateProperty<Color>.fromMap(<WidgetStatesConstraint, Color>{
+      WidgetState.disabled: VxColors.disabled,
+      WidgetState.any: VxColors.error,
+    }),
+    foregroundColor: WidgetStatePropertyAll<Color>(VxColors.onBlue),
+  );
+
+  static const ButtonStyle dangerTextButton = ButtonStyle(
+    foregroundColor: WidgetStatePropertyAll<Color>(VxColors.error),
+  );
+
   static ThemeData light() => ThemeData(
     useMaterial3: true,
     fontFamily: FontFamily.inter,

@@ -7,7 +7,7 @@ import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/account/presentation/bloc/account_cubit.dart';
 import 'package:voxo/features/account/presentation/widgets/account_profile_card.dart';
-import 'package:voxo/features/account/presentation/widgets/account_sign_out_button.dart';
+import 'package:voxo/features/account/presentation/widgets/account_actions.dart';
 
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
@@ -16,8 +16,8 @@ class AccountScreen extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<AccountCubit, AccountState>(
     builder: (BuildContext context, AccountState state) => VxPage(
       footer: switch (state) {
-        AccountIdle() || AccountFailed() => const Some(AccountSignOutButton()),
-        AccountSigningOut() => const None(),
+        AccountIdle() || AccountFailed() => const Some(AccountActions()),
+        AccountSigningOut() || AccountDeleting() => const None(),
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -27,7 +27,7 @@ class AccountScreen extends StatelessWidget {
           const AccountProfileCard(),
           ...switch (state) {
             AccountIdle() => const <Widget>[],
-            AccountSigningOut() => const <Widget>[SizedBox(height: VxSpacing.large), VxLoader()],
+            AccountSigningOut() || AccountDeleting() => const <Widget>[SizedBox(height: VxSpacing.large), VxLoader()],
             AccountFailed(:final AppFailure failure) => <Widget>[
               const SizedBox(height: VxSpacing.medium),
               FailureView(failure: failure),

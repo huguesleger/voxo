@@ -16,6 +16,8 @@
   "mintAction": "Commencer",
   "outlinedAction": "Redicter",
   "textAction": "Garder en brouillon",
+  "dangerAction": "Supprimer définitivement",
+  "dangerTextAction": "Supprimer mon compte",
   "nextTitle": "Dicter la suite",
   "nextSubtitle": "Prochaine : Léa Martin",
   "period": "1er trimestre",

@@ -38,6 +38,22 @@ final class FirebaseAuthDataSource {
     return unit;
   });
 
+  TaskEither<AppFailure, Unit> reauthenticate(String password) => _perform((auth) async {
+    final user = _requireCurrentUser(auth);
+    await user.reauthenticateWithCredential(
+      EmailAuthProvider.credential(
+        email: Option.fromNullable(user.email).getOrElse(() => throw StateError('Missing email')),
+        password: password,
+      ),
+    );
+    return unit;
+  });
+
+  TaskEither<AppFailure, Unit> deleteAccount() => _perform((auth) async {
+    await _requireCurrentUser(auth).delete();
+    return unit;
+  });
+
   TaskEither<AppFailure, Unit> sendPasswordReset(String email) => _perform((auth) async {
     await auth.setLanguageCode('fr');
     await auth.sendPasswordResetEmail(email: email);
@@ -86,6 +102,9 @@ final class FirebaseAuthDataSource {
         ),
       );
 
+  User _requireCurrentUser(FirebaseAuth auth) =>
+      Option.fromNullable(auth.currentUser).getOrElse(() => throw StateError('No signed in user'));
+
   User _requireUser(UserCredential credential) => Option.fromNullable(
     credential.user,
   ).getOrElse(() => throw StateError('Missing Firebase user'));
@@ -105,6 +124,7 @@ final class FirebaseAuthDataSource {
             'weak-password' => const WeakPassword(),
             'invalid-email' => const InvalidEmail(),
             'network-request-failed' => const AuthNetworkFailure(),
+            'too-many-requests' => const TooManyAttempts(),
             _ => const UnknownFailure(),
           };
         })

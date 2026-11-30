@@ -1,5 +1,13 @@
 {
   "title": "Mon compte",
   "signOut": "Se déconnecter",
-  "noName": "Professeur"
+  "noName": "Professeur",
+  "deleteTitle": "Supprimer mon compte",
+  "deleteExplanation": "Vos années, classes, élèves et appréciations seront effacés définitivement, puis votre compte.",
+  "deleteWarning": "Cette action est irréversible. Exportez vos classes avant si vous voulez garder vos appréciations.",
+  "password": "Mot de passe",
+  "passwordHint": "Saisissez votre mot de passe pour confirmer",
+  "deleteConfirm": "Supprimer définitivement",
+  "cancel": "Annuler",
+  "deletionFailure": "La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées."
 }

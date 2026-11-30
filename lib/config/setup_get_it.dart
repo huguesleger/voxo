@@ -3,6 +3,9 @@ import 'package:voxo/features/appreciations/data/data_sources/firestore_apprecia
 import 'package:voxo/features/appreciations/data/repositories/appreciations_repository_impl.dart';
 import 'package:voxo/features/appreciations/domain/appreciations_repository.dart';
 import 'package:voxo/core/firebase/firebase_connection.dart';
+import 'package:voxo/features/account/data/data_sources/firestore_teacher_data_source.dart';
+import 'package:voxo/features/account/data/repositories/teacher_data_repository_impl.dart';
+import 'package:voxo/features/account/domain/teacher_data_repository.dart';
 import 'package:voxo/features/auth/data/data_sources/firebase_auth_data_source.dart';
 import 'package:voxo/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:voxo/features/auth/domain/auth_repository.dart';
@@ -30,6 +33,8 @@ void configureDependencies() => getIt
   ..registerLazySingleton<FirebaseConnection>(FirebaseConnection.new)
   ..registerLazySingleton<FirebaseAuthDataSource>(() => FirebaseAuthDataSource(getIt.get()))
   ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt.get()))
+  ..registerLazySingleton<FirestoreTeacherDataSource>(() => FirestoreTeacherDataSource(getIt.get()))
+  ..registerLazySingleton<TeacherDataRepository>(() => TeacherDataRepositoryImpl(getIt.get()))
   ..registerLazySingleton<FirestoreSchoolYearDataSource>(() => FirestoreSchoolYearDataSource(getIt.get()))
   ..registerLazySingleton<SchoolYearRepository>(() => SchoolYearRepositoryImpl(getIt.get()))
   ..registerLazySingleton<FirestoreClassesDataSource>(() => FirestoreClassesDataSource(getIt.get()))

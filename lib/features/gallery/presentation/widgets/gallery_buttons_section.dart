@@ -32,6 +32,13 @@ class GalleryButtonsSection extends StatelessWidget {
           ),
         ],
       ),
+      FilledButton(style: VxTheme.dangerButton, onPressed: () {}, child: Text(t.gallery.dangerAction)),
+      TextButton.icon(
+        style: VxTheme.dangerTextButton,
+        onPressed: () {},
+        icon: const Icon(VxIcons.delete, size: 18),
+        label: Text(t.gallery.dangerTextAction),
+      ),
       VxActionBar(
         title: t.gallery.nextTitle,
         subtitle: Some(t.gallery.nextSubtitle),

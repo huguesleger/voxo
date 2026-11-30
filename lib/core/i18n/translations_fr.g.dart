@@ -71,6 +71,30 @@ class Translations$account$fr {
 
 	/// fr: 'Professeur'
 	String get noName => 'Professeur';
+
+	/// fr: 'Supprimer mon compte'
+	String get deleteTitle => 'Supprimer mon compte';
+
+	/// fr: 'Vos années, classes, élèves et appréciations seront effacés définitivement, puis votre compte.'
+	String get deleteExplanation => 'Vos années, classes, élèves et appréciations seront effacés définitivement, puis votre compte.';
+
+	/// fr: 'Cette action est irréversible. Exportez vos classes avant si vous voulez garder vos appréciations.'
+	String get deleteWarning => 'Cette action est irréversible. Exportez vos classes avant si vous voulez garder vos appréciations.';
+
+	/// fr: 'Mot de passe'
+	String get password => 'Mot de passe';
+
+	/// fr: 'Saisissez votre mot de passe pour confirmer'
+	String get passwordHint => 'Saisissez votre mot de passe pour confirmer';
+
+	/// fr: 'Supprimer définitivement'
+	String get deleteConfirm => 'Supprimer définitivement';
+
+	/// fr: 'Annuler'
+	String get cancel => 'Annuler';
+
+	/// fr: 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.'
+	String get deletionFailure => 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.';
 }
 
 // Path: appreciations
@@ -278,6 +302,9 @@ class Translations$auth$fr {
 
 	/// fr: 'Vous vous en souvenez ?'
 	String get rememberPassword => 'Vous vous en souvenez ?';
+
+	/// fr: 'Trop d’essais. Patientez quelques minutes avant de réessayer.'
+	String get tooManyAttempts => 'Trop d’essais. Patientez quelques minutes avant de réessayer.';
 }
 
 // Path: classes
@@ -527,6 +554,12 @@ class Translations$gallery$fr {
 
 	/// fr: 'Garder en brouillon'
 	String get textAction => 'Garder en brouillon';
+
+	/// fr: 'Supprimer définitivement'
+	String get dangerAction => 'Supprimer définitivement';
+
+	/// fr: 'Supprimer mon compte'
+	String get dangerTextAction => 'Supprimer mon compte';
 
 	/// fr: 'Dicter la suite'
 	String get nextTitle => 'Dicter la suite';
@@ -960,6 +993,14 @@ extension on Translations {
 			'account.title' => 'Mon compte',
 			'account.signOut' => 'Se déconnecter',
 			'account.noName' => 'Professeur',
+			'account.deleteTitle' => 'Supprimer mon compte',
+			'account.deleteExplanation' => 'Vos années, classes, élèves et appréciations seront effacés définitivement, puis votre compte.',
+			'account.deleteWarning' => 'Cette action est irréversible. Exportez vos classes avant si vous voulez garder vos appréciations.',
+			'account.password' => 'Mot de passe',
+			'account.passwordHint' => 'Saisissez votre mot de passe pour confirmer',
+			'account.deleteConfirm' => 'Supprimer définitivement',
+			'account.cancel' => 'Annuler',
+			'account.deletionFailure' => 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.',
 			'appreciations.title' => 'Relecture',
 			'appreciations.previous' => 'Élève précédent',
 			'appreciations.next' => 'Élève suivant',
@@ -1023,6 +1064,7 @@ extension on Translations {
 			'auth.resetSentMessage' => ({required Object email}) => 'Si un compte existe pour ${email}, vous allez recevoir un lien pour choisir un nouveau mot de passe. Pensez à regarder dans les courriers indésirables.',
 			'auth.backToSignIn' => 'Retour à la connexion',
 			'auth.rememberPassword' => 'Vous vous en souvenez ?',
+			'auth.tooManyAttempts' => 'Trop d’essais. Patientez quelques minutes avant de réessayer.',
 			'classes.title' => 'Mes classes',
 			'classes.settings' => 'Mon compte',
 			'classes.noYearTitle' => 'Préparez votre année',
@@ -1091,6 +1133,8 @@ extension on Translations {
 			'gallery.mintAction' => 'Commencer',
 			'gallery.outlinedAction' => 'Redicter',
 			'gallery.textAction' => 'Garder en brouillon',
+			'gallery.dangerAction' => 'Supprimer définitivement',
+			'gallery.dangerTextAction' => 'Supprimer mon compte',
 			'gallery.nextTitle' => 'Dicter la suite',
 			'gallery.nextSubtitle' => 'Prochaine : Léa Martin',
 			'gallery.period' => '1er trimestre',

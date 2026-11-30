@@ -23,3 +23,7 @@ final class InvalidEmail extends AppFailure {
 final class AuthNetworkFailure extends AppFailure {
   const AuthNetworkFailure();
 }
+
+final class TooManyAttempts extends AppFailure {
+  const TooManyAttempts();
+}

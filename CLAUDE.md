@@ -61,6 +61,10 @@ Toujours passer par `fvm` (version de Flutter fixée dans `.fvmrc`). `fvm` est d
 - Colonnes : Nom, Prénom, Appréciation de la période en cours. Seuls les élèves présents ; une appréciation n'est exportée que rédigée (statut done), sinon la case reste vide. Les aménagements ne sont jamais exportés.
 - Fichiers écrits à la main avec `archive` et `xml` (`data/writers/xlsx_writer.dart`, `ods_writer.dart`, `mimetype` en premier et non compressé) : `excel` et `spreadsheet_decoder` exigent `archive` 3, incompatible avec `flutter_gen`. Le fichier part par la feuille de partage (`share_plus`, `ShareDataSource`) : Enregistrer dans Fichiers, Mail, Drive…
 
+## Compte
+
+- `lib/features/account/` : « Mon compte » (réglages de l'accueil) montre le professeur, « Se déconnecter » et « Supprimer mon compte ». La suppression demande le mot de passe dans une feuille (`AccountDeleteSheet`), puis le `AccountCubit` enchaîne : réauthentification (`AuthRepository.reauthenticate`, Firebase l'exige avant de supprimer un compte), effacement de tout `teachers/{uid}` (`TeacherDataRepository.deleteAll` : appréciations, élèves, classes, années puis le document du professeur, lus depuis le serveur et supprimés par lots de 400), puis suppression du compte Firebase Auth. Un mot de passe faux n'efface rien ; si l'effacement des données échoue, le compte reste et un nouvel essai efface le reste. La session passe ensuite à déconnecté et le routeur revient à l'accueil.
+
 ## Règles produit
 
 - Les élèves et les classes se saisissent une seule fois et restent d'une période à l'autre.

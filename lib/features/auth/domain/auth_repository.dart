@@ -11,6 +11,8 @@ abstract interface class AuthRepository {
     String password,
   );
   TaskEither<AppFailure, Unit> signOut();
+  TaskEither<AppFailure, Unit> reauthenticate(String password);
+  TaskEither<AppFailure, Unit> deleteAccount();
   TaskEither<AppFailure, Unit> sendPasswordReset(String email);
   Stream<Option<Account>> watchSession();
 }

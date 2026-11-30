@@ -26,6 +26,12 @@ final class AuthRepositoryImpl implements AuthRepository {
   TaskEither<AppFailure, Unit> signOut() => _source.signOut();
 
   @override
+  TaskEither<AppFailure, Unit> reauthenticate(String password) => _source.reauthenticate(password);
+
+  @override
+  TaskEither<AppFailure, Unit> deleteAccount() => _source.deleteAccount();
+
+  @override
   TaskEither<AppFailure, Unit> sendPasswordReset(String email) => _source.sendPasswordReset(email);
 
   @override
