@@ -23,5 +23,5 @@ class ClassesPeriodChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      VxSelectChip(label: periodLabel(year.activePeriod), onPressed: () => _choose(context));
+      VxSelectChip(label: periodLabel(year.activePeriod), onPressed: () => _choose(context), onBlue: true);
 }

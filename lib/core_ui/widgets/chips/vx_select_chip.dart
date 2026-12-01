@@ -2,17 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 
 class VxSelectChip extends StatelessWidget {
-  const VxSelectChip({required this.label, required this.onPressed, super.key});
+  const VxSelectChip({required this.label, required this.onPressed, this.onBlue = false, super.key});
 
   final String label;
   final VoidCallback onPressed;
+  final bool onBlue;
 
   @override
   Widget build(BuildContext context) => Material(
-    color: VxColors.surface,
-    shape: const RoundedRectangleBorder(
+    color: onBlue ? VxColors.blueSurface : VxColors.surface,
+    shape: RoundedRectangleBorder(
       borderRadius: VxRadius.pill,
-      side: BorderSide(color: VxColors.line),
+      side: onBlue ? BorderSide.none : const BorderSide(color: VxColors.line),
     ),
     child: InkWell(
       customBorder: const StadiumBorder(),
@@ -22,9 +23,9 @@ class VxSelectChip extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(label, style: VxTextStyles.tag.copyWith(color: VxColors.blue)),
+            Text(label, style: VxTextStyles.tag.copyWith(color: onBlue ? VxColors.onBlue : VxColors.blue)),
             const SizedBox(width: VxSpacing.extraSmall),
-            const Icon(VxIcons.dropdown, size: 14, color: VxColors.blue),
+            Icon(VxIcons.dropdown, size: 14, color: onBlue ? VxColors.onBlue : VxColors.blue),
           ],
         ),
       ),

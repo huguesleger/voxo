@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/classes/domain/rules/class_progress_rules.dart';
 import 'package:voxo/features/classes/presentation/bloc/classes_cubit.dart';
 import 'package:voxo/features/classes/presentation/classes_bone_mock.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_content.dart';
@@ -11,38 +12,39 @@ import 'package:voxo/features/classes/presentation/widgets/classes_header.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_list.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_new_class_button.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_no_year_view.dart';
+import 'package:voxo/features/classes/presentation/widgets/classes_resume_card.dart';
 
 class ClassesScreen extends StatelessWidget {
   const ClassesScreen({super.key});
 
   @override
   Widget build(BuildContext context) => BlocBuilder<ClassesCubit, ClassesState>(
-    builder: (BuildContext context, ClassesState state) => VxPage(
+    builder: (BuildContext context, ClassesState state) => VxBandPage(
       footer: switch (state) {
         ClassesLoaded() => const Some(ClassesNewClassButton()),
         ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          ClassesHeader(
-            period: switch (state) {
-              ClassesLoaded(:final year) => Some(year),
-              ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
-            },
-          ),
-          const SizedBox(height: VxSpacing.large),
-          switch (state) {
-            ClassesLoading() => VxSkeletonizer(child: ClassesList(overview: classesBoneMock)),
-            ClassesWithoutYear() => const ClassesNoYearView(),
-            ClassesLoaded(:final overview, :final writeFailure) => ClassesContent(
-              overview: overview,
-              writeFailure: writeFailure,
-            ),
-            ClassesFailed(:final AppFailure failure) => FailureView(failure: failure),
-          },
-        ],
+      header: ClassesHeader(
+        overview: switch (state) {
+          ClassesLoaded(:final overview) => Some(overview),
+          ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
+        },
       ),
+      overlap: switch (state) {
+        ClassesLoaded(:final overview) => resumePoint(
+          overview,
+        ).map((ResumePoint point) => ClassesResumeCard(year: overview.year.id, point: point)),
+        ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
+      },
+      child: switch (state) {
+        ClassesLoading() => VxSkeletonizer(child: ClassesList(overview: classesBoneMock)),
+        ClassesWithoutYear() => const ClassesNoYearView(),
+        ClassesLoaded(:final overview, :final writeFailure) => ClassesContent(
+          overview: overview,
+          writeFailure: writeFailure,
+        ),
+        ClassesFailed(:final AppFailure failure) => FailureView(failure: failure),
+      },
     ),
   );
 }

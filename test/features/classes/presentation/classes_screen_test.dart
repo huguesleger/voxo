@@ -115,8 +115,8 @@ void main() {
         '6e A': <Appreciation>[appreciation(student('Inès', 'Benali'), AppreciationStatus.done)],
       },
     );
-    expect(find.text('Appréciations rédigées ce trimestre'), findsOneWidget);
-    expect(find.text('2 / 4', findRichText: true), findsOneWidget);
+    expect(find.text('2 / 4 appréciations rédigées', findRichText: true), findsOneWidget);
+    expect(find.text('Vos classes · 3'), findsOneWidget);
     expect(find.text('Reprendre là où vous en étiez'), findsOneWidget);
     expect(find.text('4e B · Hugo Moreau'), findsOneWidget);
     expect(find.text('1 / 2 appréciations'), findsOneWidget);
@@ -124,5 +124,12 @@ void main() {
     expect(find.text('Terminée'), findsOneWidget);
     expect(find.text('À commencer'), findsOneWidget);
     expect(find.text('Nouvelle classe'), findsOneWidget);
+  });
+
+  testWidgets('invites to import the list of an empty class', (WidgetTester tester) async {
+    await pumpWith(tester, <SchoolYear>[schoolYear()], <SchoolClass>[schoolClass('4e A')]);
+    expect(find.text('Vide'), findsOneWidget);
+    expect(find.text('Aucun élève'), findsOneWidget);
+    expect(find.text('Importer la liste'), findsOneWidget);
   });
 }

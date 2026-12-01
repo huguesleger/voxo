@@ -17,4 +17,5 @@ abstract final class VxSpacing {
   static const recordButton = 76.0;
   static const controlButton = 48.0;
   static const navigationItem = 52.0;
+  static const bandOverlap = 44.0;
 }

@@ -29,6 +29,7 @@ WritingCount yearCount(YearOverview overview) => overview.classes
     });
 
 ClassStatus classStatus(WritingCount count) => switch (count) {
+  (written: _, total: 0) => ClassStatus.empty,
   (written: 0, total: _) => ClassStatus.notStarted,
   (written: final int written, total: final int total) when written >= total => ClassStatus.done,
   _ => ClassStatus.inProgress,

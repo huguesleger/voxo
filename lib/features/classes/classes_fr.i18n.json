@@ -1,6 +1,5 @@
 {
   "title": "Mes classes",
-  "settings": "Mon compte",
   "noYearTitle": "Préparez votre année",
   "noYearMessage": "Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.",
   "noYearAction": "Préparer l’année",
@@ -15,13 +14,17 @@
   "boneName": "4e B",
   "unavailable": "Vos classes ne sont pas disponibles sur cette version de Voxo.",
   "accessDenied": "Accès refusé à vos classes. Reconnectez-vous puis réessayez.",
-  "summaryTrimester": "Appréciations rédigées ce trimestre",
-  "summarySemester": "Appréciations rédigées ce semestre",
   "resume": "Reprendre là où vous en étiez",
   "resumeTarget": "{className} · {student}",
   "resumeAction": "Reprendre la dictée",
   "count": "{written} / {total} appréciations",
   "statusDone": "Terminée",
   "statusInProgress": "En cours",
-  "statusNotStarted": "À commencer"
+  "statusNotStarted": "À commencer",
+  "written": "appréciations rédigées",
+  "yourClasses": "Vos classes · {count}",
+  "noStudents": "Aucun élève",
+  "separator": " · ",
+  "importList": "Importer la liste",
+  "statusEmpty": "Vide"
 }

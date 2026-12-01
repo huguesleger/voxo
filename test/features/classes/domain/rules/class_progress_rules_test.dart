@@ -41,7 +41,7 @@ void main() {
   });
 
   test('gives the status of a class', () {
-    expect(classStatus((written: 0, total: 0)), ClassStatus.notStarted);
+    expect(classStatus((written: 0, total: 0)), ClassStatus.empty);
     expect(classStatus((written: 0, total: 3)), ClassStatus.notStarted);
     expect(classStatus((written: 1, total: 3)), ClassStatus.inProgress);
     expect(classStatus((written: 3, total: 3)), ClassStatus.done);

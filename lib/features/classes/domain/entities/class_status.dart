@@ -1,1 +1,1 @@
-enum ClassStatus { notStarted, inProgress, done }
+enum ClassStatus { empty, notStarted, inProgress, done }

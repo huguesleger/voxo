@@ -6,7 +6,6 @@ import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/year_overview.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_list.dart';
-import 'package:voxo/features/classes/presentation/widgets/classes_summary_card.dart';
 
 class ClassesContent extends StatelessWidget {
   const ClassesContent({required this.overview, required this.writeFailure, super.key});
@@ -30,8 +29,7 @@ class ClassesContent extends StatelessWidget {
           message: t.classes.emptyMessage,
         )
       else ...<Widget>[
-        ClassesSummaryCard(overview: overview),
-        const SizedBox(height: VxSpacing.large),
+        VxSectionTitle(title: t.classes.yourClasses(count: overview.classes.length)),
         ClassesList(overview: overview),
       ],
     ],

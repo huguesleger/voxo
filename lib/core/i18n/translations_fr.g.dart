@@ -319,9 +319,6 @@ class Translations$classes$fr {
 	/// fr: 'Mes classes'
 	String get title => 'Mes classes';
 
-	/// fr: 'Mon compte'
-	String get settings => 'Mon compte';
-
 	/// fr: 'Préparez votre année'
 	String get noYearTitle => 'Préparez votre année';
 
@@ -364,12 +361,6 @@ class Translations$classes$fr {
 	/// fr: 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.'
 	String get accessDenied => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.';
 
-	/// fr: 'Appréciations rédigées ce trimestre'
-	String get summaryTrimester => 'Appréciations rédigées ce trimestre';
-
-	/// fr: 'Appréciations rédigées ce semestre'
-	String get summarySemester => 'Appréciations rédigées ce semestre';
-
 	/// fr: 'Reprendre là où vous en étiez'
 	String get resume => 'Reprendre là où vous en étiez';
 
@@ -390,6 +381,24 @@ class Translations$classes$fr {
 
 	/// fr: 'À commencer'
 	String get statusNotStarted => 'À commencer';
+
+	/// fr: 'appréciations rédigées'
+	String get written => 'appréciations rédigées';
+
+	/// fr: 'Vos classes · {count}'
+	String yourClasses({required Object count}) => 'Vos classes · ${count}';
+
+	/// fr: 'Aucun élève'
+	String get noStudents => 'Aucun élève';
+
+	/// fr: ' · '
+	String get separator => ' · ';
+
+	/// fr: 'Importer la liste'
+	String get importList => 'Importer la liste';
+
+	/// fr: 'Vide'
+	String get statusEmpty => 'Vide';
 }
 
 // Path: dictation
@@ -1112,7 +1121,6 @@ extension on Translations {
 			'auth.rememberPassword' => 'Vous vous en souvenez ?',
 			'auth.tooManyAttempts' => 'Trop d’essais. Patientez quelques minutes avant de réessayer.',
 			'classes.title' => 'Mes classes',
-			'classes.settings' => 'Mon compte',
 			'classes.noYearTitle' => 'Préparez votre année',
 			'classes.noYearMessage' => 'Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.',
 			'classes.noYearAction' => 'Préparer l’année',
@@ -1127,8 +1135,6 @@ extension on Translations {
 			'classes.boneName' => '4e B',
 			'classes.unavailable' => 'Vos classes ne sont pas disponibles sur cette version de Voxo.',
 			'classes.accessDenied' => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.',
-			'classes.summaryTrimester' => 'Appréciations rédigées ce trimestre',
-			'classes.summarySemester' => 'Appréciations rédigées ce semestre',
 			'classes.resume' => 'Reprendre là où vous en étiez',
 			'classes.resumeTarget' => ({required Object className, required Object student}) => '${className} · ${student}',
 			'classes.resumeAction' => 'Reprendre la dictée',
@@ -1136,6 +1142,12 @@ extension on Translations {
 			'classes.statusDone' => 'Terminée',
 			'classes.statusInProgress' => 'En cours',
 			'classes.statusNotStarted' => 'À commencer',
+			'classes.written' => 'appréciations rédigées',
+			'classes.yourClasses' => ({required Object count}) => 'Vos classes · ${count}',
+			'classes.noStudents' => 'Aucun élève',
+			'classes.separator' => ' · ',
+			'classes.importList' => 'Importer la liste',
+			'classes.statusEmpty' => 'Vide',
 			'dictation.live' => 'Transcription en direct',
 			'dictation.characters' => ({required Object count}) => '${count} caractères',
 			'dictation.charactersOfLimit' => ({required Object count, required Object limit}) => '${count} / ${limit} caractères',

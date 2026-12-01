@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
-import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/classes/domain/entities/year_overview.dart';
+import 'package:voxo/features/classes/domain/rules/class_progress_rules.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_period_chip.dart';
-import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 
 class ClassesHeader extends StatelessWidget {
-  const ClassesHeader({required this.period, super.key});
+  const ClassesHeader({required this.overview, super.key});
 
-  final Option<SchoolYear> period;
+  final Option<YearOverview> overview;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -17,24 +17,26 @@ class ClassesHeader extends StatelessWidget {
     children: <Widget>[
       Row(
         children: <Widget>[
-          const VxLogo(),
-          const Spacer(),
-          VxRoundIconButton(
-            icon: VxIcons.settings,
-            tooltip: Some(t.classes.settings),
-            onPressed: () => const AccountPageRoute().go(context),
-          ),
-        ],
-      ),
-      const SizedBox(height: VxSpacing.medium),
-      Row(
-        children: <Widget>[
           Expanded(
-            child: Semantics(header: true, child: Text(t.classes.title, style: VxTextStyles.headline)),
+            child: Semantics(header: true, child: Text(t.classes.title, style: VxTextStyles.display)),
           ),
-          ...period.match(() => const <Widget>[], (SchoolYear year) => <Widget>[ClassesPeriodChip(year: year)]),
+          ...overview.match(
+            () => const <Widget>[],
+            (YearOverview overview) => <Widget>[ClassesPeriodChip(year: overview.year)],
+          ),
         ],
       ),
+      ...overview.filter((YearOverview overview) => overview.classes.isNotEmpty).match(() => const <Widget>[], (
+        YearOverview overview,
+      ) {
+        final WritingCount count = yearCount(overview);
+        return <Widget>[
+          const SizedBox(height: VxSpacing.large),
+          VxStatFigure(value: count.written, total: count.total, label: Some(t.classes.written)),
+          const SizedBox(height: VxSpacing.medium),
+          VxProgressBar(value: writingRatio(count), onBlue: true),
+        ];
+      }),
     ],
   );
 }

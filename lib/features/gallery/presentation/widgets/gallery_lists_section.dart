@@ -18,6 +18,8 @@ class GalleryListsSection extends StatelessWidget {
             Text(t.gallery.statLabel, style: VxTextStyles.caption.copyWith(color: VxColors.onBlueMuted)),
             const SizedBox(height: VxSpacing.small),
             const VxStatFigure(value: 47, total: 112),
+            const SizedBox(height: VxSpacing.small),
+            VxSelectChip(label: t.gallery.period, onPressed: () {}, onBlue: true),
             const SizedBox(height: VxSpacing.fieldGap),
             const VxProgressBar(value: 47 / 112, onBlue: true),
           ],
