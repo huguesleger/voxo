@@ -51,6 +51,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
 	late final Translations$rosterImport$fr rosterImport = Translations$rosterImport$fr.internal(_root);
 	late final Translations$schoolYears$fr schoolYears = Translations$schoolYears$fr.internal(_root);
+	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
 	late final Translations$students$fr students = Translations$students$fr.internal(_root);
 	late final Translations$welcome$fr welcome = Translations$welcome$fr.internal(_root);
 }
@@ -362,6 +363,33 @@ class Translations$classes$fr {
 
 	/// fr: 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.'
 	String get accessDenied => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.';
+
+	/// fr: 'Appréciations rédigées ce trimestre'
+	String get summaryTrimester => 'Appréciations rédigées ce trimestre';
+
+	/// fr: 'Appréciations rédigées ce semestre'
+	String get summarySemester => 'Appréciations rédigées ce semestre';
+
+	/// fr: 'Reprendre là où vous en étiez'
+	String get resume => 'Reprendre là où vous en étiez';
+
+	/// fr: '{className} · {student}'
+	String resumeTarget({required Object className, required Object student}) => '${className} · ${student}';
+
+	/// fr: 'Reprendre la dictée'
+	String get resumeAction => 'Reprendre la dictée';
+
+	/// fr: '{written} / {total} appréciations'
+	String count({required Object written, required Object total}) => '${written} / ${total} appréciations';
+
+	/// fr: 'Terminée'
+	String get statusDone => 'Terminée';
+
+	/// fr: 'En cours'
+	String get statusInProgress => 'En cours';
+
+	/// fr: 'À commencer'
+	String get statusNotStarted => 'À commencer';
 }
 
 // Path: dictation
@@ -820,6 +848,24 @@ class Translations$schoolYears$fr {
 	String get accessDenied => 'Accès refusé à vos données. Reconnectez-vous puis réessayez.';
 }
 
+// Path: shell
+class Translations$shell$fr {
+	Translations$shell$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Classes'
+	String get classes => 'Classes';
+
+	/// fr: 'Exporter'
+	String get export => 'Exporter';
+
+	/// fr: 'Réglages'
+	String get settings => 'Réglages';
+}
+
 // Path: students
 class Translations$students$fr {
 	Translations$students$fr.internal(this._root);
@@ -1081,6 +1127,15 @@ extension on Translations {
 			'classes.boneName' => '4e B',
 			'classes.unavailable' => 'Vos classes ne sont pas disponibles sur cette version de Voxo.',
 			'classes.accessDenied' => 'Accès refusé à vos classes. Reconnectez-vous puis réessayez.',
+			'classes.summaryTrimester' => 'Appréciations rédigées ce trimestre',
+			'classes.summarySemester' => 'Appréciations rédigées ce semestre',
+			'classes.resume' => 'Reprendre là où vous en étiez',
+			'classes.resumeTarget' => ({required Object className, required Object student}) => '${className} · ${student}',
+			'classes.resumeAction' => 'Reprendre la dictée',
+			'classes.count' => ({required Object written, required Object total}) => '${written} / ${total} appréciations',
+			'classes.statusDone' => 'Terminée',
+			'classes.statusInProgress' => 'En cours',
+			'classes.statusNotStarted' => 'À commencer',
 			'dictation.live' => 'Transcription en direct',
 			'dictation.characters' => ({required Object count}) => '${count} caractères',
 			'dictation.charactersOfLimit' => ({required Object count, required Object limit}) => '${count} / ${limit} caractères',
@@ -1215,6 +1270,9 @@ extension on Translations {
 			'schoolYears.choosePeriod' => 'Période en cours',
 			'schoolYears.unavailable' => 'Vos données ne sont pas disponibles sur cette version de Voxo.',
 			'schoolYears.accessDenied' => 'Accès refusé à vos données. Reconnectez-vous puis réessayez.',
+			'shell.classes' => 'Classes',
+			'shell.export' => 'Exporter',
+			'shell.settings' => 'Réglages',
 			'students.zero' => 'Aucun élève',
 			'students.single' => '1 élève',
 			'students.several' => ({required Object count}) => '${count} élèves',

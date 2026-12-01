@@ -36,7 +36,7 @@ class GalleryListsSection extends StatelessWidget {
         title: t.gallery.className,
         subtitle: Some(t.gallery.classProgress),
         leading: const Some(VxBadgeTile(label: '6e')),
-        trailing: Some(VxTag(label: t.gallery.classDone, tone: VxTone.mint)),
+        titleEnd: Some(VxTag(label: t.gallery.classDone, tone: VxTone.mint)),
         bottom: const Some(VxProgressBar(value: 1, tone: VxTone.mint)),
         onTap: Some(() {}),
       ),

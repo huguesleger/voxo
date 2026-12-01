@@ -7,6 +7,7 @@ class VxListCard extends StatelessWidget {
     required this.title,
     this.subtitle = const None(),
     this.titleTrailing = const None(),
+    this.titleEnd = const None(),
     this.leading = const None(),
     this.trailing = const None(),
     this.bottom = const None(),
@@ -18,6 +19,7 @@ class VxListCard extends StatelessWidget {
   final String title;
   final Option<String> subtitle;
   final Option<Widget> titleTrailing;
+  final Option<Widget> titleEnd;
   final Option<Widget> leading;
   final Option<Widget> trailing;
   final Option<Widget> bottom;
@@ -49,12 +51,27 @@ class VxListCard extends StatelessWidget {
                 children: <Widget>[
                   Row(
                     children: <Widget>[
-                      Flexible(
-                        child: Text(title, style: VxTextStyles.itemTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Expanded(
+                        child: Row(
+                          children: <Widget>[
+                            Flexible(
+                              child: Text(
+                                title,
+                                style: VxTextStyles.itemTitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            ...titleTrailing.match(
+                              () => const <Widget>[],
+                              (Widget badge) => <Widget>[const SizedBox(width: VxSpacing.small), badge],
+                            ),
+                          ],
+                        ),
                       ),
-                      ...titleTrailing.match(
+                      ...titleEnd.match(
                         () => const <Widget>[],
-                        (Widget badge) => <Widget>[const SizedBox(width: VxSpacing.small), badge],
+                        (Widget end) => <Widget>[const SizedBox(width: VxSpacing.small), end],
                       ),
                     ],
                   ),

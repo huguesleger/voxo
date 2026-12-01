@@ -7,12 +7,11 @@ part of 'routes.dart';
 // **************************************************************************
 
 List<RouteBase> get $appRoutes => [
-  $accountPageRoute,
+  $mainShellRoute,
   $appreciationPageRoute,
   $signInPageRoute,
   $registerPageRoute,
   $forgotPasswordPageRoute,
-  $classesPageRoute,
   $dictationPageRoute,
   $exportPageRoute,
   $galleryPageRoute,
@@ -23,11 +22,80 @@ List<RouteBase> get $appRoutes => [
   $welcomePageRoute,
 ];
 
-RouteBase get $accountPageRoute => GoRouteData.$route(
-  path: '/account',
-  hasOverriddenOnExit: false,
-  factory: $AccountPageRoute._fromState,
+RouteBase get $mainShellRoute => StatefulShellRouteData.$route(
+  factory: $MainShellRouteExtension._fromState,
+  branches: [
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(
+          path: '/classes',
+          hasOverriddenOnExit: false,
+          factory: $ClassesPageRoute._fromState,
+        ),
+      ],
+    ),
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(
+          path: '/export',
+          hasOverriddenOnExit: false,
+          factory: $ExportTabPageRoute._fromState,
+        ),
+      ],
+    ),
+    StatefulShellBranchData.$branch(
+      routes: [
+        GoRouteData.$route(
+          path: '/account',
+          hasOverriddenOnExit: false,
+          factory: $AccountPageRoute._fromState,
+        ),
+      ],
+    ),
+  ],
 );
+
+extension $MainShellRouteExtension on MainShellRoute {
+  static MainShellRoute _fromState(GoRouterState state) => const MainShellRoute();
+}
+
+mixin $ClassesPageRoute on GoRouteData {
+  static ClassesPageRoute _fromState(GoRouterState state) => const ClassesPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/classes');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ExportTabPageRoute on GoRouteData {
+  static ExportTabPageRoute _fromState(GoRouterState state) => const ExportTabPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/export');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
 
 mixin $AccountPageRoute on GoRouteData {
   static AccountPageRoute _fromState(GoRouterState state) => const AccountPageRoute();
@@ -142,31 +210,6 @@ mixin $ForgotPasswordPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/forgot-password');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) => context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-RouteBase get $classesPageRoute => GoRouteData.$route(
-  path: '/classes',
-  hasOverriddenOnExit: false,
-  factory: $ClassesPageRoute._fromState,
-);
-
-mixin $ClassesPageRoute on GoRouteData {
-  static ClassesPageRoute _fromState(GoRouterState state) => const ClassesPageRoute();
-
-  @override
-  String get location => GoRouteData.$location('/classes');
 
   @override
   void go(BuildContext context) => context.go(location);

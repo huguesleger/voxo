@@ -1,6 +1,5 @@
 part of 'package:voxo/core/router/routes.dart';
 
-@TypedGoRoute<AccountPageRoute>(path: accountPath)
 class AccountPageRoute extends GoRouteData with $AccountPageRoute {
   const AccountPageRoute();
 

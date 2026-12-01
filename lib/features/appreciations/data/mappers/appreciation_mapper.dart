@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
@@ -20,6 +21,10 @@ Option<Appreciation> firestoreToAppreciation(AppreciationData data) =>
           status: Option<AppreciationStatus>.fromNullable(
             AppreciationStatus.values.asNameMap()[data['status']],
           ).getOrElse(() => AppreciationStatus.draft),
+          updatedAt: switch (data['updatedAt']) {
+            final Timestamp timestamp => Some(timestamp.toDate()),
+            _ => const None(),
+          },
         ),
       ),
     );

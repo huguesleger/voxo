@@ -12,7 +12,7 @@ class ExportPageRoute extends GoRouteData with $ExportPageRoute {
     SignedIn(:final Account account) => BlocProvider<ExportCubit>(
       create: (_) => ExportCubit(
         teacher: account.id,
-        year: SchoolYearId(yearId),
+        year: Some(SchoolYearId(yearId)),
         initialClass: Option<String>.fromNullable(classId).map(ClassId.new),
       )..watch(),
       child: const ExportScreen(),

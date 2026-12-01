@@ -14,18 +14,17 @@ final class ClassesWithoutYear extends ClassesState {
 }
 
 final class ClassesLoaded extends ClassesState {
-  const ClassesLoaded({required this.year, required this.classes, required this.writeFailure});
+  const ClassesLoaded({required this.overview, required this.writeFailure});
 
-  final SchoolYear year;
-  final List<SchoolClass> classes;
+  final YearOverview overview;
   final Option<AppFailure> writeFailure;
 
-  ClassesLoaded copyWith({SchoolYear? year, List<SchoolClass>? classes, Option<AppFailure>? writeFailure}) =>
-      ClassesLoaded(
-        year: year ?? this.year,
-        classes: classes ?? this.classes,
-        writeFailure: writeFailure ?? this.writeFailure,
-      );
+  SchoolYear get year => overview.year;
+
+  List<SchoolClass> get classes => overview.classes;
+
+  ClassesLoaded copyWith({YearOverview? overview, Option<AppFailure>? writeFailure}) =>
+      ClassesLoaded(overview: overview ?? this.overview, writeFailure: writeFailure ?? this.writeFailure);
 }
 
 final class ClassesFailed extends ClassesState {

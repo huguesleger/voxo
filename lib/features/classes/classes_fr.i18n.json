@@ -14,5 +14,14 @@
   "create": "Créer la classe",
   "boneName": "4e B",
   "unavailable": "Vos classes ne sont pas disponibles sur cette version de Voxo.",
-  "accessDenied": "Accès refusé à vos classes. Reconnectez-vous puis réessayez."
+  "accessDenied": "Accès refusé à vos classes. Reconnectez-vous puis réessayez.",
+  "summaryTrimester": "Appréciations rédigées ce trimestre",
+  "summarySemester": "Appréciations rédigées ce semestre",
+  "resume": "Reprendre là où vous en étiez",
+  "resumeTarget": "{className} · {student}",
+  "resumeAction": "Reprendre la dictée",
+  "count": "{written} / {total} appréciations",
+  "statusDone": "Terminée",
+  "statusInProgress": "En cours",
+  "statusNotStarted": "À commencer"
 }

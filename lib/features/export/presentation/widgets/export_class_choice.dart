@@ -5,6 +5,7 @@ import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
+import 'package:voxo/features/classes/domain/entities/year_overview.dart';
 import 'package:voxo/features/export/presentation/bloc/export_cubit.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
@@ -15,7 +16,7 @@ class ExportClassChoice extends StatelessWidget {
   final ExportReady ready;
 
   String _progress(SchoolClass schoolClass) {
-    final ClassExportData data = ready.data[schoolClass.id] ?? (students: const [], appreciations: const {});
+    final ClassProgress data = ready.data[schoolClass.id] ?? (students: const [], appreciations: const {});
     final List<Student> present = presentStudents(data.students);
     return t.export.written(written: writtenCount(present, data.appreciations), total: present.length);
   }

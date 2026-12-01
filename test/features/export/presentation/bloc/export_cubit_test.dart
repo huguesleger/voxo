@@ -8,6 +8,7 @@ import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
+import 'package:voxo/features/classes/domain/use_cases/watch_year_overview.dart';
 import 'package:voxo/features/export/domain/entities/export_document.dart';
 import 'package:voxo/features/export/domain/entities/export_format.dart';
 import 'package:voxo/features/export/domain/entities/export_sheet.dart';
@@ -84,12 +85,9 @@ void main() {
 
   ExportCubit build({Option<ClassId> initialClass = const None()}) => ExportCubit(
     teacher: teacher,
-    year: year,
+    year: const Some(year),
     initialClass: initialClass,
-    years: years,
-    classes: classes,
-    students: students,
-    appreciations: appreciations,
+    overview: WatchYearOverview(years: years, classes: classes, students: students, appreciations: appreciations),
     export: export,
     minimalLoading: Duration.zero,
   );

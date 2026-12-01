@@ -22,7 +22,10 @@ class ExportScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          VxTopBar(title: t.export.title, onBack: Some(() => Navigator.of(context).maybePop())),
+          VxTopBar(
+            title: t.export.title,
+            onBack: Navigator.of(context).canPop() ? Some(() => Navigator.of(context).maybePop()) : const None(),
+          ),
           const SizedBox(height: VxSpacing.large),
           switch (state) {
             ExportLoading() => const VxLoader(),

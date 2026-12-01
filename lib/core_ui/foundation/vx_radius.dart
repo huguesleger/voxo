@@ -9,4 +9,5 @@ abstract final class VxRadius {
   static const pill = BorderRadius.all(Radius.circular(99));
   static const button = BorderRadius.all(Radius.circular(16));
   static const sheet = BorderRadius.vertical(top: Radius.circular(28));
+  static const navigation = BorderRadius.all(Radius.circular(34));
 }

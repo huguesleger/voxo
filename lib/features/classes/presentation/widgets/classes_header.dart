@@ -22,7 +22,7 @@ class ClassesHeader extends StatelessWidget {
           VxRoundIconButton(
             icon: VxIcons.settings,
             tooltip: Some(t.classes.settings),
-            onPressed: () => const AccountPageRoute().push<void>(context),
+            onPressed: () => const AccountPageRoute().go(context),
           ),
         ],
       ),

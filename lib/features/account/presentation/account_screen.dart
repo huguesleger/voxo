@@ -22,7 +22,10 @@ class AccountScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          VxTopBar(title: t.account.title, onBack: Some(() => Navigator.of(context).maybePop())),
+          VxTopBar(
+            title: t.account.title,
+            onBack: Navigator.of(context).canPop() ? Some(() => Navigator.of(context).maybePop()) : const None(),
+          ),
           const SizedBox(height: VxSpacing.large),
           const AccountProfileCard(),
           ...switch (state) {

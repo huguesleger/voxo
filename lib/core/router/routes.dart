@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fpdart/fpdart.dart' show Option;
+import 'package:fpdart/fpdart.dart' show None, Option, Some;
 import 'package:go_router/go_router.dart';
+import 'package:voxo/core/presentation/widgets/main_shell.dart';
 import 'package:voxo/core/router/route_paths.dart';
 import 'package:voxo/features/account/presentation/account_screen.dart';
 import 'package:voxo/features/appreciations/presentation/appreciation_screen.dart';
@@ -35,6 +36,7 @@ import 'package:voxo/features/students/presentation/students_screen.dart';
 import 'package:voxo/features/welcome/presentation/welcome_screen.dart';
 
 part 'routes.g.dart';
+part 'package:voxo/core/router/main_shell_route.dart';
 part 'package:voxo/features/account/presentation/account_page_route.dart';
 part 'package:voxo/features/appreciations/presentation/appreciation_page_route.dart';
 part 'package:voxo/features/auth/presentation/auth_page_route.dart';
@@ -42,6 +44,7 @@ part 'package:voxo/features/auth/presentation/forgot_password_page_route.dart';
 part 'package:voxo/features/classes/presentation/classes_page_route.dart';
 part 'package:voxo/features/dictation/presentation/dictation_page_route.dart';
 part 'package:voxo/features/export/presentation/export_page_route.dart';
+part 'package:voxo/features/export/presentation/export_tab_page_route.dart';
 part 'package:voxo/features/gallery/presentation/gallery_page_route.dart';
 part 'package:voxo/features/roster_import/presentation/roster_import_page_route.dart';
 part 'package:voxo/features/school_years/presentation/school_year_page_route.dart';

@@ -1,7 +1,5 @@
 part of 'package:voxo/features/export/presentation/bloc/export_cubit.dart';
 
-typedef ClassExportData = ({List<Student> students, Map<StudentId, Appreciation> appreciations});
-
 @immutable
 sealed class ExportState {
   const ExportState();
@@ -27,7 +25,7 @@ final class ExportReady extends ExportState {
 
   final SchoolYear year;
   final List<SchoolClass> classes;
-  final Map<ClassId, ClassExportData> data;
+  final Map<ClassId, ClassProgress> data;
   final ClassId selected;
   final ExportFormat format;
   final Option<AppFailure> failure;
@@ -35,7 +33,7 @@ final class ExportReady extends ExportState {
   ExportReady copyWith({
     SchoolYear? year,
     List<SchoolClass>? classes,
-    Map<ClassId, ClassExportData>? data,
+    Map<ClassId, ClassProgress>? data,
     ClassId? selected,
     ExportFormat? format,
     Option<AppFailure>? failure,
