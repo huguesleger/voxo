@@ -6,6 +6,7 @@ import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
+import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/students_bone_mock.dart';
 import 'package:voxo/features/students/presentation/widgets/students_content.dart';
@@ -20,36 +21,40 @@ class StudentsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocBuilder<StudentsCubit, StudentsState>(
-    builder: (BuildContext context, StudentsState state) => VxPage(
+    builder: (BuildContext context, StudentsState state) => VxBandPage(
       footer: switch (state) {
         final StudentsLoaded loaded => Some(StudentsNextAction(loaded: loaded, location: location)),
         StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          StudentsHeader(
-            location: location,
-            loaded: switch (state) {
-              final StudentsLoaded loaded => Some(loaded),
-              StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
-            },
-          ),
-          const SizedBox(height: VxSpacing.large),
-          switch (state) {
-            StudentsLoading() => VxSkeletonizer(
-              child: StudentsList(location: location, students: studentsBoneMock, appreciations: const {}),
-            ),
-            StudentsMissing() => VxMessageView(
-              placement: VxMessagePlacement.tab,
-              title: Some(t.students.missingTitle),
-              message: t.students.missingMessage,
-            ),
-            final StudentsLoaded loaded => StudentsContent(loaded: loaded, location: location),
-            StudentsFailed(:final AppFailure failure) => FailureView(failure: failure),
-          },
-        ],
+      header: StudentsHeader(
+        location: location,
+        loaded: switch (state) {
+          final StudentsLoaded loaded => Some(loaded),
+          StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
+        },
       ),
+      overlap: switch (state) {
+        final StudentsLoaded loaded when presentStudents(loaded.students).isNotEmpty => Some(
+          VxSearchField(
+            hint: t.students.search,
+            floating: true,
+            onChanged: Some(context.read<StudentsCubit>().search),
+          ),
+        ),
+        StudentsLoaded() || StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
+      },
+      child: switch (state) {
+        StudentsLoading() => VxSkeletonizer(
+          child: StudentsList(location: location, students: studentsBoneMock, appreciations: const {}),
+        ),
+        StudentsMissing() => VxMessageView(
+          placement: VxMessagePlacement.tab,
+          title: Some(t.students.missingTitle),
+          message: t.students.missingMessage,
+        ),
+        final StudentsLoaded loaded => StudentsContent(loaded: loaded, location: location),
+        StudentsFailed(:final AppFailure failure) => FailureView(failure: failure),
+      },
     ),
   );
 }

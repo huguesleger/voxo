@@ -19,27 +19,32 @@ class AppreciationStudentHeader extends StatelessWidget {
       editing.saved[editing.current.id],
     ).map((Appreciation appreciation) => appreciation.status);
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        VxAvatar(initials: studentInitials(editing.current), tone: VxTone.blue, size: VxSpacing.avatarLarge),
-        const SizedBox(width: VxSpacing.fieldGap),
+        VxAvatar(initials: studentInitials(editing.current), size: VxSpacing.avatarHero, onBlue: true),
+        const SizedBox(width: VxSpacing.medium),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Semantics(header: true, child: Text(studentFullName(editing.current), style: VxTextStyles.title)),
-              Text(
-                t.appreciations.caption(
-                  schoolClass: editing.schoolClass.name,
-                  period: periodLabel(editing.year.activePeriod),
-                ),
-                style: VxTextStyles.caption,
+              Semantics(
+                header: true,
+                child: Text(studentFullName(editing.current), style: VxTextStyles.display),
               ),
-              const SizedBox(height: VxSpacing.small),
+              const SizedBox(height: VxSpacing.extraSmall),
               Wrap(
-                spacing: VxSpacing.extraSmall,
+                spacing: VxSpacing.small,
                 runSpacing: VxSpacing.extraSmall,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: <Widget>[
+                  Text(
+                    t.appreciations.caption(
+                      schoolClass: editing.schoolClass.name,
+                      period: periodLabel(editing.year.activePeriod),
+                    ),
+                    style: VxTextStyles.body.copyWith(color: VxColors.onBlueMuted),
+                  ),
+                  for (final String code in accommodationCodes(editing.current.accommodations))
+                    VxTag(label: code, tone: VxTone.blue, onBlue: true),
                   ...status.match(
                     () => const <Widget>[],
                     (AppreciationStatus status) => <Widget>[
@@ -49,8 +54,6 @@ class AppreciationStudentHeader extends StatelessWidget {
                       },
                     ],
                   ),
-                  for (final String accommodation in editing.current.accommodations)
-                    VxTag(label: accommodation, tone: VxTone.neutral),
                 ],
               ),
             ],

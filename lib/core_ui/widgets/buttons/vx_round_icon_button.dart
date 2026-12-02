@@ -24,6 +24,7 @@ class VxRoundIconButton extends StatelessWidget {
       VxRoundIconStyle.outlined => (VxColors.surface, VxColors.ink, VxColors.line),
       VxRoundIconStyle.filled => (VxColors.blue, VxColors.onBlue, VxColors.blue),
       VxRoundIconStyle.mint => (VxColors.mint, VxColors.blue, VxColors.mint),
+      VxRoundIconStyle.soft => (VxColors.mintSoft, VxColors.mintDeep, VxColors.mintSoft),
       VxRoundIconStyle.onBlue => (VxColors.blueSurface, VxColors.onBlue, VxColors.blueSurface),
     };
     return SizedBox.square(

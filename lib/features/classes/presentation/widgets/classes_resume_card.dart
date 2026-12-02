@@ -23,9 +23,7 @@ class ClassesResumeCard extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       borderRadius: VxRadius.highlight,
-      boxShadow: <BoxShadow>[
-        BoxShadow(color: VxColors.blue.withValues(alpha: 0.14), blurRadius: 24, offset: const Offset(0, 8)),
-      ],
+      boxShadow: VxShadows.floating,
     ),
     child: Material(
       color: VxColors.surface,

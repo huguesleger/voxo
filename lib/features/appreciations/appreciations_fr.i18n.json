@@ -1,5 +1,4 @@
 {
-  "title": "Relecture",
   "previous": "Élève précédent",
   "next": "Élève suivant",
   "caption": "{schoolClass} · {period}",
@@ -13,7 +12,6 @@
   "validateLast": "Valider",
   "nextStudent": "Suivant : {name}",
   "lastStudent": "Dernier élève de la classe",
-  "keepDraft": "Garder en brouillon",
   "statusDone": "Rédigée",
   "statusDraft": "Brouillon",
   "overLimit": "{count} caractères de trop pour l’ENT.",
@@ -22,5 +20,7 @@
   "unavailable": "Les appréciations ne sont pas disponibles sur cette version de Voxo.",
   "accessDenied": "Accès refusé aux appréciations. Reconnectez-vous puis réessayez.",
   "copy": "Copier",
-  "copied": "Appréciation copiée : collez-la dans l’ENT."
+  "copied": "Appréciation copiée : collez-la dans l’ENT.",
+  "studentPosition": "Élève {index} sur {total}",
+  "skip": "Passer cet élève pour l’instant"
 }

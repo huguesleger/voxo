@@ -31,13 +31,17 @@ class AppreciationFooter extends StatelessWidget {
             ),
           ),
           icon: next.match(() => VxIcons.check, (_) => VxIcons.forward),
+          enabled: editing.text.trim().isNotEmpty,
           onPressed: () => cubit.validateAndNext().then((_) {
             if (next.isNone()) navigator.maybePop();
           }),
         ),
         TextButton(
-          onPressed: () => cubit.keepDraft().then((_) => navigator.maybePop()),
-          child: Text(t.appreciations.keepDraft),
+          onPressed: () => next.match(
+            () => cubit.keepDraft().then((_) => navigator.maybePop()),
+            (_) => cubit.next(),
+          ),
+          child: Text(t.appreciations.skip),
         ),
       ],
     );

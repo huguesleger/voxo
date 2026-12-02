@@ -11,11 +11,14 @@ class AppreciationCounter extends StatelessWidget {
   final Option<int> limit;
 
   @override
-  Widget build(BuildContext context) => VxTag(
-    label: limit.match(
-      () => t.dictation.characters(count: characterCount(text)),
-      (int limit) => t.dictation.charactersOfLimit(count: characterCount(text), limit: limit),
-    ),
-    tone: isOverLimit(text, limit) ? VxTone.alert : VxTone.mint,
-  );
+  Widget build(BuildContext context) {
+    final int count = characterCount(text);
+    return VxTag(
+      label: limit.match(
+        () => count < 2 ? t.dictation.character(count: count) : t.dictation.characters(count: count),
+        (int limit) => t.dictation.charactersOfLimit(count: count, limit: limit),
+      ),
+      tone: isOverLimit(text, limit) ? VxTone.alert : VxTone.neutral,
+    );
+  }
 }

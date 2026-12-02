@@ -24,7 +24,7 @@
   "accessDenied": "Accès refusé à vos élèves. Reconnectez-vous puis réessayez.",
   "accommodations": "Aménagements (facultatif)",
   "accommodationsHint": "PAP, PPS avec AESH…",
-  "writtenZero": "aucune appréciation rédigée",
+  "writtenZero": "0 appréciation rédigée",
   "writtenSingle": "1 appréciation rédigée",
   "writtenSeveral": "{count} appréciations rédigées",
   "summary": "{students} · {written}",
@@ -32,7 +32,6 @@
   "filterTodo": "À faire · {count}",
   "filterWritten": "Rédigées · {count}",
   "filterEmpty": "Aucun élève dans cette liste.",
-  "noAppreciation": "Pas encore d’appréciation",
   "draftTag": "Brouillon",
   "dictateNext": "Dicter la suite",
   "nextStudent": "Prochaine : {name}",
@@ -40,5 +39,7 @@
   "allWritten": "Toutes les appréciations sont rédigées",
   "export": "Exporter la classe",
   "dictate": "Dicter l’appréciation de {name}",
-  "importList": "Importer une liste"
+  "importList": "Importer une liste",
+  "toWrite": "À rédiger",
+  "writtenTag": "Rédigée"
 }

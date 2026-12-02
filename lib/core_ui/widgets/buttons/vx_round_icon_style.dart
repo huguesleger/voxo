@@ -1,1 +1,1 @@
-enum VxRoundIconStyle { outlined, filled, mint, onBlue }
+enum VxRoundIconStyle { outlined, filled, mint, soft, onBlue }

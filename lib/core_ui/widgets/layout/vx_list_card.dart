@@ -6,6 +6,7 @@ class VxListCard extends StatelessWidget {
   const VxListCard({
     required this.title,
     this.subtitle = const None(),
+    this.subtitleLeading = const None(),
     this.subtitleTrailing = const None(),
     this.titleTrailing = const None(),
     this.titleEnd = const None(),
@@ -19,6 +20,7 @@ class VxListCard extends StatelessWidget {
 
   final String title;
   final Option<String> subtitle;
+  final Option<Widget> subtitleLeading;
   final Option<Widget> subtitleTrailing;
   final Option<Widget> titleTrailing;
   final Option<Widget> titleEnd;
@@ -83,6 +85,10 @@ class VxListCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Row(
                         children: <Widget>[
+                          ...subtitleLeading.match(
+                            () => const <Widget>[],
+                            (Widget leading) => <Widget>[leading, const SizedBox(width: VxSpacing.small)],
+                          ),
                           Flexible(
                             child: Text(
                               subtitle,

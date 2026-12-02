@@ -96,7 +96,7 @@ void main() {
     expect(find.text('Rédigées · 1'), findsOneWidget);
     expect(find.text('Excellent trimestre.'), findsOneWidget);
     expect(find.text('Brouillon'), findsOneWidget);
-    expect(find.text('Pas encore d’appréciation'), findsNWidgets(2));
+    expect(find.text('À rédiger'), findsNWidgets(2));
     expect(find.text('Dicter la suite'), findsOneWidget);
     expect(find.text('Prochaine : Léa Martin'), findsOneWidget);
     expect(find.text('Ont quitté la classe'), findsOneWidget);

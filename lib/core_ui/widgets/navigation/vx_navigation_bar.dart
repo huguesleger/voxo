@@ -25,9 +25,7 @@ class VxNavigationBar extends StatelessWidget {
         decoration: BoxDecoration(
           color: VxColors.surface,
           borderRadius: VxRadius.navigation,
-          boxShadow: <BoxShadow>[
-            BoxShadow(color: VxColors.blue.withValues(alpha: 0.18), blurRadius: 30, offset: const Offset(0, 10)),
-          ],
+          boxShadow: VxShadows.floating,
         ),
         child: Padding(
           padding: const EdgeInsets.all(VxSpacing.small),

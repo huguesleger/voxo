@@ -36,20 +36,22 @@ class StudentsHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        VxTopBar(
-          title: loaded.match(() => '', (StudentsLoaded loaded) => loaded.schoolClass.name),
-          subtitle: counts.map(
-            ((int, int) counts) => t.students.summary(students: _students(counts.$1), written: _written(counts.$2)),
-          ),
-          onBack: Some(() => Navigator.of(context).maybePop()),
-          actions: <Widget>[
+        Row(
+          children: <Widget>[
+            VxRoundIconButton(
+              icon: VxIcons.back,
+              style: VxRoundIconStyle.onBlue,
+              size: VxSpacing.tapTarget + 6,
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
+            const Spacer(),
             ...loaded.match(
               () => const <Widget>[],
               (_) => <Widget>[
                 VxRoundIconButton(
                   icon: VxIcons.download,
-                  style: VxRoundIconStyle.filled,
-                  size: VxSpacing.tapTarget,
+                  style: VxRoundIconStyle.onBlue,
+                  size: VxSpacing.tapTarget + 6,
                   tooltip: Some(t.students.export),
                   onPressed: () => ExportPageRoute(
                     yearId: location.year.value,
@@ -60,11 +62,24 @@ class StudentsHeader extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: VxSpacing.large),
+        Semantics(
+          header: true,
+          child: Text(
+            loaded.match(() => '', (StudentsLoaded loaded) => loaded.schoolClass.name),
+            style: VxTextStyles.display,
+          ),
+        ),
         ...counts.match(
           () => const <Widget>[],
           ((int, int) counts) => <Widget>[
-            const SizedBox(height: VxSpacing.medium),
-            VxProgressBar(value: counts.$1 == 0 ? 0 : counts.$2 / counts.$1),
+            const SizedBox(height: VxSpacing.small),
+            Text(
+              t.students.summary(students: _students(counts.$1), written: _written(counts.$2)),
+              style: VxTextStyles.body.copyWith(color: VxColors.onBlueMuted),
+            ),
+            const SizedBox(height: VxSpacing.large),
+            VxProgressBar(value: counts.$1 == 0 ? 0 : counts.$2 / counts.$1, onBlue: true),
           ],
         ),
       ],

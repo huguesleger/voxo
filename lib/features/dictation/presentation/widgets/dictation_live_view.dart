@@ -29,7 +29,7 @@ class DictationLiveView extends StatelessWidget {
             child: VxTranscriptCard(
               label: t.dictation.live,
               counter: limit.match(
-                () => t.dictation.characters(count: count),
+                () => count < 2 ? t.dictation.character(count: count) : t.dictation.characters(count: count),
                 (int limit) => t.dictation.charactersOfLimit(count: count, limit: limit),
               ),
               confirmedText: empty

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
@@ -63,8 +62,6 @@ class StudentsContent extends StatelessWidget {
           const SizedBox(height: VxSpacing.small),
           const StudentsAddButton(),
         ] else ...<Widget>[
-          VxSearchField(hint: t.students.search, onChanged: Some(context.read<StudentsCubit>().search)),
-          const SizedBox(height: VxSpacing.medium),
           StudentsFilters(
             selected: loaded.filter,
             total: present.length,

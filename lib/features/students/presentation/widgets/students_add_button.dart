@@ -24,7 +24,7 @@ class StudentsAddButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => TextButton.icon(
+  Widget build(BuildContext context) => OutlinedButton.icon(
     onPressed: () => _open(context),
     icon: const Icon(VxIcons.add, size: 16),
     label: Text(t.students.add),

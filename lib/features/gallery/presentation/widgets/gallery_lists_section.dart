@@ -20,6 +20,14 @@ class GalleryListsSection extends StatelessWidget {
             const VxStatFigure(value: 47, total: 112),
             const SizedBox(height: VxSpacing.small),
             VxSelectChip(label: t.gallery.period, onPressed: () {}, onBlue: true),
+            const SizedBox(height: VxSpacing.small),
+            Row(
+              children: <Widget>[
+                const VxAvatar(initials: 'ED', onBlue: true),
+                const SizedBox(width: VxSpacing.small),
+                VxTag(label: t.gallery.draft, tone: VxTone.blue, onBlue: true),
+              ],
+            ),
             const SizedBox(height: VxSpacing.fieldGap),
             const VxProgressBar(value: 47 / 112, onBlue: true),
           ],
@@ -34,6 +42,7 @@ class GalleryListsSection extends StatelessWidget {
         ],
       ),
       VxSearchField(hint: t.gallery.search),
+      VxSearchField(hint: t.gallery.search, floating: true),
       VxListCard(
         title: t.gallery.className,
         subtitle: Some(t.gallery.classProgress),
@@ -53,7 +62,8 @@ class GalleryListsSection extends StatelessWidget {
         title: t.gallery.studentTodo,
         subtitle: Some(t.gallery.studentTodoText),
         leading: const Some(VxAvatar(initials: 'NF', tone: VxTone.blue)),
-        trailing: Some(VxRoundIconButton(icon: VxIcons.microphone, onPressed: () {}, size: 28)),
+        subtitleLeading: const Some(VxStatusDot(tone: VxTone.neutral)),
+        trailing: Some(VxRoundIconButton(icon: VxIcons.microphone, onPressed: () {}, style: VxRoundIconStyle.soft)),
         onTap: Some(() {}),
       ),
       Wrap(

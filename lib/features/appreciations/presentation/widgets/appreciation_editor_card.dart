@@ -15,33 +15,41 @@ class AppreciationEditorCard extends StatelessWidget {
   final AppreciationEditing editing;
 
   @override
-  Widget build(BuildContext context) => VxCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: Text(t.appreciations.label, style: VxTextStyles.caption.copyWith(color: VxColors.ink)),
-            ),
-            AppreciationCounter(text: editing.text, limit: editing.year.characterLimit),
-            AppreciationCopyButton(text: editing.text),
-          ],
-        ),
-        const SizedBox(height: VxSpacing.small),
-        AppreciationTextEditor(
-          key: ValueKey<String>(editing.current.id.value),
-          text: editing.text,
-          onChanged: context.read<AppreciationCubit>().edit,
-        ),
-        if (isOverLimit(editing.text, editing.year.characterLimit))
-          Text(
-            t.appreciations.overLimit(
-              count: characterCount(editing.text) - editing.year.characterLimit.getOrElse(() => 0),
-            ),
-            style: VxTextStyles.caption.copyWith(color: VxColors.error),
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(borderRadius: VxRadius.card, boxShadow: VxShadows.floating),
+    child: VxCard(
+      padding: const EdgeInsets.all(VxSpacing.pageGutter),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  t.appreciations.label,
+                  style: VxTextStyles.itemTitle.copyWith(color: VxColors.secondaryText),
+                ),
+              ),
+              AppreciationCounter(text: editing.text, limit: editing.year.characterLimit),
+              const SizedBox(width: VxSpacing.small),
+              AppreciationCopyButton(text: editing.text),
+            ],
           ),
-      ],
+          const SizedBox(height: VxSpacing.medium),
+          AppreciationTextEditor(
+            key: ValueKey<String>(editing.current.id.value),
+            text: editing.text,
+            onChanged: context.read<AppreciationCubit>().edit,
+          ),
+          if (isOverLimit(editing.text, editing.year.characterLimit))
+            Text(
+              t.appreciations.overLimit(
+                count: characterCount(editing.text) - editing.year.characterLimit.getOrElse(() => 0),
+              ),
+              style: VxTextStyles.caption.copyWith(color: VxColors.error),
+            ),
+        ],
+      ),
     ),
   );
 }

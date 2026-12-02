@@ -16,8 +16,9 @@ class StudentsListActions extends StatelessWidget {
     child: Row(
       children: <Widget>[
         const Expanded(child: StudentsAddButton()),
+        const SizedBox(width: VxSpacing.fieldGap),
         Expanded(
-          child: TextButton.icon(
+          child: OutlinedButton.icon(
             onPressed: () => RosterImportPageRoute(
               yearId: location.year.value,
               classId: location.schoolClass.value,

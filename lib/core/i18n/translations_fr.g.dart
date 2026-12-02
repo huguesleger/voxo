@@ -106,9 +106,6 @@ class Translations$appreciations$fr {
 
 	// Translations
 
-	/// fr: 'Relecture'
-	String get title => 'Relecture';
-
 	/// fr: 'Élève précédent'
 	String get previous => 'Élève précédent';
 
@@ -148,9 +145,6 @@ class Translations$appreciations$fr {
 	/// fr: 'Dernier élève de la classe'
 	String get lastStudent => 'Dernier élève de la classe';
 
-	/// fr: 'Garder en brouillon'
-	String get keepDraft => 'Garder en brouillon';
-
 	/// fr: 'Rédigée'
 	String get statusDone => 'Rédigée';
 
@@ -177,6 +171,12 @@ class Translations$appreciations$fr {
 
 	/// fr: 'Appréciation copiée : collez-la dans l’ENT.'
 	String get copied => 'Appréciation copiée : collez-la dans l’ENT.';
+
+	/// fr: 'Élève {index} sur {total}'
+	String studentPosition({required Object index, required Object total}) => 'Élève ${index} sur ${total}';
+
+	/// fr: 'Passer cet élève pour l’instant'
+	String get skip => 'Passer cet élève pour l’instant';
 }
 
 // Path: auth
@@ -411,6 +411,9 @@ class Translations$dictation$fr {
 
 	/// fr: 'Transcription en direct'
 	String get live => 'Transcription en direct';
+
+	/// fr: '{count} caractère'
+	String character({required Object count}) => '${count} caractère';
 
 	/// fr: '{count} caractères'
 	String characters({required Object count}) => '${count} caractères';
@@ -958,8 +961,8 @@ class Translations$students$fr {
 	/// fr: 'PAP, PPS avec AESH…'
 	String get accommodationsHint => 'PAP, PPS avec AESH…';
 
-	/// fr: 'aucune appréciation rédigée'
-	String get writtenZero => 'aucune appréciation rédigée';
+	/// fr: '0 appréciation rédigée'
+	String get writtenZero => '0 appréciation rédigée';
 
 	/// fr: '1 appréciation rédigée'
 	String get writtenSingle => '1 appréciation rédigée';
@@ -981,9 +984,6 @@ class Translations$students$fr {
 
 	/// fr: 'Aucun élève dans cette liste.'
 	String get filterEmpty => 'Aucun élève dans cette liste.';
-
-	/// fr: 'Pas encore d’appréciation'
-	String get noAppreciation => 'Pas encore d’appréciation';
 
 	/// fr: 'Brouillon'
 	String get draftTag => 'Brouillon';
@@ -1008,6 +1008,12 @@ class Translations$students$fr {
 
 	/// fr: 'Importer une liste'
 	String get importList => 'Importer une liste';
+
+	/// fr: 'À rédiger'
+	String get toWrite => 'À rédiger';
+
+	/// fr: 'Rédigée'
+	String get writtenTag => 'Rédigée';
 }
 
 // Path: welcome
@@ -1056,7 +1062,6 @@ extension on Translations {
 			'account.deleteConfirm' => 'Supprimer définitivement',
 			'account.cancel' => 'Annuler',
 			'account.deletionFailure' => 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.',
-			'appreciations.title' => 'Relecture',
 			'appreciations.previous' => 'Élève précédent',
 			'appreciations.next' => 'Élève suivant',
 			'appreciations.caption' => ({required Object schoolClass, required Object period}) => '${schoolClass} · ${period}',
@@ -1070,7 +1075,6 @@ extension on Translations {
 			'appreciations.validateLast' => 'Valider',
 			'appreciations.nextStudent' => ({required Object name}) => 'Suivant : ${name}',
 			'appreciations.lastStudent' => 'Dernier élève de la classe',
-			'appreciations.keepDraft' => 'Garder en brouillon',
 			'appreciations.statusDone' => 'Rédigée',
 			'appreciations.statusDraft' => 'Brouillon',
 			'appreciations.overLimit' => ({required Object count}) => '${count} caractères de trop pour l’ENT.',
@@ -1080,6 +1084,8 @@ extension on Translations {
 			'appreciations.accessDenied' => 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.',
 			'appreciations.copy' => 'Copier',
 			'appreciations.copied' => 'Appréciation copiée : collez-la dans l’ENT.',
+			'appreciations.studentPosition' => ({required Object index, required Object total}) => 'Élève ${index} sur ${total}',
+			'appreciations.skip' => 'Passer cet élève pour l’instant',
 			'auth.signIn' => 'Se connecter',
 			'auth.register' => 'Créer un compte',
 			'auth.name' => 'Nom',
@@ -1149,6 +1155,7 @@ extension on Translations {
 			'classes.importList' => 'Importer la liste',
 			'classes.statusEmpty' => 'Vide',
 			'dictation.live' => 'Transcription en direct',
+			'dictation.character' => ({required Object count}) => '${count} caractère',
 			'dictation.characters' => ({required Object count}) => '${count} caractères',
 			'dictation.charactersOfLimit' => ({required Object count, required Object limit}) => '${count} / ${limit} caractères',
 			'dictation.listening' => ({required Object time}) => '${time} · En écoute…',
@@ -1310,7 +1317,7 @@ extension on Translations {
 			'students.accessDenied' => 'Accès refusé à vos élèves. Reconnectez-vous puis réessayez.',
 			'students.accommodations' => 'Aménagements (facultatif)',
 			'students.accommodationsHint' => 'PAP, PPS avec AESH…',
-			'students.writtenZero' => 'aucune appréciation rédigée',
+			'students.writtenZero' => '0 appréciation rédigée',
 			'students.writtenSingle' => '1 appréciation rédigée',
 			'students.writtenSeveral' => ({required Object count}) => '${count} appréciations rédigées',
 			'students.summary' => ({required Object students, required Object written}) => '${students} · ${written}',
@@ -1318,7 +1325,6 @@ extension on Translations {
 			'students.filterTodo' => ({required Object count}) => 'À faire · ${count}',
 			'students.filterWritten' => ({required Object count}) => 'Rédigées · ${count}',
 			'students.filterEmpty' => 'Aucun élève dans cette liste.',
-			'students.noAppreciation' => 'Pas encore d’appréciation',
 			'students.draftTag' => 'Brouillon',
 			'students.dictateNext' => 'Dicter la suite',
 			'students.nextStudent' => ({required Object name}) => 'Prochaine : ${name}',
@@ -1327,6 +1333,8 @@ extension on Translations {
 			'students.export' => 'Exporter la classe',
 			'students.dictate' => ({required Object name}) => 'Dicter l’appréciation de ${name}',
 			'students.importList' => 'Importer une liste',
+			'students.toWrite' => 'À rédiger',
+			'students.writtenTag' => 'Rédigée',
 			'welcome.appName' => 'Voxo',
 			'welcome.tagline' => 'Les appréciations des bulletins à la voix.',
 			'welcome.title' => 'Vos appréciations,\nà voix haute.',

@@ -45,6 +45,13 @@ class GalleryButtonsSection extends StatelessWidget {
         icon: VxIcons.microphone,
         onPressed: () {},
       ),
+      VxActionBar(
+        title: t.gallery.nextTitle,
+        subtitle: Some(t.gallery.nextSubtitle),
+        icon: VxIcons.microphone,
+        onPressed: () {},
+        enabled: false,
+      ),
       Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         children: <Widget>[

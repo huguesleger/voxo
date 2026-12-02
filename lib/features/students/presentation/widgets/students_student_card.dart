@@ -50,10 +50,25 @@ class StudentsStudentCard extends StatelessWidget {
       title: studentFullName(student),
       titleTrailing: codes.isEmpty ? const None() : Some(StudentsAccommodationTags(codes: codes)),
       subtitle: Some(
-        appreciation
-            .map((Appreciation a) => a.text.trim())
-            .filter((String text) => text.isNotEmpty)
-            .getOrElse(() => t.students.noAppreciation),
+        appreciation.match(
+          () => t.students.toWrite,
+          (Appreciation appreciation) => switch (appreciation.status) {
+            AppreciationStatus.draft => t.students.draftTag,
+            AppreciationStatus.done =>
+              appreciation.text.trim().isEmpty ? t.students.writtenTag : appreciation.text.trim(),
+          },
+        ),
+      ),
+      subtitleLeading: Some(
+        VxStatusDot(
+          tone: appreciation.match(
+            () => VxTone.neutral,
+            (Appreciation appreciation) => switch (appreciation.status) {
+              AppreciationStatus.draft => VxTone.blue,
+              AppreciationStatus.done => VxTone.mint,
+            },
+          ),
+        ),
       ),
       leading: Some(
         VxAvatar(
