@@ -48,24 +48,12 @@ class VxTextField extends StatelessWidget {
       minLines: minLines,
       maxLines: maxLines,
       style: VxTextStyles.reading,
-      decoration: InputDecoration(
-        hintText: hint.toNullable(),
-        errorText: error.toNullable(),
-        prefixIcon: icon.match(() => null, (IconData icon) => Icon(icon, size: 18)),
-        fillColor: onBlue ? VxColors.surface : null,
-        contentPadding: onBlue
-            ? const EdgeInsets.symmetric(horizontal: VxSpacing.medium, vertical: VxSpacing.medium)
-            : null,
-        border: onBlue ? const OutlineInputBorder(borderRadius: VxRadius.highlight, borderSide: BorderSide.none) : null,
-        enabledBorder: onBlue
-            ? const OutlineInputBorder(borderRadius: VxRadius.highlight, borderSide: BorderSide.none)
-            : null,
-        focusedBorder: onBlue
-            ? const OutlineInputBorder(
-                borderRadius: VxRadius.highlight,
-                borderSide: BorderSide(color: VxColors.mint, width: 2),
-              )
-            : null,
+      decoration: (onBlue ? VxFieldDecoration.onBlue : (InputDecoration decoration) => decoration)(
+        InputDecoration(
+          hintText: hint.toNullable(),
+          errorText: error.toNullable(),
+          prefixIcon: icon.match(() => null, (IconData icon) => Icon(icon, size: 18)),
+        ),
       ),
     ),
   );

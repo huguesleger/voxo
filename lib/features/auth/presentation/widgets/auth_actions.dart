@@ -32,8 +32,12 @@ class AuthActions extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        FilledButton(onPressed: cubit.canSubmit(draft) ? () => cubit.submit(draft) : null, child: Text(submit)),
-        VxLinkPrompt(prompt: prompt, action: action, onPressed: open),
+        FilledButton(
+          style: VxTheme.mintButton,
+          onPressed: cubit.canSubmit(draft) ? () => cubit.submit(draft) : null,
+          child: Text(submit),
+        ),
+        VxLinkPrompt(prompt: prompt, action: action, onPressed: open, onBlue: true),
       ],
     );
   }

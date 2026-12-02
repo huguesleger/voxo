@@ -33,6 +33,7 @@ class AuthFields extends StatelessWidget {
                 autofillHints: const <String>[AutofillHints.name],
                 textCapitalization: TextCapitalization.words,
                 onChanged: Some((String name) => cubit.update(name: Some(name))),
+                onBlue: true,
               ),
               gap,
             ],
@@ -46,6 +47,7 @@ class AuthFields extends StatelessWidget {
             autofillHints: const <String>[AutofillHints.email],
             autocorrect: false,
             onChanged: Some((String email) => cubit.update(email: Some(email))),
+            onBlue: true,
           ),
           gap,
           VxPasswordField(
@@ -59,6 +61,7 @@ class AuthFields extends StatelessWidget {
               RegisterMode() => const <String>[AutofillHints.newPassword],
             },
             onChanged: (String password) => cubit.update(password: Some(password)),
+            onBlue: true,
           ),
           ...switch (cubit.mode) {
             SignInMode() => const <Widget>[AuthForgotPasswordLink()],
@@ -74,6 +77,7 @@ class AuthFields extends StatelessWidget {
                 autofillHints: const <String>[AutofillHints.newPassword],
                 error: mismatch ? Some(t.auth.passwordMismatch) : const None(),
                 onChanged: (String confirmation) => cubit.update(confirmation: Some(confirmation)),
+                onBlue: true,
               ),
             ],
           },

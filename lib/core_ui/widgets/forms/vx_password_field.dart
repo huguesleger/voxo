@@ -12,6 +12,7 @@ class VxPasswordField extends StatefulWidget {
     this.initialValue = '',
     this.error = const None(),
     this.autofillHints = const <String>[AutofillHints.password],
+    this.onBlue = false,
     super.key,
   });
 
@@ -23,6 +24,7 @@ class VxPasswordField extends StatefulWidget {
   final String initialValue;
   final Option<String> error;
   final List<String> autofillHints;
+  final bool onBlue;
 
   @override
   State<VxPasswordField> createState() => _VxPasswordFieldState();
@@ -34,6 +36,7 @@ class _VxPasswordFieldState extends State<VxPasswordField> {
   @override
   Widget build(BuildContext context) => VxLabeledField(
     label: widget.label,
+    onBlue: widget.onBlue,
     child: TextFormField(
       initialValue: widget.initialValue,
       obscureText: _hidden,
@@ -42,14 +45,16 @@ class _VxPasswordFieldState extends State<VxPasswordField> {
       autofillHints: widget.autofillHints,
       onChanged: widget.onChanged,
       style: VxTextStyles.reading,
-      decoration: InputDecoration(
-        hintText: widget.hint,
-        errorText: widget.error.toNullable(),
-        prefixIcon: const Icon(VxIcons.lock, size: 18),
-        suffixIcon: IconButton(
-          tooltip: _hidden ? widget.showLabel : widget.hideLabel,
-          icon: Icon(_hidden ? VxIcons.show : VxIcons.hide, size: 18),
-          onPressed: () => setState(() => _hidden = !_hidden),
+      decoration: (widget.onBlue ? VxFieldDecoration.onBlue : (InputDecoration decoration) => decoration)(
+        InputDecoration(
+          hintText: widget.hint,
+          errorText: widget.error.toNullable(),
+          prefixIcon: const Icon(VxIcons.lock, size: 18),
+          suffixIcon: IconButton(
+            tooltip: _hidden ? widget.showLabel : widget.hideLabel,
+            icon: Icon(_hidden ? VxIcons.show : VxIcons.hide, size: 18),
+            onPressed: () => setState(() => _hidden = !_hidden),
+          ),
         ),
       ),
     ),

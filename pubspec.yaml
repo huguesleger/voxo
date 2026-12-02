@@ -53,8 +53,10 @@ flutter:
   assets:
     - assets/logo/voxo-logo-blanc.svg
     - assets/logo/voxo-logo-bleu.svg
+    - assets/illustrations/create_account.svg
     - assets/illustrations/email_sent.svg
     - assets/illustrations/forgot_password.svg
+    - assets/illustrations/sign_in.svg
     - assets/waveform/voxo_waveform.svg
     - assets/waveform/voxo_waveform_animation.json
   fonts:

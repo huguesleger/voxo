@@ -18,14 +18,20 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIllustrationsGen {
   const $AssetsIllustrationsGen();
 
+  /// File path: assets/illustrations/create_account.svg
+  SvgGenImage get createAccount => const SvgGenImage('assets/illustrations/create_account.svg');
+
   /// File path: assets/illustrations/email_sent.svg
   SvgGenImage get emailSent => const SvgGenImage('assets/illustrations/email_sent.svg');
 
   /// File path: assets/illustrations/forgot_password.svg
   SvgGenImage get forgotPassword => const SvgGenImage('assets/illustrations/forgot_password.svg');
 
+  /// File path: assets/illustrations/sign_in.svg
+  SvgGenImage get signIn => const SvgGenImage('assets/illustrations/sign_in.svg');
+
   /// List of all assets
-  List<SvgGenImage> get values => [emailSent, forgotPassword];
+  List<SvgGenImage> get values => [createAccount, emailSent, forgotPassword, signIn];
 }
 
 class $AssetsLogoGen {

@@ -10,7 +10,10 @@ class AuthForgotPasswordLink extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerRight,
     child: TextButton(
-      style: TextButton.styleFrom(minimumSize: const Size(0, VxSpacing.tapTarget)),
+      style: TextButton.styleFrom(
+        foregroundColor: VxColors.mint,
+        minimumSize: const Size(0, VxSpacing.tapTarget),
+      ),
       onPressed: () => const ForgotPasswordPageRoute().push<void>(context),
       child: Text(t.auth.forgotPassword),
     ),
