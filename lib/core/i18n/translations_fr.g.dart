@@ -96,6 +96,21 @@ class Translations$account$fr {
 
 	/// fr: 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.'
 	String get deletionFailure => 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.';
+
+	/// fr: 'Session'
+	String get session => 'Session';
+
+	/// fr: 'Vos données restent enregistrées'
+	String get signOutDetail => 'Vos données restent enregistrées';
+
+	/// fr: 'Zone sensible'
+	String get dangerZone => 'Zone sensible';
+
+	/// fr: 'Classes et appréciations effacées définitivement'
+	String get deleteDetail => 'Classes et appréciations effacées définitivement';
+
+	/// fr: 'Voxo · version {version}'
+	String version({required Object version}) => 'Voxo · version ${version}';
 }
 
 // Path: appreciations
@@ -469,14 +484,14 @@ class Translations$export$fr {
 	/// fr: '{written} / {total} rédigées'
 	String written({required Object written, required Object total}) => '${written} / ${total} rédigées';
 
-	/// fr: '1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.'
-	String get missingSingle => '1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.';
+	/// fr: '1 appréciation vide'
+	String get missingSingle => '1 appréciation vide';
 
-	/// fr: '{count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.'
-	String missingSeveral({required Object count}) => '${count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.';
+	/// fr: '{count} appréciations vides'
+	String missingSeveral({required Object count}) => '${count} appréciations vides';
 
-	/// fr: 'Format du fichier'
-	String get format => 'Format du fichier';
+	/// fr: 'Format'
+	String get format => 'Format';
 
 	/// fr: 'Excel'
 	String get excel => 'Excel';
@@ -516,6 +531,15 @@ class Translations$export$fr {
 
 	/// fr: 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.'
 	String get shareFailure => 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.';
+
+	/// fr: 'Vos appréciations dans un tableur, prêtes à copier'
+	String get subtitle => 'Vos appréciations dans un tableur, prêtes à copier';
+
+	/// fr: 'Aucun élève'
+	String get noStudents => 'Aucun élève';
+
+	/// fr: 'vide'
+	String get empty => 'vide';
 }
 
 // Path: failures
@@ -723,6 +747,21 @@ class Translations$gallery$fr {
 
 	/// fr: 'Réglages'
 	String get settings => 'Réglages';
+
+	/// fr: 'Aperçu'
+	String get preview => 'Aperçu';
+
+	/// fr: '1 appréciation vide'
+	String get emptyCount => '1 appréciation vide';
+
+	/// fr: 'vide'
+	String get emptyCell => 'vide';
+
+	/// fr: 'Se déconnecter'
+	String get actionTitle => 'Se déconnecter';
+
+	/// fr: 'Vos données restent enregistrées'
+	String get actionDetail => 'Vos données restent enregistrées';
 }
 
 // Path: rosterImport
@@ -1056,6 +1095,11 @@ extension on Translations {
 			'account.deleteConfirm' => 'Supprimer définitivement',
 			'account.cancel' => 'Annuler',
 			'account.deletionFailure' => 'La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.',
+			'account.session' => 'Session',
+			'account.signOutDetail' => 'Vos données restent enregistrées',
+			'account.dangerZone' => 'Zone sensible',
+			'account.deleteDetail' => 'Classes et appréciations effacées définitivement',
+			'account.version' => ({required Object version}) => 'Voxo · version ${version}',
 			'appreciations.previous' => 'Élève précédent',
 			'appreciations.next' => 'Élève suivant',
 			'appreciations.caption' => ({required Object schoolClass, required Object period}) => '${schoolClass} · ${period}',
@@ -1165,9 +1209,9 @@ extension on Translations {
 			'export.title' => 'Exporter',
 			'export.classes' => 'Classe',
 			'export.written' => ({required Object written, required Object total}) => '${written} / ${total} rédigées',
-			'export.missingSingle' => '1 élève n’a pas encore d’appréciation rédigée : sa case restera vide dans le fichier.',
-			'export.missingSeveral' => ({required Object count}) => '${count} élèves n’ont pas encore d’appréciation rédigée : leur case restera vide dans le fichier.',
-			'export.format' => 'Format du fichier',
+			'export.missingSingle' => '1 appréciation vide',
+			'export.missingSeveral' => ({required Object count}) => '${count} appréciations vides',
+			'export.format' => 'Format',
 			'export.excel' => 'Excel',
 			'export.libreOffice' => 'LibreOffice',
 			'export.preview' => 'Aperçu',
@@ -1181,6 +1225,9 @@ extension on Translations {
 			'export.noClassTitle' => 'Aucune classe à exporter',
 			'export.noClassMessage' => 'Créez une classe et ajoutez vos élèves pour pouvoir exporter leurs appréciations.',
 			'export.shareFailure' => 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.',
+			'export.subtitle' => 'Vos appréciations dans un tableur, prêtes à copier',
+			'export.noStudents' => 'Aucun élève',
+			'export.empty' => 'vide',
 			'failures.unknown' => 'Une erreur est survenue. Réessayez dans un instant.',
 			'gallery.title' => 'Galerie',
 			'gallery.subtitle' => 'Composants du design system Voxo',
@@ -1244,6 +1291,11 @@ extension on Translations {
 			'gallery.classes' => 'Classes',
 			'gallery.exports' => 'Exporter',
 			'gallery.settings' => 'Réglages',
+			'gallery.preview' => 'Aperçu',
+			'gallery.emptyCount' => '1 appréciation vide',
+			'gallery.emptyCell' => 'vide',
+			'gallery.actionTitle' => 'Se déconnecter',
+			'gallery.actionDetail' => 'Vos données restent enregistrées',
 			'rosterImport.title' => 'Importer une liste',
 			'rosterImport.pickFile' => 'Choisir le fichier CSV',
 			'rosterImport.pickFileDetail' => 'Export de la liste de la classe depuis Pronote',

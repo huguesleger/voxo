@@ -9,5 +9,10 @@
   "passwordHint": "Saisissez votre mot de passe pour confirmer",
   "deleteConfirm": "Supprimer définitivement",
   "cancel": "Annuler",
-  "deletionFailure": "La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées."
+  "deletionFailure": "La suppression n’a pas abouti. Vérifiez votre connexion puis réessayez : vos données restantes seront effacées.",
+  "session": "Session",
+  "signOutDetail": "Vos données restent enregistrées",
+  "dangerZone": "Zone sensible",
+  "deleteDetail": "Classes et appréciations effacées définitivement",
+  "version": "Voxo · version {version}"
 }

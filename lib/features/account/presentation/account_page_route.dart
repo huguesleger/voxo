@@ -7,7 +7,7 @@ class AccountPageRoute extends GoRouteData with $AccountPageRoute {
   Widget build(BuildContext context, GoRouterState state) => switch (context.read<SessionCubit>().state) {
     SignedIn(:final Account account) => BlocProvider<AccountCubit>(
       create: (_) => AccountCubit(teacher: account.id),
-      child: const AccountScreen(),
+      child: AccountScreen(version: getIt.get<AppVersion>()),
     ),
     SessionUnknown() || SignedOut() => const LaunchScreen(),
   };

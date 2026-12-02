@@ -1,3 +1,4 @@
+import 'package:voxo/core/domain/app_version.dart';
 import 'package:get_it/get_it.dart';
 import 'package:voxo/features/appreciations/data/data_sources/firestore_appreciations_data_source.dart';
 import 'package:voxo/features/appreciations/data/repositories/appreciations_repository_impl.dart';
@@ -29,7 +30,8 @@ import 'package:voxo/features/students/domain/students_repository.dart';
 
 final GetIt getIt = GetIt.instance;
 
-void configureDependencies() => getIt
+void configureDependencies(AppVersion version) => getIt
+  ..registerSingleton<AppVersion>(version)
   ..registerLazySingleton<FirebaseConnection>(FirebaseConnection.new)
   ..registerLazySingleton<FirebaseAuthDataSource>(() => FirebaseAuthDataSource(getIt.get()))
   ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt.get()))

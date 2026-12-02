@@ -60,5 +60,10 @@
   "fieldHint": "4e B",
   "classes": "Classes",
   "exports": "Exporter",
-  "settings": "Réglages"
+  "settings": "Réglages",
+  "preview": "Aperçu",
+  "emptyCount": "1 appréciation vide",
+  "emptyCell": "vide",
+  "actionTitle": "Se déconnecter",
+  "actionDetail": "Vos données restent enregistrées"
 }

@@ -34,12 +34,22 @@ class GalleryExportSection extends StatelessWidget {
         ],
       ),
       VxInfoBanner(message: t.gallery.missing),
+      VxStepTitle(number: 3, title: t.gallery.preview, trailing: Some(t.gallery.emptyCount)),
+      VxSegmentedChoice(
+        segments: <VxSegment>[
+          (icon: VxIcons.spreadsheet, label: t.gallery.excel, detail: t.gallery.excelExtension),
+          (icon: VxIcons.spreadsheet, label: t.gallery.libreOffice, detail: t.gallery.libreOfficeExtension),
+        ],
+        selectedIndex: 0,
+        onSelected: (_) {},
+      ),
       VxPreviewTable(
         headers: <String>[t.gallery.lastName, t.gallery.firstName, t.gallery.appreciation],
         flexes: const <int>[2, 2, 5],
+        emptyLabel: t.gallery.emptyCell,
         rows: <List<String>>[
           <String>['BENALI', 'Inès', t.gallery.studentDoneText],
-          <String>['MARTIN', 'Léa', t.gallery.sampleBody],
+          <String>['MARTIN', 'Léa', ''],
         ],
       ),
       VxTextField(label: t.gallery.fieldLabel, hint: Some(t.gallery.fieldHint)),

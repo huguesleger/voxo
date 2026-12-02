@@ -13,7 +13,8 @@ class ExportPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) => VxPreviewTable(
     headers: <String>[t.export.lastName, t.export.firstName, t.export.appreciation],
-    flexes: const <int>[3, 3, 7],
+    emptyLabel: t.export.empty,
+    flexes: const <int>[4, 3, 7],
     rows: <List<String>>[
       for (final ExportRow row in rows.take(_previewRows)) <String>[row.lastName, row.firstName, row.appreciation],
     ],

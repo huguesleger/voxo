@@ -8,38 +8,30 @@ import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/export/presentation/bloc/export_cubit.dart';
 import 'package:voxo/features/export/presentation/widgets/export_actions.dart';
 import 'package:voxo/features/export/presentation/widgets/export_content.dart';
+import 'package:voxo/features/export/presentation/widgets/export_header.dart';
 
 class ExportScreen extends StatelessWidget {
   const ExportScreen({super.key});
 
   @override
   Widget build(BuildContext context) => BlocBuilder<ExportCubit, ExportState>(
-    builder: (BuildContext context, ExportState state) => VxPage(
+    builder: (BuildContext context, ExportState state) => VxBandPage(
       footer: switch (state) {
         final ExportReady ready => Some(ExportActions(ready: ready)),
         ExportLoading() || ExportEmpty() || ExportFailed() => const None(),
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          VxTopBar(
-            title: t.export.title,
-            onBack: Navigator.of(context).canPop() ? Some(() => Navigator.of(context).maybePop()) : const None(),
-          ),
-          const SizedBox(height: VxSpacing.large),
-          switch (state) {
-            ExportLoading() => const VxLoader(),
-            ExportEmpty() => VxMessageView(
-              placement: VxMessagePlacement.tab,
-              icon: const Some(VxIcons.file),
-              title: Some(t.export.noClassTitle),
-              message: t.export.noClassMessage,
-            ),
-            final ExportReady ready => ExportContent(ready: ready),
-            ExportFailed(:final AppFailure failure) => FailureView(failure: failure),
-          },
-        ],
-      ),
+      header: const ExportHeader(),
+      child: switch (state) {
+        ExportLoading() => const VxLoader(),
+        ExportEmpty() => VxMessageView(
+          placement: VxMessagePlacement.tab,
+          icon: const Some(VxIcons.file),
+          title: Some(t.export.noClassTitle),
+          message: t.export.noClassMessage,
+        ),
+        final ExportReady ready => ExportContent(ready: ready),
+        ExportFailed(:final AppFailure failure) => FailureView(failure: failure),
+      },
     ),
   );
 }

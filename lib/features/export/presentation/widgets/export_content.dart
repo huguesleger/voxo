@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
@@ -26,19 +27,21 @@ class ExportContent extends StatelessWidget {
           () => const <Widget>[],
           (AppFailure failure) => <Widget>[FailureView(failure: failure), const SizedBox(height: VxSpacing.medium)],
         ),
-        VxSectionTitle(title: t.export.classes),
+        VxStepTitle(number: 1, title: t.export.classes),
         ExportClassChoice(ready: ready),
-        if (missing > 0) ...<Widget>[
-          const SizedBox(height: VxSpacing.fieldGap),
-          VxInfoBanner(
-            message: missing == 1 ? t.export.missingSingle : t.export.missingSeveral(count: missing),
-          ),
-        ],
-        const SizedBox(height: VxSpacing.large),
-        VxSectionTitle(title: t.export.format),
+        const SizedBox(height: VxSpacing.medium),
+        VxStepTitle(number: 2, title: t.export.format),
         ExportFormatChoice(selected: ready.format),
         const SizedBox(height: VxSpacing.large),
-        VxSectionTitle(title: t.export.preview),
+        VxStepTitle(
+          number: 3,
+          title: t.export.preview,
+          trailing: switch (missing) {
+            0 => const None(),
+            1 => Some(t.export.missingSingle),
+            _ => Some(t.export.missingSeveral(count: missing)),
+          },
+        ),
         ExportPreview(rows: exportRows(data.students, data.appreciations)),
       ],
     );

@@ -63,17 +63,13 @@ final class ExportCubit extends SafeCubit<ExportState> {
       year: overview.year,
       classes: overview.classes,
       data: overview.progress,
-      selected: overview.classes.any((SchoolClass c) => c.id == ready.selected)
-          ? ready.selected
-          : overview.classes.first.id,
+      selected: defaultExportClass(overview.classes, overview.progress, Some(ready.selected)),
     ),
     ExportLoading() || ExportEmpty() || ExportFailed() => ExportReady(
       year: overview.year,
       classes: overview.classes,
       data: overview.progress,
-      selected: _initialClass
-          .filter((ClassId id) => overview.classes.any((SchoolClass c) => c.id == id))
-          .getOrElse(() => overview.classes.first.id),
+      selected: defaultExportClass(overview.classes, overview.progress, _initialClass),
       format: ExportFormat.xlsx,
       failure: const None(),
     ),

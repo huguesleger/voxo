@@ -8,9 +8,10 @@ class AccountSignOutButton extends StatelessWidget {
   const AccountSignOutButton({super.key});
 
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
+  Widget build(BuildContext context) => VxActionCard(
+    icon: VxIcons.signOut,
+    title: t.account.signOut,
+    subtitle: t.account.signOutDetail,
     onPressed: context.read<AccountCubit>().signOut,
-    icon: const Icon(VxIcons.signOut, size: 18),
-    label: Text(t.account.signOut),
   );
 }

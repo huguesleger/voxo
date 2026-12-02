@@ -15,6 +15,7 @@ class VxListCard extends StatelessWidget {
     this.bottom = const None(),
     this.onTap = const None(),
     this.onLongPress = const None(),
+    this.selected = false,
     super.key,
   });
 
@@ -29,13 +30,14 @@ class VxListCard extends StatelessWidget {
   final Option<Widget> bottom;
   final Option<VoidCallback> onTap;
   final Option<VoidCallback> onLongPress;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) => Material(
     color: VxColors.surface,
-    shape: const RoundedRectangleBorder(
+    shape: RoundedRectangleBorder(
       borderRadius: VxRadius.card,
-      side: BorderSide(color: VxColors.line),
+      side: selected ? const BorderSide(color: VxColors.blue, width: 2) : const BorderSide(color: VxColors.line),
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(

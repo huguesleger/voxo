@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
+import 'package:voxo/core/domain/app_version.dart';
 import 'package:voxo/features/account/domain/teacher_data_repository.dart';
 import 'package:voxo/features/account/presentation/account_screen.dart';
 import 'package:voxo/features/account/presentation/bloc/account_cubit.dart';
@@ -46,7 +47,7 @@ void main() {
             ),
           ),
         ],
-        child: const AccountScreen(),
+        child: const AccountScreen(version: AppVersion('1.0.0')),
       ),
     );
   }
@@ -58,6 +59,8 @@ void main() {
     expect(find.text('CD'), findsOneWidget);
     expect(find.text('Se déconnecter'), findsOneWidget);
     expect(find.text('Supprimer mon compte'), findsOneWidget);
+    expect(find.text('Vos données restent enregistrées'), findsOneWidget);
+    expect(find.text('Voxo · version 1.0.0'), findsOneWidget);
   });
 
   testWidgets('asks the password before deleting the account', (WidgetTester tester) async {

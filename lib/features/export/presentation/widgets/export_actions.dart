@@ -31,7 +31,7 @@ class ExportActions extends StatelessWidget {
             headers: headers,
             title: t.export.fileClass(name: className, period: period),
           ),
-          icon: const Icon(VxIcons.download, size: 18),
+          icon: const Icon(VxIcons.download, size: 18, color: VxColors.mint),
           label: Text(t.export.exportClass(name: className, extension: ready.format.extension)),
         ),
         if (ready.classes.length > 1)

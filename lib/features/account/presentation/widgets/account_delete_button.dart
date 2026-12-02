@@ -17,10 +17,11 @@ class AccountDeleteButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => TextButton.icon(
-    style: VxTheme.dangerTextButton,
+  Widget build(BuildContext context) => VxActionCard(
+    icon: VxIcons.delete,
+    title: t.account.deleteTitle,
+    subtitle: t.account.deleteDetail,
+    danger: true,
     onPressed: () => _confirm(context),
-    icon: const Icon(VxIcons.delete, size: 18),
-    label: Text(t.account.deleteTitle),
   );
 }

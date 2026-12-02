@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show None, Option, Some;
 import 'package:go_router/go_router.dart';
+import 'package:voxo/config/setup_get_it.dart';
+import 'package:voxo/core/domain/app_version.dart';
 import 'package:voxo/core/presentation/widgets/main_shell.dart';
 import 'package:voxo/core/router/route_paths.dart';
 import 'package:voxo/features/account/presentation/account_screen.dart';

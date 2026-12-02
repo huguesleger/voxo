@@ -1,12 +1,28 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
+import 'package:voxo/features/classes/domain/entities/school_class.dart';
+import 'package:voxo/features/classes/domain/entities/year_overview.dart';
 import 'package:voxo/features/export/domain/entities/export_format.dart';
 import 'package:voxo/features/export/domain/entities/export_sheet.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 
 const int maximumSheetNameLength = 31;
+
+bool hasStudents(Option<ClassProgress> progress) =>
+    progress.match(() => false, (ClassProgress progress) => presentStudents(progress.students).isNotEmpty);
+
+List<SchoolClass> exportClassOrder(List<SchoolClass> classes, Map<ClassId, ClassProgress> progress) => <SchoolClass>[
+  ...classes.where((SchoolClass c) => hasStudents(Option<ClassProgress>.fromNullable(progress[c.id]))),
+  ...classes.where((SchoolClass c) => !hasStudents(Option<ClassProgress>.fromNullable(progress[c.id]))),
+];
+
+ClassId defaultExportClass(List<SchoolClass> classes, Map<ClassId, ClassProgress> progress, Option<ClassId> wanted) =>
+    wanted
+        .filter((ClassId id) => classes.any((SchoolClass c) => c.id == id))
+        .filter((ClassId id) => hasStudents(Option<ClassProgress>.fromNullable(progress[id])))
+        .getOrElse(() => exportClassOrder(classes, progress).first.id);
 
 List<ExportRow> exportRows(List<Student> students, Map<StudentId, Appreciation> appreciations) => <ExportRow>[
   for (final Student student in presentStudents(students))

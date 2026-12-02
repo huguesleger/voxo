@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:voxo/features/classes/domain/entities/school_class.dart';
+import 'package:voxo/features/classes/domain/entities/year_overview.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/export/domain/entities/export_format.dart';
@@ -6,6 +9,7 @@ import 'package:voxo/features/export/domain/entities/export_sheet.dart';
 import 'package:voxo/features/export/domain/rules/export_rules.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
 
+import '../../../classes/classes_fixtures.dart';
 import '../../../students/students_fixtures.dart';
 import '../../export_fixtures.dart';
 
@@ -44,5 +48,19 @@ void main() {
 
   test('builds a file name without forbidden characters', () {
     expect(exportFileName('Voxo - 4e B - T1/T2', ExportFormat.ods), 'Voxo - 4e B - T1-T2.ods');
+  });
+
+  test('puts the classes with students first and never picks an empty class by default', () {
+    final SchoolClass fourthA = schoolClass('4e A');
+    final SchoolClass fifthB = schoolClass('5e B');
+    final Map<ClassId, ClassProgress> progress = <ClassId, ClassProgress>{
+      fourthA.id: (students: const <Student>[], appreciations: const <StudentId, Appreciation>{}),
+      fifthB.id: (students: <Student>[ines], appreciations: const <StudentId, Appreciation>{}),
+    };
+    final List<SchoolClass> classes = <SchoolClass>[fourthA, fifthB];
+    expect(exportClassOrder(classes, progress), <SchoolClass>[fifthB, fourthA]);
+    expect(defaultExportClass(classes, progress, const None()), fifthB.id);
+    expect(defaultExportClass(classes, progress, Some(fourthA.id)), fifthB.id);
+    expect(defaultExportClass(classes, progress, Some(fifthB.id)), fifthB.id);
   });
 }

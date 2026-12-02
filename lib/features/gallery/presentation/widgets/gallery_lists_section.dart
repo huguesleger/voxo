@@ -66,6 +66,19 @@ class GalleryListsSection extends StatelessWidget {
         trailing: Some(VxRoundIconButton(icon: VxIcons.microphone, onPressed: () {}, style: VxRoundIconStyle.soft)),
         onTap: Some(() {}),
       ),
+      VxActionCard(
+        icon: VxIcons.signOut,
+        title: t.gallery.actionTitle,
+        subtitle: t.gallery.actionDetail,
+        onPressed: () {},
+      ),
+      VxActionCard(
+        icon: VxIcons.delete,
+        title: t.gallery.dangerTextAction,
+        subtitle: t.gallery.actionDetail,
+        danger: true,
+        onPressed: () {},
+      ),
       Wrap(
         spacing: VxSpacing.small,
         children: <Widget>[
