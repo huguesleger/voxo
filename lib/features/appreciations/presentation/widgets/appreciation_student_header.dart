@@ -20,15 +20,18 @@ class AppreciationStudentHeader extends StatelessWidget {
     ).map((Appreciation appreciation) => appreciation.status);
     return Row(
       children: <Widget>[
-        VxAvatar(initials: studentInitials(editing.current), size: VxSpacing.avatarHero, onBlue: true),
-        const SizedBox(width: VxSpacing.medium),
+        VxAvatar(initials: studentInitials(editing.current), size: VxSpacing.avatarLarge, onBlue: true),
+        const SizedBox(width: VxSpacing.fieldGap),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Semantics(
                 header: true,
-                child: Text(studentFullName(editing.current), style: VxTextStyles.display),
+                child: Text(
+                  studentFullName(editing.current),
+                  style: VxTextStyles.title.copyWith(color: VxColors.onBlue),
+                ),
               ),
               const SizedBox(height: VxSpacing.extraSmall),
               Wrap(

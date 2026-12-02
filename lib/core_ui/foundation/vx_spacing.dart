@@ -11,7 +11,6 @@ abstract final class VxSpacing {
   static const contentWidth = 480.0;
   static const avatar = 38.0;
   static const avatarLarge = 48.0;
-  static const avatarHero = 64.0;
   static const badgeTile = 44.0;
   static const statusIcon = 28.0;
   static const progressHeight = 6.0;
