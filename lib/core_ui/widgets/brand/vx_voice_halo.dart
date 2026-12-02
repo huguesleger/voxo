@@ -22,9 +22,10 @@ class VxVoiceHalo extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: VxColors.mint, width: 1.5),
           ),
-          child: SizedBox(
-            height: size * 0.2,
-            child: Center(child: VxWaveform(active: false, height: size * 0.2, barCount: 5)),
+          child: Center(
+            child: MediaQuery.disableAnimationsOf(context)
+                ? Assets.waveform.voxoWaveform.svg(height: size * 0.26)
+                : Assets.waveform.voxoWaveformAnimation.lottie(height: size * 0.26),
           ),
         ),
       ),
