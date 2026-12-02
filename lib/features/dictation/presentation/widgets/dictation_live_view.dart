@@ -56,9 +56,7 @@ class DictationLiveView extends StatelessWidget {
         VxWaveform(active: active.listening),
         const SizedBox(height: VxSpacing.small),
         Text(
-          active.listening
-              ? t.dictation.listening(time: _time(active.elapsed))
-              : t.dictation.paused(time: _time(active.elapsed)),
+          active.listening ? t.dictation.listening(time: _time(active.elapsed)) : t.dictation.holdHint,
           textAlign: TextAlign.center,
           style: VxTextStyles.chip.copyWith(color: VxColors.onBlue),
         ),

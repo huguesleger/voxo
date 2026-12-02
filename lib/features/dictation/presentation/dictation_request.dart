@@ -4,14 +4,12 @@ final class DictationRequest {
   const DictationRequest({
     required this.studentName,
     required this.initials,
-    required this.caption,
-    required this.position,
+    required this.initialText,
     required this.characterLimit,
   });
 
   final String studentName;
   final String initials;
-  final String caption;
-  final String position;
+  final String initialText;
   final Option<int> characterLimit;
 }

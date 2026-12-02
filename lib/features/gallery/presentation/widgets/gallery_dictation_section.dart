@@ -33,7 +33,13 @@ class GalleryDictationSection extends StatelessWidget {
                 ),
                 Expanded(
                   flex: 2,
-                  child: VxRecordButton(icon: VxIcons.pause, label: t.gallery.pause, onPressed: () {}),
+                  child: VxRecordButton(
+                    icon: VxIcons.microphone,
+                    label: t.gallery.hold,
+                    pressed: false,
+                    onHoldStart: () {},
+                    onHoldEnd: () {},
+                  ),
                 ),
                 Expanded(
                   child: VxControlButton(

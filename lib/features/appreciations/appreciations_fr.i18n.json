@@ -2,7 +2,6 @@
   "previous": "Élève précédent",
   "next": "Élève suivant",
   "caption": "{schoolClass} · {period}",
-  "position": "{schoolClass} · élève {index} sur {total}",
   "label": "Appréciation",
   "hint": "Dictez l’appréciation ou écrivez-la ici.",
   "dictate": "Dicter l’appréciation",

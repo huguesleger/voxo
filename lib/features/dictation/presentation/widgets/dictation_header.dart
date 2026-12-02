@@ -16,31 +16,18 @@ class DictationHeader extends StatelessWidget {
           VxRoundIconButton(
             icon: VxIcons.back,
             style: VxRoundIconStyle.onBlue,
+            size: VxSpacing.tapTarget + 6,
             onPressed: () => Navigator.of(context).maybePop(),
           ),
-          Expanded(
-            child: Text(
-              request.position,
-              textAlign: TextAlign.center,
-              style: VxTextStyles.caption.copyWith(color: VxColors.onBlueMuted),
-            ),
-          ),
-          const SizedBox(width: VxSpacing.tapTarget),
         ],
       ),
       const SizedBox(height: VxSpacing.large),
       Row(
         children: <Widget>[
-          VxAvatar(initials: request.initials, tone: VxTone.blue, size: VxSpacing.avatarLarge),
+          VxAvatar(initials: request.initials, size: VxSpacing.avatarLarge, onBlue: true),
           const SizedBox(width: VxSpacing.fieldGap),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(request.studentName, style: VxTextStyles.title.copyWith(color: VxColors.onBlue)),
-                Text(request.caption, style: VxTextStyles.caption.copyWith(color: VxColors.onBlueMuted)),
-              ],
-            ),
+            child: Text(request.studentName, style: VxTextStyles.title.copyWith(color: VxColors.onBlue)),
           ),
         ],
       ),

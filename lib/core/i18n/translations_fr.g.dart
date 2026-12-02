@@ -115,9 +115,6 @@ class Translations$appreciations$fr {
 	/// fr: '{schoolClass} · {period}'
 	String caption({required Object schoolClass, required Object period}) => '${schoolClass} · ${period}';
 
-	/// fr: '{schoolClass} · élève {index} sur {total}'
-	String position({required Object schoolClass, required Object index, required Object total}) => '${schoolClass} · élève ${index} sur ${total}';
-
 	/// fr: 'Appréciation'
 	String get label => 'Appréciation';
 
@@ -424,26 +421,14 @@ class Translations$dictation$fr {
 	/// fr: '{time} · En écoute…'
 	String listening({required Object time}) => '${time} · En écoute…';
 
-	/// fr: '{time} · En pause'
-	String paused({required Object time}) => '${time} · En pause';
-
-	/// fr: 'Préparation du micro…'
-	String get starting => 'Préparation du micro…';
-
 	/// fr: 'Recommencer'
 	String get restart => 'Recommencer';
-
-	/// fr: 'Mettre en pause'
-	String get pause => 'Mettre en pause';
-
-	/// fr: 'Reprendre'
-	String get resume => 'Reprendre';
 
 	/// fr: 'Terminer'
 	String get finish => 'Terminer';
 
-	/// fr: 'Parlez, le texte apparaît ici.'
-	String get placeholder => 'Parlez, le texte apparaît ici.';
+	/// fr: 'Maintenez le bouton et parlez : le texte apparaît ici.'
+	String get placeholder => 'Maintenez le bouton et parlez : le texte apparaît ici.';
 
 	/// fr: 'Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.'
 	String get permissionDenied => 'Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.';
@@ -451,11 +436,20 @@ class Translations$dictation$fr {
 	/// fr: 'La reconnaissance vocale n’est pas disponible sur cet appareil.'
 	String get unavailable => 'La reconnaissance vocale n’est pas disponible sur cet appareil.';
 
-	/// fr: 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.'
-	String get interrupted => 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.';
+	/// fr: 'La dictée s’est interrompue. Maintenez le bouton pour continuer.'
+	String get interrupted => 'La dictée s’est interrompue. Maintenez le bouton pour continuer.';
 
 	/// fr: 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.'
 	String get onDeviceUnavailable => 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.';
+
+	/// fr: 'Maintenez pour dicter'
+	String get hold => 'Maintenez pour dicter';
+
+	/// fr: 'Relâchez pour arrêter'
+	String get release => 'Relâchez pour arrêter';
+
+	/// fr: 'Maintenez le bouton pour parler'
+	String get holdHint => 'Maintenez le bouton pour parler';
 }
 
 // Path: export
@@ -676,8 +670,8 @@ class Translations$gallery$fr {
 	/// fr: 'Recommencer'
 	String get restart => 'Recommencer';
 
-	/// fr: 'Mettre en pause'
-	String get pause => 'Mettre en pause';
+	/// fr: 'Maintenez pour dicter'
+	String get hold => 'Maintenez pour dicter';
 
 	/// fr: 'Terminer'
 	String get finish => 'Terminer';
@@ -1065,7 +1059,6 @@ extension on Translations {
 			'appreciations.previous' => 'Élève précédent',
 			'appreciations.next' => 'Élève suivant',
 			'appreciations.caption' => ({required Object schoolClass, required Object period}) => '${schoolClass} · ${period}',
-			'appreciations.position' => ({required Object schoolClass, required Object index, required Object total}) => '${schoolClass} · élève ${index} sur ${total}',
 			'appreciations.label' => 'Appréciation',
 			'appreciations.hint' => 'Dictez l’appréciation ou écrivez-la ici.',
 			'appreciations.dictate' => 'Dicter l’appréciation',
@@ -1159,17 +1152,16 @@ extension on Translations {
 			'dictation.characters' => ({required Object count}) => '${count} caractères',
 			'dictation.charactersOfLimit' => ({required Object count, required Object limit}) => '${count} / ${limit} caractères',
 			'dictation.listening' => ({required Object time}) => '${time} · En écoute…',
-			'dictation.paused' => ({required Object time}) => '${time} · En pause',
-			'dictation.starting' => 'Préparation du micro…',
 			'dictation.restart' => 'Recommencer',
-			'dictation.pause' => 'Mettre en pause',
-			'dictation.resume' => 'Reprendre',
 			'dictation.finish' => 'Terminer',
-			'dictation.placeholder' => 'Parlez, le texte apparaît ici.',
+			'dictation.placeholder' => 'Maintenez le bouton et parlez : le texte apparaît ici.',
 			'dictation.permissionDenied' => 'Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.',
 			'dictation.unavailable' => 'La reconnaissance vocale n’est pas disponible sur cet appareil.',
-			'dictation.interrupted' => 'La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.',
+			'dictation.interrupted' => 'La dictée s’est interrompue. Maintenez le bouton pour continuer.',
 			'dictation.onDeviceUnavailable' => 'La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.',
+			'dictation.hold' => 'Maintenez pour dicter',
+			'dictation.release' => 'Relâchez pour arrêter',
+			'dictation.holdHint' => 'Maintenez le bouton pour parler',
 			'export.title' => 'Exporter',
 			'export.classes' => 'Classe',
 			'export.written' => ({required Object written, required Object total}) => '${written} / ${total} rédigées',
@@ -1234,7 +1226,7 @@ extension on Translations {
 			'gallery.pending' => 'Elle doit maintenant oser participer à l’oral',
 			'gallery.listening' => '00:24 · En écoute…',
 			'gallery.restart' => 'Recommencer',
-			'gallery.pause' => 'Mettre en pause',
+			'gallery.hold' => 'Maintenez pour dicter',
 			'gallery.finish' => 'Terminer',
 			'gallery.excel' => 'Excel',
 			'gallery.excelExtension' => '.xlsx',

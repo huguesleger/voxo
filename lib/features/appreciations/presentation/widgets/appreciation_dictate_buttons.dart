@@ -4,10 +4,8 @@ import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
-import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/appreciations/presentation/bloc/appreciation_cubit.dart';
 import 'package:voxo/features/dictation/presentation/dictation_request.dart';
-import 'package:voxo/features/school_years/presentation/period_label.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 
 class AppreciationDictateButtons extends StatelessWidget {
@@ -15,21 +13,13 @@ class AppreciationDictateButtons extends StatelessWidget {
 
   final AppreciationEditing editing;
 
-  Future<void> _dictate(BuildContext context, {required bool replace}) {
+  Future<void> _dictate(BuildContext context, {required String initialText}) {
     final AppreciationCubit cubit = context.read<AppreciationCubit>();
     return DictationPageRoute(
           $extra: DictationRequest(
             studentName: studentFullName(editing.current),
             initials: studentInitials(editing.current),
-            caption: t.appreciations.caption(
-              schoolClass: editing.schoolClass.name,
-              period: periodLabel(editing.year.activePeriod),
-            ),
-            position: t.appreciations.position(
-              schoolClass: editing.schoolClass.name,
-              index: studentPosition(editing.students, editing.current.id),
-              total: editing.students.length,
-            ),
+            initialText: initialText,
             characterLimit: editing.year.characterLimit,
           ),
         )
@@ -37,7 +27,7 @@ class AppreciationDictateButtons extends StatelessWidget {
         .then(
           (String? text) => Option<String>.fromNullable(text).match(
             () {},
-            (String text) => cubit.applyDictation(text, replace: replace),
+            (String text) => cubit.applyDictation(text, replace: true),
           ),
         );
   }
@@ -46,7 +36,7 @@ class AppreciationDictateButtons extends StatelessWidget {
   Widget build(BuildContext context) => editing.text.trim().isEmpty
       ? FilledButton.icon(
           style: VxTheme.mintButton,
-          onPressed: () => _dictate(context, replace: true),
+          onPressed: () => _dictate(context, initialText: ''),
           icon: const Icon(VxIcons.microphone, size: 18),
           label: Text(t.appreciations.dictate),
         )
@@ -54,7 +44,7 @@ class AppreciationDictateButtons extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => _dictate(context, replace: true),
+                onPressed: () => _dictate(context, initialText: ''),
                 icon: const Icon(VxIcons.restart, size: 16),
                 label: Text(t.appreciations.redictate),
               ),
@@ -62,7 +52,7 @@ class AppreciationDictateButtons extends StatelessWidget {
             const SizedBox(width: VxSpacing.small),
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => _dictate(context, replace: false),
+                onPressed: () => _dictate(context, initialText: editing.text),
                 icon: const Icon(VxIcons.microphone, size: 16),
                 label: Text(t.appreciations.complete),
               ),

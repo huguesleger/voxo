@@ -8,7 +8,7 @@ class DictationPageRoute extends GoRouteData with $DictationPageRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => BlocProvider<DictationCubit>(
-    create: (_) => DictationCubit()..start(),
+    create: (_) => DictationCubit(initialText: $extra.initialText)..start(),
     child: DictationScreen(request: $extra),
   );
 }

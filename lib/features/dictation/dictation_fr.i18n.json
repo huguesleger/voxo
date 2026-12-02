@@ -4,15 +4,14 @@
   "characters": "{count} caractères",
   "charactersOfLimit": "{count} / {limit} caractères",
   "listening": "{time} · En écoute…",
-  "paused": "{time} · En pause",
-  "starting": "Préparation du micro…",
   "restart": "Recommencer",
-  "pause": "Mettre en pause",
-  "resume": "Reprendre",
   "finish": "Terminer",
-  "placeholder": "Parlez, le texte apparaît ici.",
+  "placeholder": "Maintenez le bouton et parlez : le texte apparaît ici.",
   "permissionDenied": "Voxo n’a pas accès au micro ou à la reconnaissance vocale. Autorisez-les dans Réglages › Voxo, puis réessayez.",
   "unavailable": "La reconnaissance vocale n’est pas disponible sur cet appareil.",
-  "interrupted": "La dictée s’est interrompue. Appuyez sur Reprendre pour continuer.",
-  "onDeviceUnavailable": "La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur."
+  "interrupted": "La dictée s’est interrompue. Maintenez le bouton pour continuer.",
+  "onDeviceUnavailable": "La dictée sur l’appareil n’est pas disponible. Activez la dictée en français (Réglages › Général › Clavier › Dictée), attendez la fin du téléchargement, puis réessayez. Voxo n’envoie jamais votre voix à un serveur.",
+  "hold": "Maintenez pour dicter",
+  "release": "Relâchez pour arrêter",
+  "holdHint": "Maintenez le bouton pour parler"
 }

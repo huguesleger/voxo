@@ -26,9 +26,11 @@ class DictationControls extends StatelessWidget {
         Expanded(
           flex: 2,
           child: VxRecordButton(
-            icon: active.listening ? VxIcons.pause : VxIcons.microphone,
-            label: active.listening ? t.dictation.pause : t.dictation.resume,
-            onPressed: active.listening ? cubit.pause : cubit.resume,
+            icon: VxIcons.microphone,
+            label: active.listening ? t.dictation.release : t.dictation.hold,
+            pressed: active.listening,
+            onHoldStart: cubit.hold,
+            onHoldEnd: cubit.release,
           ),
         ),
         Expanded(
