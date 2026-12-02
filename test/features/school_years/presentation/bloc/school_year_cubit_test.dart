@@ -60,4 +60,11 @@ void main() {
   test('refuses an invalid character limit', () {
     expect(build().canSubmit((label: '2026-2027', periodKind: PeriodKind.trimester, characterLimit: '12')), isFalse);
   });
+
+  test('suggests the usual limit of 500 characters of the ENT', () {
+    expect(
+      build().state,
+      isA<SchoolYearEditing>().having((SchoolYearEditing s) => s.form.characterLimit, 'limit', '500'),
+    );
+  });
 }

@@ -13,11 +13,14 @@ class GalleryDictationSection extends StatelessWidget {
       VxHighlightCard(
         child: Column(
           children: <Widget>[
-            VxTranscriptCard(
-              label: t.gallery.live,
-              counter: t.gallery.count,
-              confirmedText: t.gallery.confirmed,
-              pendingText: t.gallery.pending,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 240),
+              child: VxTranscriptCard(
+                label: t.gallery.live,
+                counter: t.gallery.count,
+                confirmedText: t.gallery.confirmed,
+                pendingText: t.gallery.pending,
+              ),
             ),
             const SizedBox(height: VxSpacing.large),
             const VxWaveform(active: true),

@@ -24,7 +24,7 @@ final class SchoolYearCubit extends SafeCubit<SchoolYearState> {
          SchoolYearEditing((
            label: schoolYearLabel((clock ?? DateTime.now)()),
            periodKind: PeriodKind.trimester,
-           characterLimit: '',
+           characterLimit: '$defaultCharacterLimit',
          )),
        );
 

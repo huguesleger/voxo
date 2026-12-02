@@ -7,6 +7,8 @@ const int minimumCharacterLimit = 50;
 const int maximumCharacterLimit = 2000;
 const int schoolYearStartMonth = DateTime.august;
 
+const int defaultCharacterLimit = 500;
+
 String schoolYearLabel(DateTime today) {
   final int start = today.month >= schoolYearStartMonth ? today.year : today.year - 1;
   return '$start-${start + 1}';

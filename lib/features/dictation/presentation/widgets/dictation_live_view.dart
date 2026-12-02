@@ -24,8 +24,9 @@ class DictationLiveView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Flexible(
-          child: SingleChildScrollView(
+        Expanded(
+          child: Align(
+            alignment: Alignment.topCenter,
             child: VxTranscriptCard(
               label: t.dictation.live,
               counter: limit.match(
@@ -52,7 +53,7 @@ class DictationLiveView extends StatelessWidget {
             ),
           ],
         ),
-        const Spacer(),
+        const SizedBox(height: VxSpacing.large),
         VxWaveform(active: active.listening),
         const SizedBox(height: VxSpacing.small),
         Text(

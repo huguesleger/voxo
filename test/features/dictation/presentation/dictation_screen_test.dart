@@ -75,4 +75,33 @@ void main() {
     expect(find.text('Maintenez pour dicter'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('keeps a long transcript inside the card, above the waveform', (WidgetTester tester) async {
+    final String text = List<String>.filled(30, 'Élève sérieuse et appliquée.').join(' ');
+    final DictationCubit cubit = DictationCubit(
+      initialText: text,
+      recognizer: FakeRecognizer(),
+      ticks: const Stream<void>.empty(),
+    );
+    await cubit.start();
+    await pumpScreen(
+      tester,
+      BlocProvider<DictationCubit>.value(
+        value: cubit,
+        child: DictationScreen(
+          request: DictationRequest(
+            studentName: 'Léa Martin',
+            initials: 'LM',
+            initialText: text,
+            characterLimit: const None(),
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final Rect card = tester.getRect(find.byType(VxTranscriptCard));
+    expect(card.bottom, lessThanOrEqualTo(tester.getRect(find.byType(VxWaveform)).top));
+    expect(find.descendant(of: find.byType(VxTranscriptCard), matching: find.byType(Scrollable)), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 }
