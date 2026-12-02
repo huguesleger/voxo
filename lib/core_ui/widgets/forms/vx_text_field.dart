@@ -16,6 +16,7 @@ class VxTextField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.none,
     this.minLines = 1,
     this.maxLines = 1,
+    this.onBlue = false,
     super.key,
   });
 
@@ -31,10 +32,12 @@ class VxTextField extends StatelessWidget {
   final TextCapitalization textCapitalization;
   final int minLines;
   final int maxLines;
+  final bool onBlue;
 
   @override
   Widget build(BuildContext context) => VxLabeledField(
     label: label,
+    onBlue: onBlue,
     child: TextFormField(
       initialValue: initialValue,
       onChanged: onChanged.toNullable(),
@@ -49,6 +52,20 @@ class VxTextField extends StatelessWidget {
         hintText: hint.toNullable(),
         errorText: error.toNullable(),
         prefixIcon: icon.match(() => null, (IconData icon) => Icon(icon, size: 18)),
+        fillColor: onBlue ? VxColors.surface : null,
+        contentPadding: onBlue
+            ? const EdgeInsets.symmetric(horizontal: VxSpacing.medium, vertical: VxSpacing.medium)
+            : null,
+        border: onBlue ? const OutlineInputBorder(borderRadius: VxRadius.highlight, borderSide: BorderSide.none) : null,
+        enabledBorder: onBlue
+            ? const OutlineInputBorder(borderRadius: VxRadius.highlight, borderSide: BorderSide.none)
+            : null,
+        focusedBorder: onBlue
+            ? const OutlineInputBorder(
+                borderRadius: VxRadius.highlight,
+                borderSide: BorderSide(color: VxColors.mint, width: 2),
+              )
+            : null,
       ),
     ),
   );

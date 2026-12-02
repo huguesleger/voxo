@@ -65,5 +65,6 @@
   "emptyCount": "1 appréciation vide",
   "emptyCell": "vide",
   "actionTitle": "Se déconnecter",
-  "actionDetail": "Vos données restent enregistrées"
+  "actionDetail": "Vos données restent enregistrées",
+  "prompt": "Vous vous en souvenez ?"
 }

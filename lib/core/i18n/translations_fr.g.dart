@@ -292,11 +292,11 @@ class Translations$auth$fr {
 	/// fr: 'Mot de passe oublié ?'
 	String get forgotPassword => 'Mot de passe oublié ?';
 
-	/// fr: 'Mot de passe oublié'
-	String get forgotTitle => 'Mot de passe oublié';
+	/// fr: 'Mot de passe oublié ?'
+	String get forgotTitle => 'Mot de passe oublié ?';
 
-	/// fr: 'Saisissez votre adresse e-mail : vous recevrez un lien pour en choisir un nouveau.'
-	String get forgotSubtitle => 'Saisissez votre adresse e-mail : vous recevrez un lien pour en choisir un nouveau.';
+	/// fr: 'Pas de panique. Saisissez votre adresse e‑mail : vous recevrez un lien pour en choisir un nouveau.'
+	String get forgotSubtitle => 'Pas de panique. Saisissez votre adresse e‑mail : vous recevrez un lien pour en choisir un nouveau.';
 
 	/// fr: 'Envoyer le lien'
 	String get sendResetLink => 'Envoyer le lien';
@@ -304,11 +304,20 @@ class Translations$auth$fr {
 	/// fr: 'Vérifiez vos e-mails'
 	String get resetSentTitle => 'Vérifiez vos e-mails';
 
-	/// fr: 'Le lien arrive dans quelques instants.'
-	String get resetSentSubtitle => 'Le lien arrive dans quelques instants.';
+	/// fr: 'Si un compte existe pour '
+	String get resetSentBefore => 'Si un compte existe pour ';
 
-	/// fr: 'Si un compte existe pour {email}, vous allez recevoir un lien pour choisir un nouveau mot de passe. Pensez à regarder dans les courriers indésirables.'
-	String resetSentMessage({required Object email}) => 'Si un compte existe pour ${email}, vous allez recevoir un lien pour choisir un nouveau mot de passe. Pensez à regarder dans les courriers indésirables.';
+	/// fr: ', vous allez recevoir un lien pour choisir un nouveau mot de passe.'
+	String get resetSentAfter => ', vous allez recevoir un lien pour choisir un nouveau mot de passe.';
+
+	/// fr: 'Rien reçu d’ici quelques minutes ? Pensez à regarder dans les courriers indésirables.'
+	String get resetSentHint => 'Rien reçu d’ici quelques minutes ? Pensez à regarder dans les courriers indésirables.';
+
+	/// fr: 'Renvoyer l’e‑mail'
+	String get resend => 'Renvoyer l’e‑mail';
+
+	/// fr: 'Disponible dans '
+	String get resendAvailableIn => 'Disponible dans ';
 
 	/// fr: 'Retour à la connexion'
 	String get backToSignIn => 'Retour à la connexion';
@@ -762,6 +771,9 @@ class Translations$gallery$fr {
 
 	/// fr: 'Vos données restent enregistrées'
 	String get actionDetail => 'Vos données restent enregistrées';
+
+	/// fr: 'Vous vous en souvenez ?'
+	String get prompt => 'Vous vous en souvenez ?';
 }
 
 // Path: rosterImport
@@ -1154,12 +1166,15 @@ extension on Translations {
 			'auth.haveAccount' => 'Déjà un compte ?',
 			'auth.noAccount' => 'Pas encore de compte ?',
 			'auth.forgotPassword' => 'Mot de passe oublié ?',
-			'auth.forgotTitle' => 'Mot de passe oublié',
-			'auth.forgotSubtitle' => 'Saisissez votre adresse e-mail : vous recevrez un lien pour en choisir un nouveau.',
+			'auth.forgotTitle' => 'Mot de passe oublié ?',
+			'auth.forgotSubtitle' => 'Pas de panique. Saisissez votre adresse e‑mail : vous recevrez un lien pour en choisir un nouveau.',
 			'auth.sendResetLink' => 'Envoyer le lien',
 			'auth.resetSentTitle' => 'Vérifiez vos e-mails',
-			'auth.resetSentSubtitle' => 'Le lien arrive dans quelques instants.',
-			'auth.resetSentMessage' => ({required Object email}) => 'Si un compte existe pour ${email}, vous allez recevoir un lien pour choisir un nouveau mot de passe. Pensez à regarder dans les courriers indésirables.',
+			'auth.resetSentBefore' => 'Si un compte existe pour ',
+			'auth.resetSentAfter' => ', vous allez recevoir un lien pour choisir un nouveau mot de passe.',
+			'auth.resetSentHint' => 'Rien reçu d’ici quelques minutes ? Pensez à regarder dans les courriers indésirables.',
+			'auth.resend' => 'Renvoyer l’e‑mail',
+			'auth.resendAvailableIn' => 'Disponible dans ',
 			'auth.backToSignIn' => 'Retour à la connexion',
 			'auth.rememberPassword' => 'Vous vous en souvenez ?',
 			'auth.tooManyAttempts' => 'Trop d’essais. Patientez quelques minutes avant de réessayer.',
@@ -1296,6 +1311,7 @@ extension on Translations {
 			'gallery.emptyCell' => 'vide',
 			'gallery.actionTitle' => 'Se déconnecter',
 			'gallery.actionDetail' => 'Vos données restent enregistrées',
+			'gallery.prompt' => 'Vous vous en souvenez ?',
 			'rosterImport.title' => 'Importer une liste',
 			'rosterImport.pickFile' => 'Choisir le fichier CSV',
 			'rosterImport.pickFileDetail' => 'Export de la liste de la classe depuis Pronote',

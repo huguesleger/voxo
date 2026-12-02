@@ -18,6 +18,7 @@ class ForgotPasswordActions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         FilledButton(
+          style: VxTheme.mintButton,
           onPressed: cubit.canSubmit(email) ? () => cubit.submit(email) : null,
           child: Text(t.auth.sendResetLink),
         ),
@@ -25,6 +26,7 @@ class ForgotPasswordActions extends StatelessWidget {
           prompt: t.auth.rememberPassword,
           action: t.auth.signIn,
           onPressed: () => const SignInPageRoute().go(context),
+          onBlue: true,
         ),
       ],
     );

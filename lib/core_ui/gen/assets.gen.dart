@@ -15,6 +15,19 @@ import 'package:flutter_svg/flutter_svg.dart' as _svg;
 import 'package:lottie/lottie.dart' as _lottie;
 import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
+class $AssetsIllustrationsGen {
+  const $AssetsIllustrationsGen();
+
+  /// File path: assets/illustrations/email_sent.svg
+  SvgGenImage get emailSent => const SvgGenImage('assets/illustrations/email_sent.svg');
+
+  /// File path: assets/illustrations/forgot_password.svg
+  SvgGenImage get forgotPassword => const SvgGenImage('assets/illustrations/forgot_password.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [emailSent, forgotPassword];
+}
+
 class $AssetsLogoGen {
   const $AssetsLogoGen();
 
@@ -42,6 +55,7 @@ class $AssetsWaveformGen {
 }
 
 abstract final class Assets {
+  static const $AssetsIllustrationsGen illustrations = $AssetsIllustrationsGen();
   static const $AssetsLogoGen logo = $AssetsLogoGen();
   static const $AssetsWaveformGen waveform = $AssetsWaveformGen();
 }

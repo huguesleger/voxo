@@ -3,8 +3,23 @@ import 'package:voxo/core_ui/core_ui.dart';
 
 abstract final class VxTheme {
   static const ButtonStyle mintButton = ButtonStyle(
-    backgroundColor: WidgetStatePropertyAll<Color>(VxColors.mint),
-    foregroundColor: WidgetStatePropertyAll<Color>(VxColors.blue),
+    backgroundColor: WidgetStateProperty<Color>.fromMap(<WidgetStatesConstraint, Color>{
+      WidgetState.disabled: VxColors.blueSurface,
+      WidgetState.any: VxColors.mint,
+    }),
+    foregroundColor: WidgetStateProperty<Color>.fromMap(<WidgetStatesConstraint, Color>{
+      WidgetState.disabled: VxColors.onBlueFaint,
+      WidgetState.any: VxColors.blue,
+    }),
+  );
+
+  static const ButtonStyle onBlueOutlinedButton = ButtonStyle(
+    backgroundColor: WidgetStatePropertyAll<Color>(Colors.transparent),
+    foregroundColor: WidgetStateProperty<Color>.fromMap(<WidgetStatesConstraint, Color>{
+      WidgetState.disabled: VxColors.onBlueFaint,
+      WidgetState.any: VxColors.onBlue,
+    }),
+    side: WidgetStatePropertyAll<BorderSide>(BorderSide(color: VxColors.blueSurface, width: 1.5)),
   );
 
   static const ButtonStyle onBlueTextButton = ButtonStyle(

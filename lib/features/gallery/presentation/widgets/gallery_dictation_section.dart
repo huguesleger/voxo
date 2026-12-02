@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/gallery/presentation/widgets/gallery_section.dart';
@@ -24,6 +25,11 @@ class GalleryDictationSection extends StatelessWidget {
             ),
             const SizedBox(height: VxSpacing.large),
             const VxWaveform(active: true),
+            const SizedBox(height: VxSpacing.large),
+            VxTextField(label: t.gallery.fieldLabel, hint: Some(t.gallery.fieldHint), onBlue: true),
+            const SizedBox(height: VxSpacing.medium),
+            FilledButton(style: VxTheme.mintButton, onPressed: null, child: Text(t.gallery.mintAction)),
+            VxLinkPrompt(prompt: t.gallery.prompt, action: t.gallery.textAction, onPressed: () {}, onBlue: true),
             const SizedBox(height: VxSpacing.small),
             Text(t.gallery.listening, style: VxTextStyles.chip.copyWith(color: VxColors.onBlue)),
             const SizedBox(height: VxSpacing.large),

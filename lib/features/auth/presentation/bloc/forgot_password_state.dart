@@ -15,7 +15,8 @@ final class ForgotPasswordSending extends ForgotPasswordState {
 }
 
 final class ForgotPasswordSent extends ForgotPasswordState {
-  const ForgotPasswordSent(super.email);
+  const ForgotPasswordSent(super.email, this.resendIn);
+  final Duration resendIn;
 }
 
 final class ForgotPasswordFailed extends ForgotPasswordState {

@@ -26,6 +26,7 @@ class ForgotPasswordForm extends StatelessWidget {
         autofillHints: const <String>[AutofillHints.email],
         autocorrect: false,
         onChanged: Some(context.read<ForgotPasswordCubit>().update),
+        onBlue: true,
       ),
       ...failure.match(
         () => const <Widget>[],

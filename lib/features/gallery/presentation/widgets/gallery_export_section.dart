@@ -53,6 +53,9 @@ class GalleryExportSection extends StatelessWidget {
         ],
       ),
       VxTextField(label: t.gallery.fieldLabel, hint: Some(t.gallery.fieldHint)),
+      VxFormCard(
+        child: VxTextField(label: t.gallery.fieldLabel, hint: Some(t.gallery.fieldHint)),
+      ),
     ],
   );
 }

@@ -26,7 +26,9 @@ class AuthHeader extends StatelessWidget {
         ],
       ),
       const SizedBox(height: VxSpacing.large),
-      const Center(child: VxLogo(height: _logoHeight, variant: VxLogoVariant.white)),
+      const Center(
+        child: VxLogo(height: _logoHeight, variant: VxLogoVariant.white),
+      ),
       const SizedBox(height: VxSpacing.large),
       Text(
         switch (mode) {
