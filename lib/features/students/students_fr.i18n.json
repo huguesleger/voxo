@@ -43,5 +43,14 @@
   "dictate": "Dicter l’appréciation de {name}",
   "importList": "Importer une liste",
   "toWrite": "À rédiger",
-  "writtenTag": "Rédigée"
+  "writtenTag": "Rédigée",
+  "delete": "Supprimer l’élève",
+  "deleteTitle": "Supprimer {name} ?",
+  "deleteMessage": "L’élève et ses appréciations de toutes les périodes seront supprimés. Cette action est définitive. Si l’élève est parti en cours d’année, « A quitté la classe » garde ses appréciations.",
+  "deleteConfirm": "Supprimer l’élève",
+  "cancel": "Annuler",
+  "deleteClass": "Supprimer la classe",
+  "deleteClassTitle": "Supprimer la {name} ?",
+  "deleteClassMessage": "La classe, ses élèves et toutes leurs appréciations seront supprimés. Cette action est définitive.",
+  "deleteClassConfirm": "Supprimer la classe"
 }

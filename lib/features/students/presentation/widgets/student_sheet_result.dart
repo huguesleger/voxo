@@ -16,3 +16,7 @@ final class StudentSheetArchived extends StudentSheetResult {
 final class StudentSheetRestored extends StudentSheetResult {
   const StudentSheetRestored();
 }
+
+final class StudentSheetDeleted extends StudentSheetResult {
+  const StudentSheetDeleted();
+}

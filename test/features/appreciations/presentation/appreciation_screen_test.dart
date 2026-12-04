@@ -16,6 +16,7 @@ import 'package:voxo/features/school_years/domain/entities/period.dart';
 import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 import 'package:voxo/features/school_years/domain/school_year_repository.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
+import 'package:voxo/features/students/domain/entities/student_draft.dart';
 import 'package:voxo/features/students/domain/students_repository.dart';
 
 import '../../../helpers/pump_screen.dart';
@@ -40,12 +41,13 @@ void main() {
     registerFallbackValue(const AccountId('x'));
     registerFallbackValue(const SchoolYearId('x'));
     registerFallbackValue(const ClassId('x'));
+    registerFallbackValue(const StudentDraft(lastName: 'x', firstName: 'x'));
     registerFallbackValue(
       const Appreciation(student: StudentId('x'), period: Period.t1, text: '', status: AppreciationStatus.draft),
     );
   });
 
-  Future<void> pumpSheet(WidgetTester tester) async {
+  Future<MockStudentsRepository> pumpSheet(WidgetTester tester) async {
     final MockSchoolYearRepository years = MockSchoolYearRepository();
     final MockClassesRepository classes = MockClassesRepository();
     final MockStudentsRepository students = MockStudentsRepository();
@@ -79,6 +81,7 @@ void main() {
     await pumpScreen(tester, BlocProvider<AppreciationCubit>.value(value: cubit, child: const AppreciationScreen()));
     await tester.pump();
     await tester.pump();
+    return students;
   }
 
   testWidgets('shows the student, an empty appreciation and a disabled validation', (WidgetTester tester) async {
@@ -99,5 +102,38 @@ void main() {
     await tester.pump();
     expect(find.text('Élève 2 sur 2'), findsOneWidget);
     expect(find.text('Léa Martin'), findsOneWidget);
+  });
+
+  testWidgets('deletes the student from the edit sheet once confirmed', (WidgetTester tester) async {
+    final MockStudentsRepository students = await pumpSheet(tester);
+    when(
+      () => students.deleteStudent(teacher, year, classId, ines.id),
+    ).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+
+    expect(find.text('Supprimer l’élève'), findsNothing);
+    await tester.ensureVisible(find.text('Modifier l’élève'));
+    await tester.tap(find.text('Modifier l’élève'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer l’élève'));
+    await tester.pumpAndSettle();
+    expect(find.text('Supprimer Inès Benali ?'), findsOneWidget);
+    await tester.tap(find.text('Supprimer l’élève').last);
+    await tester.pumpAndSettle();
+    verify(() => students.deleteStudent(teacher, year, classId, ines.id)).called(1);
+  });
+
+  testWidgets('edits the student from the sheet', (WidgetTester tester) async {
+    final MockStudentsRepository students = await pumpSheet(tester);
+    when(
+      () => students.updateStudent(teacher, year, classId, ines.id, any()),
+    ).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+
+    await tester.ensureVisible(find.text('Modifier l’élève'));
+    await tester.tap(find.text('Modifier l’élève'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enregistrer'), findsOneWidget);
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    verify(() => students.updateStudent(teacher, year, classId, ines.id, any())).called(1);
   });
 }

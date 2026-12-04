@@ -51,6 +51,15 @@ final class StudentsLoaded extends StudentsState {
   );
 }
 
+final class StudentsDeletingClass extends StudentsState {
+  const StudentsDeletingClass(this.previous);
+  final StudentsLoaded previous;
+}
+
+final class StudentsClassDeleted extends StudentsState {
+  const StudentsClassDeleted();
+}
+
 final class StudentsFailed extends StudentsState {
   const StudentsFailed(this.failure);
   final AppFailure failure;

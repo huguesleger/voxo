@@ -52,8 +52,8 @@ void main() {
     students = MockStudentsRepository();
     years = MockSchoolYearRepository();
     appreciations = MockAppreciationsRepository();
-    classStream = StreamController<Either<AppFailure, Option<SchoolClass>>>();
-    studentStream = StreamController<Either<AppFailure, List<Student>>>();
+    classStream = StreamController<Either<AppFailure, Option<SchoolClass>>>.broadcast();
+    studentStream = StreamController<Either<AppFailure, List<Student>>>.broadcast();
     when(() => classes.watchClass(teacher, year, classId)).thenAnswer((_) => classStream.stream);
     when(() => students.watchStudents(teacher, year, classId)).thenAnswer((_) => studentStream.stream);
     when(
@@ -157,6 +157,53 @@ void main() {
     },
     skip: 2,
     expect: () => <Matcher>[
+      isA<StudentsLoaded>().having((StudentsLoaded s) => s.writeFailure.isSome(), 'failure', isTrue),
+    ],
+  );
+
+  blocTest<StudentsCubit, StudentsState>(
+    'deletes a student',
+    setUp: () => when(
+      () => students.deleteStudent(any(), any(), any(), any()),
+    ).thenReturn(TaskEither<AppFailure, Unit>.right(unit)),
+    build: build,
+    act: (StudentsCubit cubit) async {
+      await load(cubit);
+      await cubit.deleteStudent(const StudentId('lea'));
+    },
+    verify: (_) => verify(() => students.deleteStudent(teacher, year, classId, const StudentId('lea'))).called(1),
+  );
+
+  blocTest<StudentsCubit, StudentsState>(
+    'deletes the class without showing it as missing',
+    setUp: () => when(
+      () => classes.deleteClass(any(), any(), any()),
+    ).thenReturn(TaskEither<AppFailure, Unit>.right(unit)),
+    build: build,
+    act: (StudentsCubit cubit) async {
+      await load(cubit);
+      await cubit.deleteClass();
+      classStream.add(right(const None()));
+      await pumpEventQueue();
+    },
+    skip: 2,
+    expect: () => <Matcher>[isA<StudentsDeletingClass>(), isA<StudentsClassDeleted>()],
+    verify: (_) => verify(() => classes.deleteClass(teacher, year, classId)).called(1),
+  );
+
+  blocTest<StudentsCubit, StudentsState>(
+    'keeps the class on screen with the failure when the deletion fails',
+    setUp: () => when(
+      () => classes.deleteClass(any(), any(), any()),
+    ).thenReturn(TaskEither<AppFailure, Unit>.left(const UnknownFailure())),
+    build: build,
+    act: (StudentsCubit cubit) async {
+      await load(cubit);
+      await cubit.deleteClass();
+    },
+    skip: 2,
+    expect: () => <Matcher>[
+      isA<StudentsDeletingClass>(),
       isA<StudentsLoaded>().having((StudentsLoaded s) => s.writeFailure.isSome(), 'failure', isTrue),
     ],
   );

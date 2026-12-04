@@ -17,6 +17,7 @@ import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 import 'package:voxo/features/school_years/domain/rules/school_year_rules.dart';
 import 'package:voxo/features/school_years/domain/school_year_repository.dart';
 import 'package:voxo/features/students/domain/entities/student.dart';
+import 'package:voxo/features/students/domain/entities/student_draft.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/domain/students_repository.dart';
 
@@ -240,6 +241,31 @@ final class AppreciationCubit extends SafeCubit<AppreciationState> {
         })
         .run();
   }
+
+  Future<void> updateStudent(StudentDraft draft) =>
+      _studentWrite((StudentId student) => _students.updateStudent(_teacher, _year, _class, student, draft));
+
+  Future<void> setArchived({required bool archived}) async {
+    await _saveKeepingStatus();
+    return _studentWrite(
+      (StudentId student) => _students.setArchived(_teacher, _year, _class, student, archived: archived),
+    );
+  }
+
+  Future<void> deleteStudent() {
+    _autosave?.cancel();
+    return _studentWrite((StudentId student) => _students.deleteStudent(_teacher, _year, _class, student));
+  }
+
+  Future<void> _studentWrite(TaskEither<AppFailure, Unit> Function(StudentId) operation) => switch (state) {
+    final AppreciationEditing editing =>
+      operation(editing.current.id).match<Option<AppFailure>>(Some.new, (_) => const None()).map((
+        Option<AppFailure> failure,
+      ) {
+        if (state case final AppreciationEditing current) emit(current.copyWith(writeFailure: failure));
+      }).run(),
+    AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => Future<void>.value(),
+  };
 
   @override
   Future<void> close() async {

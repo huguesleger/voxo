@@ -72,5 +72,9 @@
   "stepLead": "Ouvrez les ",
   "stepEmphasis": "Réglages",
   "closeTitle": "Export",
-  "closeLabel": "Fermer"
+  "closeLabel": "Fermer",
+  "confirmTitle": "Supprimer la 4e A ?",
+  "confirmMessage": "Les 28 élèves et leurs appréciations seront supprimés. Cette action est définitive.",
+  "confirmAction": "Supprimer la classe",
+  "confirmCancel": "Annuler"
 }

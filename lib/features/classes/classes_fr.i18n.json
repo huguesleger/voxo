@@ -27,5 +27,8 @@
   "noStudents": "Aucun élève",
   "separator": " · ",
   "importList": "Importer la liste",
-  "statusEmpty": "Vide"
+  "statusEmpty": "Vide",
+  "editClass": "Modifier la classe",
+  "save": "Enregistrer",
+  "deleteClass": "Supprimer la classe"
 }

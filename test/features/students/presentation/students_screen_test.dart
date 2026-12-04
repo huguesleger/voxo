@@ -10,6 +10,7 @@ import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
+import 'package:voxo/features/classes/domain/entities/school_class_draft.dart';
 import 'package:voxo/features/school_years/domain/entities/period.dart';
 import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 import 'package:voxo/features/school_years/domain/school_year_repository.dart';
@@ -34,11 +35,18 @@ class MockAppreciationsRepository extends Mock implements AppreciationsRepositor
 void main() {
   const SchoolYearId year = SchoolYearId('2026-2027');
   const ClassId classId = ClassId('4e B');
+  setUpAll(() => registerFallbackValue(const SchoolClassDraft(name: 'x', subject: None())));
+
+  late MockClassesRepository classes;
+  late MockStudentsRepository students;
+
+  setUp(() {
+    classes = MockClassesRepository();
+    students = MockStudentsRepository();
+  });
 
   Future<StudentsCubit> pumpWith(WidgetTester tester, List<Student> list, List<Appreciation> appreciations) async {
     final MockSchoolYearRepository years = MockSchoolYearRepository();
-    final MockClassesRepository classes = MockClassesRepository();
-    final MockStudentsRepository students = MockStudentsRepository();
     final MockAppreciationsRepository appreciationRepository = MockAppreciationsRepository();
     when(
       () => years.watchYears(teacher),
@@ -139,5 +147,64 @@ void main() {
       tester.widget<VxRoundIconButton>(find.widgetWithIcon(VxRoundIconButton, VxIcons.download)).enabled,
       isFalse,
     );
+  });
+
+  testWidgets('renames the class from the edit sheet', (WidgetTester tester) async {
+    when(
+      () => classes.updateClass(teacher, year, classId, any()),
+    ).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+    await pumpWith(tester, <Student>[lea], const <Appreciation>[]);
+
+    await tester.tap(find.widgetWithIcon(VxRoundIconButton, VxIcons.edit));
+    await tester.pumpAndSettle();
+    expect(find.text('Modifier la classe'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, '4e B'), '4e C');
+    await tester.pump();
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    final SchoolClassDraft draft =
+        verify(() => classes.updateClass(teacher, year, classId, captureAny())).captured.single as SchoolClassDraft;
+    expect(draft.name, '4e C');
+  });
+
+  testWidgets('deletes the class from the edit sheet only once confirmed', (WidgetTester tester) async {
+    when(
+      () => classes.deleteClass(teacher, year, classId),
+    ).thenReturn(TaskEither<AppFailure, Unit>.left(const UnknownFailure()));
+    await pumpWith(tester, <Student>[lea], const <Appreciation>[]);
+
+    await tester.tap(find.widgetWithIcon(VxRoundIconButton, VxIcons.edit));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer la classe'));
+    await tester.pumpAndSettle();
+    expect(find.text('Supprimer la 4e B ?'), findsOneWidget);
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    verifyNever(() => classes.deleteClass(any(), any(), any()));
+
+    await tester.tap(find.widgetWithIcon(VxRoundIconButton, VxIcons.edit));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer la classe'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer la classe'));
+    await tester.pumpAndSettle();
+    verify(() => classes.deleteClass(teacher, year, classId)).called(1);
+    expect(find.text('Léa Martin'), findsOneWidget);
+  });
+
+  testWidgets('deletes a student from the edit sheet once confirmed', (WidgetTester tester) async {
+    when(
+      () => students.deleteStudent(teacher, year, classId, lea.id),
+    ).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+    await pumpWith(tester, <Student>[lea], const <Appreciation>[]);
+
+    await tester.longPress(find.text('Léa Martin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Supprimer l’élève'));
+    await tester.pumpAndSettle();
+    expect(find.text('Supprimer Léa Martin ?'), findsOneWidget);
+    await tester.tap(find.text('Supprimer l’élève'));
+    await tester.pumpAndSettle();
+    verify(() => students.deleteStudent(teacher, year, classId, lea.id)).called(1);
   });
 }

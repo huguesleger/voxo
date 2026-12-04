@@ -23,6 +23,16 @@ class GalleryFeedbackSection extends StatelessWidget {
         message: t.gallery.emptyMessage,
         action: Some(FilledButton(onPressed: () {}, child: Text(t.gallery.emptyAction))),
       ),
+      OutlinedButton(
+        onPressed: () => VxConfirmSheet.ask(
+          context,
+          title: t.gallery.confirmTitle,
+          message: t.gallery.confirmMessage,
+          confirmLabel: t.gallery.confirmAction,
+          cancelLabel: t.gallery.confirmCancel,
+        ),
+        child: Text(t.gallery.confirmAction),
+      ),
       const SizedBox(height: VxSpacing.tapTarget, child: VxLoader()),
       VxSkeletonizer(
         child: VxListCard(

@@ -42,4 +42,16 @@ final class ClassesRepositoryImpl implements ClassesRepository {
   @override
   TaskEither<AppFailure, Unit> createClass(AccountId teacher, SchoolYearId year, SchoolClassDraft draft) =>
       _source.createClass(teacher.value, year.value, schoolClassDraftToFirestore(draft));
+
+  @override
+  TaskEither<AppFailure, Unit> updateClass(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+    SchoolClassDraft draft,
+  ) => _source.updateClass(teacher.value, year.value, schoolClass.value, schoolClassDraftToFirestore(draft));
+
+  @override
+  TaskEither<AppFailure, Unit> deleteClass(AccountId teacher, SchoolYearId year, ClassId schoolClass) =>
+      _source.deleteClass(teacher.value, year.value, schoolClass.value);
 }

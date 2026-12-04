@@ -17,7 +17,7 @@ class StudentsAddButton extends StatelessWidget {
         () {},
         (StudentSheetResult result) => switch (result) {
           StudentSheetSaved(:final draft) => cubit.addStudent(draft),
-          StudentSheetArchived() || StudentSheetRestored() => null,
+          StudentSheetArchived() || StudentSheetRestored() || StudentSheetDeleted() => null,
         },
       ),
     );

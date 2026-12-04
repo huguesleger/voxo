@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
+import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
@@ -12,9 +13,9 @@ import 'package:voxo/features/students/presentation/students_bone_mock.dart';
 import 'package:voxo/features/students/presentation/widgets/students_content.dart';
 import 'package:voxo/features/students/presentation/widgets/students_empty_actions.dart';
 import 'package:voxo/features/students/presentation/widgets/students_header.dart';
-import 'package:voxo/features/students/presentation/widgets/students_top_bar.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
 import 'package:voxo/features/students/presentation/widgets/students_next_action.dart';
+import 'package:voxo/features/students/presentation/widgets/students_top_bar.dart';
 
 class StudentsScreen extends StatelessWidget {
   const StudentsScreen({required this.location, super.key});
@@ -22,25 +23,39 @@ class StudentsScreen extends StatelessWidget {
   final ClassLocation location;
 
   @override
-  Widget build(BuildContext context) => BlocBuilder<StudentsCubit, StudentsState>(
+  Widget build(BuildContext context) => BlocConsumer<StudentsCubit, StudentsState>(
+    listenWhen: (StudentsState previous, StudentsState current) => current is StudentsClassDeleted,
+    listener: (BuildContext context, StudentsState state) => const ClassesPageRoute().go(context),
     builder: (BuildContext context, StudentsState state) => VxBandPage(
       footer: switch (state) {
         final StudentsLoaded loaded when presentStudents(loaded.students).isEmpty => Some(
           StudentsEmptyActions(location: location),
         ),
         final StudentsLoaded loaded => Some(StudentsNextAction(loaded: loaded, location: location)),
-        StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
+        StudentsLoading() ||
+        StudentsMissing() ||
+        StudentsFailed() ||
+        StudentsDeletingClass() ||
+        StudentsClassDeleted() => const None(),
       },
       topBar: Some(
         StudentsTopBar(
           location: location,
-          loaded: switch (state) {
-            StudentsLoaded() => true,
-            StudentsLoading() || StudentsMissing() || StudentsFailed() => false,
+          schoolClass: switch (state) {
+            final StudentsLoaded loaded => Some(loaded.schoolClass),
+            StudentsLoading() ||
+            StudentsMissing() ||
+            StudentsFailed() ||
+            StudentsDeletingClass() ||
+            StudentsClassDeleted() => const None(),
           },
           exportable: switch (state) {
             final StudentsLoaded loaded => presentStudents(loaded.students).isNotEmpty,
-            StudentsLoading() || StudentsMissing() || StudentsFailed() => false,
+            StudentsLoading() ||
+            StudentsMissing() ||
+            StudentsFailed() ||
+            StudentsDeletingClass() ||
+            StudentsClassDeleted() => false,
           },
         ),
       ),
@@ -48,7 +63,8 @@ class StudentsScreen extends StatelessWidget {
         location: location,
         loaded: switch (state) {
           final StudentsLoaded loaded => Some(loaded),
-          StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
+          StudentsDeletingClass(:final StudentsLoaded previous) => Some(previous),
+          StudentsLoading() || StudentsMissing() || StudentsFailed() || StudentsClassDeleted() => const None(),
         },
       ),
       overlap: switch (state) {
@@ -59,7 +75,12 @@ class StudentsScreen extends StatelessWidget {
             onChanged: Some(context.read<StudentsCubit>().search),
           ),
         ),
-        StudentsLoaded() || StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
+        StudentsLoaded() ||
+        StudentsLoading() ||
+        StudentsMissing() ||
+        StudentsFailed() ||
+        StudentsDeletingClass() ||
+        StudentsClassDeleted() => const None(),
       },
       child: switch (state) {
         StudentsLoading() => VxSkeletonizer(
@@ -71,6 +92,7 @@ class StudentsScreen extends StatelessWidget {
           message: t.students.missingMessage,
         ),
         final StudentsLoaded loaded => StudentsContent(loaded: loaded, location: location),
+        StudentsDeletingClass() || StudentsClassDeleted() => const VxLoader(),
         StudentsFailed(:final AppFailure failure) => FailureView(failure: failure),
       },
     ),

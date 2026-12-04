@@ -54,6 +54,7 @@ export 'package:voxo/core_ui/widgets/forms/vx_text_field.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_action_card.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_band_page.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_bottom_sheet.dart';
+export 'package:voxo/core_ui/widgets/layout/vx_confirm_sheet.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_card.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_content_width.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_form_card.dart';

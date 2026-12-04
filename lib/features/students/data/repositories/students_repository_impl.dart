@@ -64,4 +64,12 @@ final class StudentsRepositoryImpl implements StudentsRepository {
   }) => _source.updateStudent(_path(teacher, year, schoolClass), student.value, <String, Object?>{
     'archived': archived,
   });
+
+  @override
+  TaskEither<AppFailure, Unit> deleteStudent(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+    StudentId student,
+  ) => _source.deleteStudent(_path(teacher, year, schoolClass), student.value);
 }

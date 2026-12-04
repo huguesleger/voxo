@@ -9,4 +9,11 @@ abstract interface class ClassesRepository {
   Stream<Either<AppFailure, List<SchoolClass>>> watchClasses(AccountId teacher, SchoolYearId year);
   Stream<Either<AppFailure, Option<SchoolClass>>> watchClass(AccountId teacher, SchoolYearId year, ClassId schoolClass);
   TaskEither<AppFailure, Unit> createClass(AccountId teacher, SchoolYearId year, SchoolClassDraft draft);
+  TaskEither<AppFailure, Unit> updateClass(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+    SchoolClassDraft draft,
+  );
+  TaskEither<AppFailure, Unit> deleteClass(AccountId teacher, SchoolYearId year, ClassId schoolClass);
 }

@@ -46,6 +46,7 @@
   - The empty state of a light screen with an illustration (no class, no student) is a `VxEmptyState` (illustration, title, message, optional centred action)
   - Empty states and messages use `VxMessageView`: the default `VxMessagePlacement.card` inside a form or a list, `VxMessagePlacement.tab` for the empty state of a whole tab, with an optional title, icon and `VxMessageAction`
   - A failure state carries its `AppFailure` (`XxxFailed(this.failure)`) and the screen shows it with `FailureView`. The wording of each failure lives in `failureMessage` (`lib/core/presentation/failure_message.dart`): a new failure that can reach a screen gets its message there
+  - A permanent deletion is confirmed first with `VxConfirmSheet.ask` (title, message, red confirm button, cancel), which returns `true` only on confirmation
   - A modal bottom sheet is opened with `VxBottomSheet.show` and its content is a `VxBottomSheet`. The sheet only returns its result (a sealed type, such as `StudentSheetSaved` / `StudentSheetDeleted`): the cubit of the screen performs the action
   - Data read from Firestore is followed in real time through a stream: no pull to refresh
 

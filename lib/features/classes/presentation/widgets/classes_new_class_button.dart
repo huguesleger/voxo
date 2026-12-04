@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core_ui/core_ui.dart';
-import 'package:voxo/features/classes/domain/entities/school_class_draft.dart';
 import 'package:voxo/features/classes/presentation/bloc/classes_cubit.dart';
-import 'package:voxo/features/classes/presentation/widgets/classes_new_class_sheet.dart';
+import 'package:voxo/features/classes/presentation/widgets/class_sheet.dart';
+import 'package:voxo/features/classes/presentation/widgets/class_sheet_result.dart';
 
 class ClassesNewClassButton extends StatelessWidget {
   const ClassesNewClassButton({required this.label, this.compact = false, super.key});
@@ -14,8 +14,14 @@ class ClassesNewClassButton extends StatelessWidget {
 
   Future<void> _open(BuildContext context) {
     final ClassesCubit cubit = context.read<ClassesCubit>();
-    return VxBottomSheet.show<SchoolClassDraft>(context, builder: (_) => const ClassesNewClassSheet()).then(
-      (SchoolClassDraft? draft) => Option<SchoolClassDraft>.fromNullable(draft).match(() {}, cubit.createClass),
+    return VxBottomSheet.show<ClassSheetResult>(context, builder: (_) => const ClassSheet(schoolClass: None())).then(
+      (ClassSheetResult? result) => Option<ClassSheetResult>.fromNullable(result).match(
+        () {},
+        (ClassSheetResult result) => switch (result) {
+          ClassSheetSaved(:final draft) => cubit.createClass(draft),
+          ClassSheetDeleted() => null,
+        },
+      ),
     );
   }
 

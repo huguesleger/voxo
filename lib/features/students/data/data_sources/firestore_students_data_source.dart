@@ -83,14 +83,30 @@ final class FirestoreStudentsDataSource {
         return unit;
       });
 
-  CollectionReference<StudentData> _students(FirebaseFirestore firestore, ClassPath path) => firestore
+  TaskEither<AppFailure, Unit> deleteStudent(ClassPath path, String studentId) =>
+      _perform((FirebaseFirestore firestore) async {
+        final QuerySnapshot<Map<String, dynamic>> appreciations = await _class(
+          firestore,
+          path,
+        ).collection('appreciations').where('studentId', isEqualTo: studentId).get();
+        final WriteBatch batch = appreciations.docs.fold(
+          firestore.batch(),
+          (WriteBatch batch, QueryDocumentSnapshot<Map<String, dynamic>> document) => batch..delete(document.reference),
+        )..delete(_students(firestore, path).doc(studentId));
+        await batch.commit();
+        return unit;
+      });
+
+  DocumentReference<Map<String, dynamic>> _class(FirebaseFirestore firestore, ClassPath path) => firestore
       .collection('teachers')
       .doc(path.teacherId)
       .collection('schoolYears')
       .doc(path.yearId)
       .collection('classes')
-      .doc(path.classId)
-      .collection('students');
+      .doc(path.classId);
+
+  CollectionReference<StudentData> _students(FirebaseFirestore firestore, ClassPath path) =>
+      _class(firestore, path).collection('students');
 
   TaskEither<AppFailure, T> _perform<T>(Future<T> Function(FirebaseFirestore) action) => _connection.isConfigured
       ? TaskEither<AppFailure, T>.tryCatch(() async => action(await _connection.firestore), (

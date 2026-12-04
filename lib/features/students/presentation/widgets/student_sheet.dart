@@ -34,53 +34,61 @@ class _StudentSheetState extends State<StudentSheet> {
     );
     return VxBottomSheet(
       title: widget.student.match(() => t.students.add, (_) => t.students.edit),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          VxTextField(
-            label: t.students.lastName,
-            hint: Some(t.students.lastNameHint),
-            initialValue: _lastName,
-            autocorrect: false,
-            textCapitalization: TextCapitalization.words,
-            onChanged: Some((String value) => setState(() => _lastName = value)),
-          ),
-          const SizedBox(height: VxSpacing.fieldGap),
-          VxTextField(
-            label: t.students.firstName,
-            hint: Some(t.students.firstNameHint),
-            initialValue: _firstName,
-            autocorrect: false,
-            textCapitalization: TextCapitalization.words,
-            onChanged: Some((String value) => setState(() => _firstName = value)),
-          ),
-          const SizedBox(height: VxSpacing.fieldGap),
-          VxTextField(
-            label: t.students.accommodations,
-            hint: Some(t.students.accommodationsHint),
-            initialValue: _accommodations,
-            autocorrect: false,
-            textCapitalization: TextCapitalization.characters,
-            onChanged: Some((String value) => setState(() => _accommodations = value)),
-          ),
-          const SizedBox(height: VxSpacing.large),
-          FilledButton(
-            onPressed: draft.match(
-              () => null,
-              (StudentDraft draft) =>
-                  () => Navigator.of(context).pop<StudentSheetResult>(StudentSheetSaved(draft)),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            VxTextField(
+              label: t.students.lastName,
+              hint: Some(t.students.lastNameHint),
+              initialValue: _lastName,
+              autocorrect: false,
+              textCapitalization: TextCapitalization.words,
+              onChanged: Some((String value) => setState(() => _lastName = value)),
             ),
-            child: Text(t.students.save),
-          ),
-          ...widget.student.match(
-            () => const <Widget>[],
-            (Student student) => <Widget>[
-              const SizedBox(height: VxSpacing.small),
-              StudentSheetDepartureButton(archived: student.archived),
-            ],
-          ),
-        ],
+            const SizedBox(height: VxSpacing.fieldGap),
+            VxTextField(
+              label: t.students.firstName,
+              hint: Some(t.students.firstNameHint),
+              initialValue: _firstName,
+              autocorrect: false,
+              textCapitalization: TextCapitalization.words,
+              onChanged: Some((String value) => setState(() => _firstName = value)),
+            ),
+            const SizedBox(height: VxSpacing.fieldGap),
+            VxTextField(
+              label: t.students.accommodations,
+              hint: Some(t.students.accommodationsHint),
+              initialValue: _accommodations,
+              autocorrect: false,
+              textCapitalization: TextCapitalization.characters,
+              onChanged: Some((String value) => setState(() => _accommodations = value)),
+            ),
+            const SizedBox(height: VxSpacing.large),
+            FilledButton(
+              onPressed: draft.match(
+                () => null,
+                (StudentDraft draft) =>
+                    () => Navigator.of(context).pop<StudentSheetResult>(StudentSheetSaved(draft)),
+              ),
+              child: Text(t.students.save),
+            ),
+            ...widget.student.match(
+              () => const <Widget>[],
+              (Student student) => <Widget>[
+                const SizedBox(height: VxSpacing.small),
+                StudentSheetDepartureButton(archived: student.archived),
+                TextButton.icon(
+                  style: VxTheme.dangerTextButton,
+                  onPressed: () => Navigator.of(context).pop<StudentSheetResult>(const StudentSheetDeleted()),
+                  icon: const Icon(VxIcons.delete, size: 16),
+                  label: Text(t.students.delete),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

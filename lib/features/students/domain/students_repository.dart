@@ -34,4 +34,10 @@ abstract interface class StudentsRepository {
     StudentId student, {
     required bool archived,
   });
+  TaskEither<AppFailure, Unit> deleteStudent(
+    AccountId teacher,
+    SchoolYearId year,
+    ClassId schoolClass,
+    StudentId student,
+  );
 }

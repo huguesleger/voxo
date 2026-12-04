@@ -463,6 +463,15 @@ class Translations$classes$fr {
 
 	/// fr: 'Vide'
 	String get statusEmpty => 'Vide';
+
+	/// fr: 'Modifier la classe'
+	String get editClass => 'Modifier la classe';
+
+	/// fr: 'Enregistrer'
+	String get save => 'Enregistrer';
+
+	/// fr: 'Supprimer la classe'
+	String get deleteClass => 'Supprimer la classe';
 }
 
 // Path: dictation
@@ -967,6 +976,18 @@ class Translations$gallery$fr {
 
 	/// fr: 'Fermer'
 	String get closeLabel => 'Fermer';
+
+	/// fr: 'Supprimer la 4e A ?'
+	String get confirmTitle => 'Supprimer la 4e A ?';
+
+	/// fr: 'Les 28 élèves et leurs appréciations seront supprimés. Cette action est définitive.'
+	String get confirmMessage => 'Les 28 élèves et leurs appréciations seront supprimés. Cette action est définitive.';
+
+	/// fr: 'Supprimer la classe'
+	String get confirmAction => 'Supprimer la classe';
+
+	/// fr: 'Annuler'
+	String get confirmCancel => 'Annuler';
 }
 
 // Path: onboarding
@@ -1303,6 +1324,33 @@ class Translations$students$fr {
 
 	/// fr: 'Rédigée'
 	String get writtenTag => 'Rédigée';
+
+	/// fr: 'Supprimer l’élève'
+	String get delete => 'Supprimer l’élève';
+
+	/// fr: 'Supprimer {name} ?'
+	String deleteTitle({required Object name}) => 'Supprimer ${name} ?';
+
+	/// fr: 'L’élève et ses appréciations de toutes les périodes seront supprimés. Cette action est définitive. Si l’élève est parti en cours d’année, « A quitté la classe » garde ses appréciations.'
+	String get deleteMessage => 'L’élève et ses appréciations de toutes les périodes seront supprimés. Cette action est définitive. Si l’élève est parti en cours d’année, « A quitté la classe » garde ses appréciations.';
+
+	/// fr: 'Supprimer l’élève'
+	String get deleteConfirm => 'Supprimer l’élève';
+
+	/// fr: 'Annuler'
+	String get cancel => 'Annuler';
+
+	/// fr: 'Supprimer la classe'
+	String get deleteClass => 'Supprimer la classe';
+
+	/// fr: 'Supprimer la {name} ?'
+	String deleteClassTitle({required Object name}) => 'Supprimer la ${name} ?';
+
+	/// fr: 'La classe, ses élèves et toutes leurs appréciations seront supprimés. Cette action est définitive.'
+	String get deleteClassMessage => 'La classe, ses élèves et toutes leurs appréciations seront supprimés. Cette action est définitive.';
+
+	/// fr: 'Supprimer la classe'
+	String get deleteClassConfirm => 'Supprimer la classe';
 }
 
 // Path: welcome
@@ -1464,6 +1512,9 @@ extension on Translations {
 			'classes.separator' => ' · ',
 			'classes.importList' => 'Importer la liste',
 			'classes.statusEmpty' => 'Vide',
+			'classes.editClass' => 'Modifier la classe',
+			'classes.save' => 'Enregistrer',
+			'classes.deleteClass' => 'Supprimer la classe',
 			'dictation.live' => 'Transcription en direct',
 			'dictation.character' => ({required Object count}) => '${count} caractère',
 			'dictation.characters' => ({required Object count}) => '${count} caractères',
@@ -1620,6 +1671,10 @@ extension on Translations {
 			'gallery.stepEmphasis' => 'Réglages',
 			'gallery.closeTitle' => 'Export',
 			'gallery.closeLabel' => 'Fermer',
+			'gallery.confirmTitle' => 'Supprimer la 4e A ?',
+			'gallery.confirmMessage' => 'Les 28 élèves et leurs appréciations seront supprimés. Cette action est définitive.',
+			'gallery.confirmAction' => 'Supprimer la classe',
+			'gallery.confirmCancel' => 'Annuler',
 			'onboarding.skip' => 'Passer',
 			'onboarding.stepOf' => ({required Object number, required Object total}) => 'ÉTAPE ${number} SUR ${total}',
 			'onboarding.dictateTitle' => 'Dictez',
@@ -1717,6 +1772,15 @@ extension on Translations {
 			'students.importList' => 'Importer une liste',
 			'students.toWrite' => 'À rédiger',
 			'students.writtenTag' => 'Rédigée',
+			'students.delete' => 'Supprimer l’élève',
+			'students.deleteTitle' => ({required Object name}) => 'Supprimer ${name} ?',
+			'students.deleteMessage' => 'L’élève et ses appréciations de toutes les périodes seront supprimés. Cette action est définitive. Si l’élève est parti en cours d’année, « A quitté la classe » garde ses appréciations.',
+			'students.deleteConfirm' => 'Supprimer l’élève',
+			'students.cancel' => 'Annuler',
+			'students.deleteClass' => 'Supprimer la classe',
+			'students.deleteClassTitle' => ({required Object name}) => 'Supprimer la ${name} ?',
+			'students.deleteClassMessage' => 'La classe, ses élèves et toutes leurs appréciations seront supprimés. Cette action est définitive.',
+			'students.deleteClassConfirm' => 'Supprimer la classe',
 			'welcome.appName' => 'Voxo',
 			'welcome.tagline' => 'Les appréciations des bulletins à la voix.',
 			'welcome.title' => 'Vos appréciations,\nà voix haute.',

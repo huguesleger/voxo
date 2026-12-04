@@ -37,6 +37,13 @@ class StudentsStudentCard extends StatelessWidget {
           StudentSheetSaved(:final draft) => cubit.updateStudent(student.id, draft),
           StudentSheetArchived() => cubit.archive(student.id),
           StudentSheetRestored() => cubit.restore(student.id),
+          StudentSheetDeleted() => VxConfirmSheet.ask(
+            context,
+            title: t.students.deleteTitle(name: studentFullName(student)),
+            message: t.students.deleteMessage,
+            confirmLabel: t.students.deleteConfirm,
+            cancelLabel: t.students.cancel,
+          ).then((bool confirmed) => confirmed ? cubit.deleteStudent(student.id) : null),
         },
       ),
     );
