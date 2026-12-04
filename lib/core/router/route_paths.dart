@@ -1,5 +1,6 @@
 const String launchPath = '/launch';
 const String welcomePath = '/';
+const String onboardingPath = '/onboarding';
 const String signInPath = '/sign-in';
 const String registerPath = '/register';
 const String forgotPasswordPath = '/forgot-password';

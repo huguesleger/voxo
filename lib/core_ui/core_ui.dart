@@ -71,5 +71,6 @@ export 'package:voxo/core_ui/widgets/layout/vx_step_title.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_top_bar.dart';
 export 'package:voxo/core_ui/widgets/navigation/vx_navigation_bar.dart';
 export 'package:voxo/core_ui/widgets/navigation/vx_navigation_item.dart';
+export 'package:voxo/core_ui/widgets/navigation/vx_page_dots.dart';
 export 'package:voxo/core_ui/gen/assets.gen.dart';
 export 'package:voxo/core_ui/gen/fonts.gen.dart';

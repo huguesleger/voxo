@@ -8,21 +8,33 @@ import 'package:voxo/features/session/presentation/bloc/session_cubit.dart';
 void main() {
   const SignedIn signedIn = SignedIn(Account(id: AccountId('claire'), email: 'claire@example.test', name: None()));
 
+  Option<String> redirect(SessionState session, String location, {bool onboarded = true}) =>
+      sessionRedirect(session, location, onboarded: onboarded);
+
   test('waits on the launch screen while the session is unknown', () {
-    expect(sessionRedirect(const SessionUnknown(), welcomePath), some(launchPath));
-    expect(sessionRedirect(const SessionUnknown(), launchPath), none<String>());
+    expect(redirect(const SessionUnknown(), welcomePath), some(launchPath));
+    expect(redirect(const SessionUnknown(), launchPath), none<String>());
   });
 
-  test('keeps a signed out teacher on the public screens', () {
-    expect(sessionRedirect(const SignedOut(), signInPath), none<String>());
-    expect(sessionRedirect(const SignedOut(), forgotPasswordPath), none<String>());
-    expect(sessionRedirect(const SignedOut(), classesPath), some(welcomePath));
-    expect(sessionRedirect(const SignedOut(), launchPath), some(welcomePath));
+  test('shows the onboarding to a signed out teacher on the first launch', () {
+    expect(redirect(const SignedOut(), launchPath, onboarded: false), some(onboardingPath));
+    expect(redirect(const SignedOut(), signInPath, onboarded: false), some(onboardingPath));
+    expect(redirect(const SignedOut(), onboardingPath, onboarded: false), none<String>());
   });
 
-  test('sends a signed in teacher to the classes', () {
-    expect(sessionRedirect(signedIn, launchPath), some(classesPath));
-    expect(sessionRedirect(signedIn, registerPath), some(classesPath));
-    expect(sessionRedirect(signedIn, accountPath), none<String>());
+  test('keeps a signed out teacher on the public screens once onboarded', () {
+    expect(redirect(const SignedOut(), signInPath), none<String>());
+    expect(redirect(const SignedOut(), forgotPasswordPath), none<String>());
+    expect(redirect(const SignedOut(), classesPath), some(welcomePath));
+    expect(redirect(const SignedOut(), launchPath), some(welcomePath));
+    expect(redirect(const SignedOut(), onboardingPath), some(welcomePath));
+  });
+
+  test('sends a signed in teacher to the classes, onboarded or not', () {
+    expect(redirect(signedIn, launchPath), some(classesPath));
+    expect(redirect(signedIn, registerPath), some(classesPath));
+    expect(redirect(signedIn, accountPath), none<String>());
+    expect(redirect(signedIn, launchPath, onboarded: false), some(classesPath));
+    expect(redirect(signedIn, onboardingPath, onboarded: false), some(classesPath));
   });
 }

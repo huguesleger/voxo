@@ -39,6 +39,15 @@ class $AssetsIllustrationsGen {
   /// File path: assets/illustrations/microphone_off.svg
   SvgGenImage get microphoneOff => const SvgGenImage('assets/illustrations/microphone_off.svg');
 
+  /// File path: assets/illustrations/onboarding_dictate.svg
+  SvgGenImage get onboardingDictate => const SvgGenImage('assets/illustrations/onboarding_dictate.svg');
+
+  /// File path: assets/illustrations/onboarding_export.svg
+  SvgGenImage get onboardingExport => const SvgGenImage('assets/illustrations/onboarding_export.svg');
+
+  /// File path: assets/illustrations/onboarding_review.svg
+  SvgGenImage get onboardingReview => const SvgGenImage('assets/illustrations/onboarding_review.svg');
+
   /// File path: assets/illustrations/sign_in.svg
   SvgGenImage get signIn => const SvgGenImage('assets/illustrations/sign_in.svg');
 
@@ -51,6 +60,9 @@ class $AssetsIllustrationsGen {
     forgotPassword,
     microphoneAccess,
     microphoneOff,
+    onboardingDictate,
+    onboardingExport,
+    onboardingReview,
     signIn,
   ];
 }

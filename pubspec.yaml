@@ -31,6 +31,7 @@ dependencies:
   package_info_plus: ^10.2.2
   permission_handler: ^13.0.2
   share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
   skeletonizer: ^3.0.0
   slang: ^4.19.2
   slang_flutter: ^4.19.0
@@ -61,6 +62,9 @@ flutter:
     - assets/illustrations/forgot_password.svg
     - assets/illustrations/microphone_access.svg
     - assets/illustrations/microphone_off.svg
+    - assets/illustrations/onboarding_dictate.svg
+    - assets/illustrations/onboarding_export.svg
+    - assets/illustrations/onboarding_review.svg
     - assets/illustrations/sign_in.svg
     - assets/waveform/voxo_waveform.svg
     - assets/waveform/voxo_waveform_animation.json

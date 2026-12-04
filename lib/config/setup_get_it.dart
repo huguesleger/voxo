@@ -1,5 +1,6 @@
 import 'package:voxo/core/domain/app_version.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voxo/features/appreciations/data/data_sources/firestore_appreciations_data_source.dart';
 import 'package:voxo/features/appreciations/data/repositories/appreciations_repository_impl.dart';
 import 'package:voxo/features/appreciations/domain/appreciations_repository.dart';
@@ -22,6 +23,9 @@ import 'package:voxo/features/export/data/data_sources/share_data_source.dart';
 import 'package:voxo/features/export/data/data_sources/spreadsheet_data_source.dart';
 import 'package:voxo/features/export/data/repositories/export_repository_impl.dart';
 import 'package:voxo/features/export/domain/export_repository.dart';
+import 'package:voxo/features/onboarding/data/data_sources/preferences_onboarding_data_source.dart';
+import 'package:voxo/features/onboarding/data/repositories/onboarding_repository_impl.dart';
+import 'package:voxo/features/onboarding/domain/onboarding_repository.dart';
 import 'package:voxo/features/roster_import/data/data_sources/roster_file_data_source.dart';
 import 'package:voxo/features/roster_import/data/repositories/roster_repository_impl.dart';
 import 'package:voxo/features/roster_import/domain/roster_repository.dart';
@@ -34,8 +38,11 @@ import 'package:voxo/features/students/domain/students_repository.dart';
 
 final GetIt getIt = GetIt.instance;
 
-void configureDependencies(AppVersion version) => getIt
+void configureDependencies(AppVersion version, SharedPreferencesWithCache preferences) => getIt
   ..registerSingleton<AppVersion>(version)
+  ..registerSingleton<SharedPreferencesWithCache>(preferences)
+  ..registerLazySingleton<PreferencesOnboardingDataSource>(() => PreferencesOnboardingDataSource(getIt.get()))
+  ..registerLazySingleton<OnboardingRepository>(() => OnboardingRepositoryImpl(getIt.get()))
   ..registerLazySingleton<FirebaseConnection>(FirebaseConnection.new)
   ..registerLazySingleton<FirebaseAuthDataSource>(() => FirebaseAuthDataSource(getIt.get()))
   ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(getIt.get()))

@@ -49,6 +49,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$export$fr export = Translations$export$fr.internal(_root);
 	late final Translations$failures$fr failures = Translations$failures$fr.internal(_root);
 	late final Translations$gallery$fr gallery = Translations$gallery$fr.internal(_root);
+	late final Translations$onboarding$fr onboarding = Translations$onboarding$fr.internal(_root);
 	late final Translations$rosterImport$fr rosterImport = Translations$rosterImport$fr.internal(_root);
 	late final Translations$schoolYears$fr schoolYears = Translations$schoolYears$fr.internal(_root);
 	late final Translations$shell$fr shell = Translations$shell$fr.internal(_root);
@@ -965,6 +966,51 @@ class Translations$gallery$fr {
 	String get closeLabel => 'Fermer';
 }
 
+// Path: onboarding
+class Translations$onboarding$fr {
+	Translations$onboarding$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Passer'
+	String get skip => 'Passer';
+
+	/// fr: 'ÉTAPE {number} SUR {total}'
+	String stepOf({required Object number, required Object total}) => 'ÉTAPE ${number} SUR ${total}';
+
+	/// fr: 'Dictez'
+	String get dictateTitle => 'Dictez';
+
+	/// fr: 'Parlez naturellement : Voxo transforme votre voix en appréciation, élève après élève.'
+	String get dictateBody => 'Parlez naturellement : Voxo transforme votre voix en appréciation, élève après élève.';
+
+	/// fr: 'Relisez'
+	String get reviewTitle => 'Relisez';
+
+	/// fr: 'Corrigez un mot, complétez une phrase : chaque appréciation reste entre vos mains.'
+	String get reviewBody => 'Corrigez un mot, complétez une phrase : chaque appréciation reste entre vos mains.';
+
+	/// fr: 'Exportez'
+	String get exportTitle => 'Exportez';
+
+	/// fr: 'Récupérez toute la classe dans un fichier Excel ou LibreOffice, prêt pour vos bulletins.'
+	String get exportBody => 'Récupérez toute la classe dans un fichier Excel ou LibreOffice, prêt pour vos bulletins.';
+
+	/// fr: 'Suivant'
+	String get next => 'Suivant';
+
+	/// fr: 'Créer mon compte'
+	String get createAccount => 'Créer mon compte';
+
+	/// fr: 'Déjà un compte ?'
+	String get haveAccount => 'Déjà un compte ?';
+
+	/// fr: 'Se connecter'
+	String get signIn => 'Se connecter';
+}
+
 // Path: rosterImport
 class Translations$rosterImport$fr {
 	Translations$rosterImport$fr.internal(this._root);
@@ -1564,6 +1610,18 @@ extension on Translations {
 			'gallery.stepEmphasis' => 'Réglages',
 			'gallery.closeTitle' => 'Export',
 			'gallery.closeLabel' => 'Fermer',
+			'onboarding.skip' => 'Passer',
+			'onboarding.stepOf' => ({required Object number, required Object total}) => 'ÉTAPE ${number} SUR ${total}',
+			'onboarding.dictateTitle' => 'Dictez',
+			'onboarding.dictateBody' => 'Parlez naturellement : Voxo transforme votre voix en appréciation, élève après élève.',
+			'onboarding.reviewTitle' => 'Relisez',
+			'onboarding.reviewBody' => 'Corrigez un mot, complétez une phrase : chaque appréciation reste entre vos mains.',
+			'onboarding.exportTitle' => 'Exportez',
+			'onboarding.exportBody' => 'Récupérez toute la classe dans un fichier Excel ou LibreOffice, prêt pour vos bulletins.',
+			'onboarding.next' => 'Suivant',
+			'onboarding.createAccount' => 'Créer mon compte',
+			'onboarding.haveAccount' => 'Déjà un compte ?',
+			'onboarding.signIn' => 'Se connecter',
 			'rosterImport.title' => 'Importer une liste',
 			'rosterImport.pickFile' => 'Choisir le fichier CSV',
 			'rosterImport.pickFileDetail' => 'Export de la liste de la classe depuis Pronote',

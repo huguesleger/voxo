@@ -1,0 +1,14 @@
+{
+  "skip": "Passer",
+  "stepOf": "ÉTAPE {number} SUR {total}",
+  "dictateTitle": "Dictez",
+  "dictateBody": "Parlez naturellement : Voxo transforme votre voix en appréciation, élève après élève.",
+  "reviewTitle": "Relisez",
+  "reviewBody": "Corrigez un mot, complétez une phrase : chaque appréciation reste entre vos mains.",
+  "exportTitle": "Exportez",
+  "exportBody": "Récupérez toute la classe dans un fichier Excel ou LibreOffice, prêt pour vos bulletins.",
+  "next": "Suivant",
+  "createAccount": "Créer mon compte",
+  "haveAccount": "Déjà un compte ?",
+  "signIn": "Se connecter"
+}
