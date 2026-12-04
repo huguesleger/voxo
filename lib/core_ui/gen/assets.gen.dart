@@ -75,6 +75,16 @@ class $AssetsIllustrationsGen {
   ];
 }
 
+class $AssetsLoaderGen {
+  const $AssetsLoaderGen();
+
+  /// File path: assets/loader/voxo_dots_loader.json
+  LottieGenImage get voxoDotsLoader => const LottieGenImage('assets/loader/voxo_dots_loader.json');
+
+  /// List of all assets
+  List<LottieGenImage> get values => [voxoDotsLoader];
+}
+
 class $AssetsLogoGen {
   const $AssetsLogoGen();
 
@@ -103,6 +113,7 @@ class $AssetsWaveformGen {
 
 abstract final class Assets {
   static const $AssetsIllustrationsGen illustrations = $AssetsIllustrationsGen();
+  static const $AssetsLoaderGen loader = $AssetsLoaderGen();
   static const $AssetsLogoGen logo = $AssetsLogoGen();
   static const $AssetsWaveformGen waveform = $AssetsWaveformGen();
 }

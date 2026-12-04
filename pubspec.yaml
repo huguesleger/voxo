@@ -70,6 +70,7 @@ flutter:
     - assets/illustrations/students_empty.svg
     - assets/waveform/voxo_waveform.svg
     - assets/waveform/voxo_waveform_animation.json
+    - assets/loader/voxo_dots_loader.json
   fonts:
     - family: Inter
       fonts:
