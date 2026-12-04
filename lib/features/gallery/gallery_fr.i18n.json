@@ -76,5 +76,10 @@
   "confirmTitle": "Supprimer la 4e A ?",
   "confirmMessage": "Les 28 élèves et leurs appréciations seront supprimés. Cette action est définitive.",
   "confirmAction": "Supprimer la classe",
-  "confirmCancel": "Annuler"
+  "confirmCancel": "Annuler",
+  "toastTitle": "Appréciation enregistrée",
+  "toastDetail": "Inès Benali · 4e B",
+  "toastFailed": "Le partage a échoué",
+  "toastFailedDetail": "Votre fichier est toujours prêt",
+  "toastRetry": "Réessayer"
 }

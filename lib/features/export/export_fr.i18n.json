@@ -45,5 +45,9 @@
   "shareFile": "Partager le fichier",
   "saveIos": "Enregistrer dans Fichiers",
   "saveAndroid": "Enregistrer sur l’appareil",
-  "saved": "Fichier enregistré."
+  "saved": "Fichier enregistré",
+  "shareFailedToast": "Le partage a échoué",
+  "saveFailedToast": "L’enregistrement a échoué",
+  "fileStillReady": "Votre fichier est toujours prêt",
+  "retry": "Réessayer"
 }

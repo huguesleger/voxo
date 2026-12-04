@@ -9,9 +9,19 @@ class AppreciationCopyButton extends StatelessWidget {
 
   final String text;
 
-  Future<void> _copy(BuildContext context) => Clipboard.setData(
-    ClipboardData(text: text.trim()),
-  ).then((_) => context.mounted ? VxToast.show(context, t.appreciations.copied) : null);
+  Future<void> _copy(BuildContext context) =>
+      Clipboard.setData(
+        ClipboardData(text: text.trim()),
+      ).then(
+        (_) => context.mounted
+            ? VxToast.show(
+                context,
+                title: t.appreciations.copied,
+                icon: VxIcons.copy,
+                subtitle: Some(t.appreciations.copiedDetail),
+              )
+            : null,
+      );
 
   @override
   Widget build(BuildContext context) => Opacity(

@@ -9,6 +9,7 @@ import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/export/domain/entities/export_file.dart';
 import 'package:voxo/features/export/domain/entities/export_format.dart';
 import 'package:voxo/features/export/domain/entities/file_save_outcome.dart';
+import 'package:voxo/features/export/domain/export_failure.dart';
 import 'package:voxo/features/export/domain/export_repository.dart';
 import 'package:voxo/features/export/presentation/bloc/export_file_cubit.dart';
 import 'package:voxo/features/export/presentation/export_file_screen.dart';
@@ -75,6 +76,21 @@ void main() {
     await tester.tap(find.byIcon(VxIcons.folder));
     await tester.pump();
     verify(() => export.save(file)).called(1);
-    expect(find.text('Fichier enregistré.'), findsOneWidget);
+    expect(find.text('Fichier enregistré'), findsOneWidget);
+  });
+
+  testWidgets('offers to retry a failed share', (WidgetTester tester) async {
+    when(() => export.share(file)).thenReturn(TaskEither<AppFailure, Unit>.left(const ExportShareFailure()));
+    await pump(tester, const Some('5e B'));
+
+    await tester.tap(find.text('Partager le fichier'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Le partage a échoué'), findsOneWidget);
+    expect(find.text('Votre fichier est toujours prêt'), findsOneWidget);
+
+    await tester.tap(find.text('Réessayer'));
+    await tester.pump();
+    verify(() => export.share(file)).called(2);
   });
 }

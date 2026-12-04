@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -103,6 +104,30 @@ void main() {
     await tester.pump();
     expect(find.text('Élève 2 sur 2'), findsOneWidget);
     expect(find.text('Léa Martin'), findsOneWidget);
+    expect(find.text('Brouillon gardé'), findsNothing);
+  });
+
+  testWidgets('says the draft is kept when skipping a written student', (WidgetTester tester) async {
+    await pumpSheet(tester);
+    await tester.enterText(find.byType(TextField), 'Bon trimestre.');
+    await tester.pump();
+    await tester.tap(find.text('Passer cet élève pour l’instant'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Brouillon gardé'), findsOneWidget);
+    expect(find.text('Vous pourrez y revenir plus tard'), findsOneWidget);
+  });
+
+  testWidgets('confirms the saved appreciation with the student and the class', (WidgetTester tester) async {
+    await pumpSheet(tester);
+    await tester.enterText(find.byType(TextField), 'Bon trimestre.');
+    await tester.pump();
+    await tester.tap(find.byType(VxActionBar));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Appréciation enregistrée'), findsOneWidget);
+    expect(find.text('Inès Benali · 4e B'), findsOneWidget);
+    expect(find.text('Élève 2 sur 2'), findsOneWidget);
   });
 
   testWidgets('deletes the student from the edit sheet once confirmed', (WidgetTester tester) async {

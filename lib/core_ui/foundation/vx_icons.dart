@@ -40,4 +40,5 @@ abstract final class VxIcons {
   static const IconData close = LucideIcons.x;
   static const IconData share = LucideIcons.share;
   static const IconData folder = LucideIcons.folder;
+  static const IconData alert = LucideIcons.exclamationMark;
 }

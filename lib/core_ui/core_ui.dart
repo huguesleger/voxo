@@ -46,6 +46,8 @@ export 'package:voxo/core_ui/widgets/feedback/vx_message_view.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_progress_bar.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_skeletonizer.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_toast.dart';
+export 'package:voxo/core_ui/widgets/feedback/vx_toast_action.dart';
+export 'package:voxo/core_ui/widgets/feedback/vx_toast_content.dart';
 export 'package:voxo/core_ui/widgets/forms/vx_field_decoration.dart';
 export 'package:voxo/core_ui/widgets/forms/vx_labeled_field.dart';
 export 'package:voxo/core_ui/widgets/forms/vx_password_field.dart';

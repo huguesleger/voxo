@@ -14,6 +14,7 @@ final class ExportFileSaved extends ExportFileState {
 }
 
 final class ExportFileFailed extends ExportFileState {
-  const ExportFileFailed(this.failure);
+  const ExportFileFailed(this.failure, this.action);
   final AppFailure failure;
+  final ExportFileAction action;
 }

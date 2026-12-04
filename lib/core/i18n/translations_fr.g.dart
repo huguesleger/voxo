@@ -182,8 +182,8 @@ class Translations$appreciations$fr {
 	/// fr: 'Copier'
 	String get copy => 'Copier';
 
-	/// fr: 'Appréciation copiée : collez-la dans l’ENT.'
-	String get copied => 'Appréciation copiée : collez-la dans l’ENT.';
+	/// fr: 'Appréciation copiée'
+	String get copied => 'Appréciation copiée';
 
 	/// fr: 'Élève {index} sur {total}'
 	String studentPosition({required Object index, required Object total}) => 'Élève ${index} sur ${total}';
@@ -229,6 +229,21 @@ class Translations$appreciations$fr {
 
 	/// fr: 'Retour à mes classes'
 	String get completedBack => 'Retour à mes classes';
+
+	/// fr: 'Collez-la dans l’ENT'
+	String get copiedDetail => 'Collez-la dans l’ENT';
+
+	/// fr: 'Appréciation enregistrée'
+	String get savedToast => 'Appréciation enregistrée';
+
+	/// fr: '{name} · {schoolClass}'
+	String savedToastDetail({required Object name, required Object schoolClass}) => '${name} · ${schoolClass}';
+
+	/// fr: 'Brouillon gardé'
+	String get draftKept => 'Brouillon gardé';
+
+	/// fr: 'Vous pourrez y revenir plus tard'
+	String get draftKeptDetail => 'Vous pourrez y revenir plus tard';
 }
 
 // Path: auth
@@ -731,8 +746,20 @@ class Translations$export$fr {
 	/// fr: 'Enregistrer sur l’appareil'
 	String get saveAndroid => 'Enregistrer sur l’appareil';
 
-	/// fr: 'Fichier enregistré.'
-	String get saved => 'Fichier enregistré.';
+	/// fr: 'Fichier enregistré'
+	String get saved => 'Fichier enregistré';
+
+	/// fr: 'Le partage a échoué'
+	String get shareFailedToast => 'Le partage a échoué';
+
+	/// fr: 'L’enregistrement a échoué'
+	String get saveFailedToast => 'L’enregistrement a échoué';
+
+	/// fr: 'Votre fichier est toujours prêt'
+	String get fileStillReady => 'Votre fichier est toujours prêt';
+
+	/// fr: 'Réessayer'
+	String get retry => 'Réessayer';
 }
 
 // Path: failures
@@ -988,6 +1015,21 @@ class Translations$gallery$fr {
 
 	/// fr: 'Annuler'
 	String get confirmCancel => 'Annuler';
+
+	/// fr: 'Appréciation enregistrée'
+	String get toastTitle => 'Appréciation enregistrée';
+
+	/// fr: 'Inès Benali · 4e B'
+	String get toastDetail => 'Inès Benali · 4e B';
+
+	/// fr: 'Le partage a échoué'
+	String get toastFailed => 'Le partage a échoué';
+
+	/// fr: 'Votre fichier est toujours prêt'
+	String get toastFailedDetail => 'Votre fichier est toujours prêt';
+
+	/// fr: 'Réessayer'
+	String get toastRetry => 'Réessayer';
 }
 
 // Path: onboarding
@@ -1424,7 +1466,7 @@ extension on Translations {
 			'appreciations.unavailable' => 'Les appréciations ne sont pas disponibles sur cette version de Voxo.',
 			'appreciations.accessDenied' => 'Accès refusé aux appréciations. Reconnectez-vous puis réessayez.',
 			'appreciations.copy' => 'Copier',
-			'appreciations.copied' => 'Appréciation copiée : collez-la dans l’ENT.',
+			'appreciations.copied' => 'Appréciation copiée',
 			'appreciations.studentPosition' => ({required Object index, required Object total}) => 'Élève ${index} sur ${total}',
 			'appreciations.skip' => 'Passer cet élève pour l’instant',
 			'appreciations.close' => 'Fermer',
@@ -1440,6 +1482,11 @@ extension on Translations {
 			'appreciations.completedRatio' => ({required Object written, required Object total}) => '${written} / ${total}',
 			'appreciations.completedExport' => ({required Object schoolClass}) => 'Exporter la ${schoolClass}',
 			'appreciations.completedBack' => 'Retour à mes classes',
+			'appreciations.copiedDetail' => 'Collez-la dans l’ENT',
+			'appreciations.savedToast' => 'Appréciation enregistrée',
+			'appreciations.savedToastDetail' => ({required Object name, required Object schoolClass}) => '${name} · ${schoolClass}',
+			'appreciations.draftKept' => 'Brouillon gardé',
+			'appreciations.draftKeptDetail' => 'Vous pourrez y revenir plus tard',
 			'auth.signIn' => 'Se connecter',
 			'auth.register' => 'Créer un compte',
 			'auth.name' => 'Nom',
@@ -1595,7 +1642,11 @@ extension on Translations {
 			'export.shareFile' => 'Partager le fichier',
 			'export.saveIos' => 'Enregistrer dans Fichiers',
 			'export.saveAndroid' => 'Enregistrer sur l’appareil',
-			'export.saved' => 'Fichier enregistré.',
+			'export.saved' => 'Fichier enregistré',
+			'export.shareFailedToast' => 'Le partage a échoué',
+			'export.saveFailedToast' => 'L’enregistrement a échoué',
+			'export.fileStillReady' => 'Votre fichier est toujours prêt',
+			'export.retry' => 'Réessayer',
 			'failures.unknown' => 'Une erreur est survenue. Réessayez dans un instant.',
 			'gallery.title' => 'Galerie',
 			'gallery.subtitle' => 'Composants du design system Voxo',
@@ -1675,6 +1726,11 @@ extension on Translations {
 			'gallery.confirmMessage' => 'Les 28 élèves et leurs appréciations seront supprimés. Cette action est définitive.',
 			'gallery.confirmAction' => 'Supprimer la classe',
 			'gallery.confirmCancel' => 'Annuler',
+			'gallery.toastTitle' => 'Appréciation enregistrée',
+			'gallery.toastDetail' => 'Inès Benali · 4e B',
+			'gallery.toastFailed' => 'Le partage a échoué',
+			'gallery.toastFailedDetail' => 'Votre fichier est toujours prêt',
+			'gallery.toastRetry' => 'Réessayer',
 			'onboarding.skip' => 'Passer',
 			'onboarding.stepOf' => ({required Object number, required Object total}) => 'ÉTAPE ${number} SUR ${total}',
 			'onboarding.dictateTitle' => 'Dictez',

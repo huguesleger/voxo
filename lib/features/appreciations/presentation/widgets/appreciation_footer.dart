@@ -23,6 +23,27 @@ class AppreciationFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppreciationCubit cubit = context.read<AppreciationCubit>();
     final NavigatorState navigator = Navigator.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    void showSaved() => VxToast.showOn(
+      messenger,
+      title: t.appreciations.savedToast,
+      icon: VxIcons.check,
+      subtitle: Some(
+        t.appreciations.savedToastDetail(
+          name: studentFullName(editing.current),
+          schoolClass: editing.schoolClass.name,
+        ),
+      ),
+    );
+    void showDraftKept() => editing.text.trim().isEmpty
+        ? null
+        : VxToast.showOn(
+            messenger,
+            title: t.appreciations.draftKept,
+            icon: VxIcons.edit,
+            tone: VxTone.blue,
+            subtitle: Some(t.appreciations.draftKeptDetail),
+          );
     final ClassCompletedPageRoute completed = ClassCompletedPageRoute(
       $extra: ClassCompletion(
         year: editing.year.id,
@@ -47,26 +68,23 @@ class AppreciationFooter extends StatelessWidget {
           ),
           icon: next.match(() => VxIcons.check, (_) => VxIcons.forward),
           enabled: editing.text.trim().isNotEmpty,
-          onPressed: () {
-            final GoRouter router = GoRouter.of(context);
-            unawaited(
-              cubit.validateAndNext().then(
-                (ValidationResult result) => switch (result) {
-                  ValidationResult.nextStudent => Future<void>.value(),
-                  ValidationResult.lastStudent => navigator.maybePop(),
-                  ValidationResult.classCompleted => router.pushReplacement<void>(
-                    completed.location,
-                    extra: completed.$extra,
-                  ),
-                },
-              ),
-            );
-          },
+          onPressed: () => unawaited(
+            cubit.validateAndNext().then(
+              (ValidationResult result) => switch (result) {
+                ValidationResult.nextStudent => Future<void>.sync(showSaved),
+                ValidationResult.lastStudent => navigator.maybePop().then((_) => showSaved()),
+                ValidationResult.classCompleted when context.mounted => GoRouter.of(
+                  context,
+                ).pushReplacement<void>(completed.location, extra: completed.$extra),
+                ValidationResult.classCompleted => Future<void>.value(),
+              },
+            ),
+          ),
         ),
         TextButton(
           onPressed: () => next.match(
-            () => cubit.keepDraft().then((_) => navigator.maybePop()),
-            (_) => cubit.next(),
+            () => cubit.keepDraft().then((_) => navigator.maybePop()).then((_) => showDraftKept()),
+            (_) => cubit.next().then((_) => showDraftKept()),
           ),
           child: Text(t.appreciations.skip),
         ),

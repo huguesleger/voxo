@@ -33,6 +33,26 @@ class GalleryFeedbackSection extends StatelessWidget {
         ),
         child: Text(t.gallery.confirmAction),
       ),
+      OutlinedButton(
+        onPressed: () => VxToast.show(
+          context,
+          title: t.gallery.toastTitle,
+          icon: VxIcons.check,
+          subtitle: Some(t.gallery.toastDetail),
+        ),
+        child: Text(t.gallery.toastTitle),
+      ),
+      OutlinedButton(
+        onPressed: () => VxToast.show(
+          context,
+          title: t.gallery.toastFailed,
+          icon: VxIcons.alert,
+          tone: VxTone.alert,
+          subtitle: Some(t.gallery.toastFailedDetail),
+          action: Some(VxToastAction(label: t.gallery.toastRetry, onPressed: () {})),
+        ),
+        child: Text(t.gallery.toastFailed),
+      ),
       const SizedBox(height: VxSpacing.tapTarget, child: VxLoader()),
       VxSkeletonizer(
         child: VxListCard(

@@ -55,7 +55,9 @@ void main() {
     act: (ExportFileCubit cubit) => cubit.save(),
     expect: () => <Matcher>[
       isA<ExportFileIdle>(),
-      isA<ExportFileFailed>().having((ExportFileFailed s) => s.failure, 'failure', const ExportSaveFailure()),
+      isA<ExportFileFailed>()
+          .having((ExportFileFailed s) => s.failure, 'failure', const ExportSaveFailure())
+          .having((ExportFileFailed s) => s.action, 'action', ExportFileAction.save),
     ],
   );
 }

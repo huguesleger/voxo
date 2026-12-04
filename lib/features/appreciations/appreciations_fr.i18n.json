@@ -19,7 +19,7 @@
   "unavailable": "Les appréciations ne sont pas disponibles sur cette version de Voxo.",
   "accessDenied": "Accès refusé aux appréciations. Reconnectez-vous puis réessayez.",
   "copy": "Copier",
-  "copied": "Appréciation copiée : collez-la dans l’ENT.",
+  "copied": "Appréciation copiée",
   "studentPosition": "Élève {index} sur {total}",
   "skip": "Passer cet élève pour l’instant",
   "close": "Fermer",
@@ -34,5 +34,10 @@
   "completedProgress": "Appréciations rédigées",
   "completedRatio": "{written} / {total}",
   "completedExport": "Exporter la {schoolClass}",
-  "completedBack": "Retour à mes classes"
+  "completedBack": "Retour à mes classes",
+  "copiedDetail": "Collez-la dans l’ENT",
+  "savedToast": "Appréciation enregistrée",
+  "savedToastDetail": "{name} · {schoolClass}",
+  "draftKept": "Brouillon gardé",
+  "draftKeptDetail": "Vous pourrez y revenir plus tard"
 }

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
-import 'package:voxo/core/presentation/failure_message.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/export/presentation/bloc/export_file_cubit.dart';
 import 'package:voxo/features/export/presentation/exported_file.dart';
@@ -20,8 +18,23 @@ class ExportFileScreen extends StatelessWidget {
   Widget build(BuildContext context) => BlocListener<ExportFileCubit, ExportFileState>(
     listener: (BuildContext context, ExportFileState state) => switch (state) {
       ExportFileIdle() => null,
-      ExportFileSaved() => VxToast.show(context, t.export.saved),
-      ExportFileFailed(:final AppFailure failure) => VxToast.show(context, failureMessage(failure)),
+      ExportFileSaved() => VxToast.show(context, title: t.export.saved, icon: VxIcons.check),
+      ExportFileFailed(:final ExportFileAction action) => VxToast.show(
+        context,
+        title: switch (action) {
+          ExportFileAction.share => t.export.shareFailedToast,
+          ExportFileAction.save => t.export.saveFailedToast,
+        },
+        icon: VxIcons.alert,
+        tone: VxTone.alert,
+        subtitle: Some(t.export.fileStillReady),
+        action: Some(
+          VxToastAction(
+            label: t.export.retry,
+            onPressed: () => context.read<ExportFileCubit>().retry(action),
+          ),
+        ),
+      ),
     },
     child: VxHeroPage(
       footer: const Some(ExportFileActions()),
