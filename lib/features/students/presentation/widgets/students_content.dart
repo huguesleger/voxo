@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
-import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
@@ -11,7 +9,6 @@ import 'package:voxo/features/students/domain/entities/student.dart';
 import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/bloc/students_filter.dart';
-import 'package:voxo/features/students/presentation/widgets/students_add_button.dart';
 import 'package:voxo/features/students/presentation/widgets/students_departed.dart';
 import 'package:voxo/features/students/presentation/widgets/students_filters.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
@@ -43,25 +40,13 @@ class StudentsContent extends StatelessWidget {
           () => const <Widget>[],
           (AppFailure failure) => <Widget>[FailureView(failure: failure), const SizedBox(height: VxSpacing.medium)],
         ),
-        if (present.isEmpty) ...<Widget>[
-          VxMessageView(
-            placement: VxMessagePlacement.tab,
-            icon: const Some(VxIcons.classes),
-            title: Some(t.students.emptyTitle),
+        if (present.isEmpty)
+          VxEmptyState(
+            illustration: Assets.illustrations.studentsEmpty,
+            title: t.students.emptyTitle,
             message: t.students.emptyMessage,
-            action: Some(
-              VxMessageAction(
-                label: t.students.importList,
-                onPressed: () => RosterImportPageRoute(
-                  yearId: location.year.value,
-                  classId: location.schoolClass.value,
-                ).push<void>(context),
-              ),
-            ),
-          ),
-          const SizedBox(height: VxSpacing.small),
-          const StudentsAddButton(),
-        ] else ...<Widget>[
+          )
+        else ...<Widget>[
           StudentsFilters(
             selected: loaded.filter,
             total: present.length,

@@ -44,15 +44,20 @@ class StudentsHeader extends StatelessWidget {
         ),
         ...counts.match(
           () => const <Widget>[],
-          ((int, int) counts) => <Widget>[
-            const SizedBox(height: VxSpacing.small),
-            Text(
-              t.students.summary(students: _students(counts.$1), written: _written(counts.$2)),
-              style: VxTextStyles.body.copyWith(color: VxColors.onBlueMuted),
-            ),
-            const SizedBox(height: VxSpacing.large),
-            VxProgressBar(value: counts.$1 == 0 ? 0 : counts.$2 / counts.$1, onBlue: true),
-          ],
+          ((int, int) counts) => counts.$1 == 0
+              ? <Widget>[
+                  const SizedBox(height: VxSpacing.small),
+                  Text(t.students.emptySummary, style: VxTextStyles.body.copyWith(color: VxColors.onBlueMuted)),
+                ]
+              : <Widget>[
+                  const SizedBox(height: VxSpacing.small),
+                  Text(
+                    t.students.summary(students: _students(counts.$1), written: _written(counts.$2)),
+                    style: VxTextStyles.body.copyWith(color: VxColors.onBlueMuted),
+                  ),
+                  const SizedBox(height: VxSpacing.large),
+                  VxProgressBar(value: counts.$1 == 0 ? 0 : counts.$2 / counts.$1, onBlue: true),
+                ],
         ),
       ],
     );

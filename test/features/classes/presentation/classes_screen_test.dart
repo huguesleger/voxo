@@ -97,7 +97,8 @@ void main() {
     expect(find.text('Mes classes'), findsOneWidget);
     expect(find.text('1er trimestre'), findsOneWidget);
     expect(find.text('Aucune classe pour l’instant'), findsOneWidget);
-    expect(find.text('Nouvelle classe'), findsOneWidget);
+    expect(find.text('Créer ma première classe'), findsOneWidget);
+    expect(find.text('Nouvelle classe'), findsNothing);
   });
 
   testWidgets('sums up the period and shows the progress of each class', (WidgetTester tester) async {

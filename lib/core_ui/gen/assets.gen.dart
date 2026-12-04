@@ -21,6 +21,9 @@ class $AssetsIllustrationsGen {
   /// File path: assets/illustrations/class_completed.svg
   SvgGenImage get classCompleted => const SvgGenImage('assets/illustrations/class_completed.svg');
 
+  /// File path: assets/illustrations/classes_empty.svg
+  SvgGenImage get classesEmpty => const SvgGenImage('assets/illustrations/classes_empty.svg');
+
   /// File path: assets/illustrations/create_account.svg
   SvgGenImage get createAccount => const SvgGenImage('assets/illustrations/create_account.svg');
 
@@ -51,9 +54,13 @@ class $AssetsIllustrationsGen {
   /// File path: assets/illustrations/sign_in.svg
   SvgGenImage get signIn => const SvgGenImage('assets/illustrations/sign_in.svg');
 
+  /// File path: assets/illustrations/students_empty.svg
+  SvgGenImage get studentsEmpty => const SvgGenImage('assets/illustrations/students_empty.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
     classCompleted,
+    classesEmpty,
     createAccount,
     emailSent,
     exportReady,
@@ -64,6 +71,7 @@ class $AssetsIllustrationsGen {
     onboardingExport,
     onboardingReview,
     signIn,
+    studentsEmpty,
   ];
 }
 

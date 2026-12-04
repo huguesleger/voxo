@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/school_class_draft.dart';
 import 'package:voxo/features/classes/presentation/bloc/classes_cubit.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_new_class_sheet.dart';
 
 class ClassesNewClassButton extends StatelessWidget {
-  const ClassesNewClassButton({super.key});
+  const ClassesNewClassButton({required this.label, this.compact = false, super.key});
+
+  final String label;
+  final bool compact;
 
   Future<void> _open(BuildContext context) {
     final ClassesCubit cubit = context.read<ClassesCubit>();
@@ -19,8 +21,14 @@ class ClassesNewClassButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilledButton.icon(
+    style: compact
+        ? FilledButton.styleFrom(
+            minimumSize: const Size(0, VxSpacing.buttonHeight),
+            padding: const EdgeInsets.symmetric(horizontal: VxSpacing.extraLarge),
+          )
+        : null,
     onPressed: () => _open(context),
     icon: const Icon(VxIcons.add, size: 18),
-    label: Text(t.classes.newClass),
+    label: Text(label),
   );
 }

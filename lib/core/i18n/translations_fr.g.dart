@@ -392,8 +392,11 @@ class Translations$classes$fr {
 	/// fr: 'Aucune classe pour l’instant'
 	String get emptyTitle => 'Aucune classe pour l’instant';
 
-	/// fr: 'Créez votre première classe : vous y ajouterez ensuite vos élèves.'
-	String get emptyMessage => 'Créez votre première classe : vous y ajouterez ensuite vos élèves.';
+	/// fr: 'Créez votre première classe, puis ajoutez vos élèves pour commencer à dicter.'
+	String get emptyMessage => 'Créez votre première classe, puis ajoutez vos élèves pour commencer à dicter.';
+
+	/// fr: 'Créer ma première classe'
+	String get firstClass => 'Créer ma première classe';
 
 	/// fr: 'Nouvelle classe'
 	String get newClass => 'Nouvelle classe';
@@ -1211,11 +1214,17 @@ class Translations$students$fr {
 	/// fr: 'Parti'
 	String get departedTag => 'Parti';
 
-	/// fr: 'Aucun élève dans cette classe'
-	String get emptyTitle => 'Aucun élève dans cette classe';
+	/// fr: 'Ajoutez vos élèves'
+	String get emptyTitle => 'Ajoutez vos élèves';
 
-	/// fr: 'Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.'
-	String get emptyMessage => 'Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.';
+	/// fr: 'Importez la liste de la classe en une fois, ou ajoutez les élèves un par un.'
+	String get emptyMessage => 'Importez la liste de la classe en une fois, ou ajoutez les élèves un par un.';
+
+	/// fr: 'Aucun élève pour l’instant'
+	String get emptySummary => 'Aucun élève pour l’instant';
+
+	/// fr: 'Fichier CSV exporté de Pronote · noms et prénoms'
+	String get importHint => 'Fichier CSV exporté de Pronote · noms et prénoms';
 
 	/// fr: 'Aucun élève ne correspond à « {query} ».'
 	String noMatch({required Object query}) => 'Aucun élève ne correspond à « ${query} ».';
@@ -1431,7 +1440,8 @@ extension on Translations {
 			'classes.noYearMessage' => 'Indiquez l’année scolaire et son découpage en trimestres ou en semestres. Vous ne le ferez qu’une fois.',
 			'classes.noYearAction' => 'Préparer l’année',
 			'classes.emptyTitle' => 'Aucune classe pour l’instant',
-			'classes.emptyMessage' => 'Créez votre première classe : vous y ajouterez ensuite vos élèves.',
+			'classes.emptyMessage' => 'Créez votre première classe, puis ajoutez vos élèves pour commencer à dicter.',
+			'classes.firstClass' => 'Créer ma première classe',
 			'classes.newClass' => 'Nouvelle classe',
 			'classes.name' => 'Nom de la classe',
 			'classes.nameHint' => '4e B',
@@ -1677,8 +1687,10 @@ extension on Translations {
 			'students.restore' => 'Remettre dans la classe',
 			'students.departed' => 'Ont quitté la classe',
 			'students.departedTag' => 'Parti',
-			'students.emptyTitle' => 'Aucun élève dans cette classe',
-			'students.emptyMessage' => 'Importez le fichier CSV de la classe exporté depuis Pronote, ou ajoutez vos élèves un par un.',
+			'students.emptyTitle' => 'Ajoutez vos élèves',
+			'students.emptyMessage' => 'Importez la liste de la classe en une fois, ou ajoutez les élèves un par un.',
+			'students.emptySummary' => 'Aucun élève pour l’instant',
+			'students.importHint' => 'Fichier CSV exporté de Pronote · noms et prénoms',
 			'students.noMatch' => ({required Object query}) => 'Aucun élève ne correspond à « ${query} ».',
 			'students.missingTitle' => 'Classe introuvable',
 			'students.missingMessage' => 'Cette classe n’existe plus.',

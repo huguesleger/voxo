@@ -10,6 +10,7 @@ import 'package:voxo/features/students/domain/rules/student_rules.dart';
 import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/students_bone_mock.dart';
 import 'package:voxo/features/students/presentation/widgets/students_content.dart';
+import 'package:voxo/features/students/presentation/widgets/students_empty_actions.dart';
 import 'package:voxo/features/students/presentation/widgets/students_header.dart';
 import 'package:voxo/features/students/presentation/widgets/students_top_bar.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
@@ -24,6 +25,9 @@ class StudentsScreen extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<StudentsCubit, StudentsState>(
     builder: (BuildContext context, StudentsState state) => VxBandPage(
       footer: switch (state) {
+        final StudentsLoaded loaded when presentStudents(loaded.students).isEmpty => Some(
+          StudentsEmptyActions(location: location),
+        ),
         final StudentsLoaded loaded => Some(StudentsNextAction(loaded: loaded, location: location)),
         StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
       },
@@ -32,6 +36,10 @@ class StudentsScreen extends StatelessWidget {
           location: location,
           loaded: switch (state) {
             StudentsLoaded() => true,
+            StudentsLoading() || StudentsMissing() || StudentsFailed() => false,
+          },
+          exportable: switch (state) {
+            final StudentsLoaded loaded => presentStudents(loaded.students).isNotEmpty,
             StudentsLoading() || StudentsMissing() || StudentsFailed() => false,
           },
         ),

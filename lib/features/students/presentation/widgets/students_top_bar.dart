@@ -6,10 +6,11 @@ import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
 
 class StudentsTopBar extends StatelessWidget {
-  const StudentsTopBar({required this.location, required this.loaded, super.key});
+  const StudentsTopBar({required this.location, required this.loaded, required this.exportable, super.key});
 
   final ClassLocation location;
   final bool loaded;
+  final bool exportable;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -27,6 +28,7 @@ class StudentsTopBar extends StatelessWidget {
           style: VxRoundIconStyle.onBlue,
           size: VxSpacing.tapTarget + 6,
           tooltip: Some(t.students.export),
+          enabled: exportable,
           onPressed: () => ExportPageRoute(
             yearId: location.year.value,
             classId: location.schoolClass.value,

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
+import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/appreciations/domain/appreciations_repository.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
@@ -128,8 +129,15 @@ void main() {
 
   testWidgets('invites to import a list into an empty class', (WidgetTester tester) async {
     await pumpWith(tester, const <Student>[], const <Appreciation>[]);
-    expect(find.text('Aucun élève dans cette classe'), findsOneWidget);
+    expect(find.text('Aucun élève pour l’instant'), findsOneWidget);
+    expect(find.text('Ajoutez vos élèves'), findsOneWidget);
     expect(find.text('Importer une liste'), findsOneWidget);
+    expect(find.text('Fichier CSV exporté de Pronote · noms et prénoms'), findsOneWidget);
     expect(find.text('Ajouter un élève'), findsOneWidget);
+    expect(find.byType(VxProgressBar), findsNothing);
+    expect(
+      tester.widget<VxRoundIconButton>(find.widgetWithIcon(VxRoundIconButton, VxIcons.download)).enabled,
+      isFalse,
+    );
   });
 }

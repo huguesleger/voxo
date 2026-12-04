@@ -17,6 +17,12 @@ class GalleryFeedbackSection extends StatelessWidget {
         icon: const Some(VxIcons.classes),
         action: Some(VxMessageAction(label: t.gallery.emptyAction, onPressed: () {})),
       ),
+      VxEmptyState(
+        illustration: Assets.illustrations.classesEmpty,
+        title: t.gallery.emptyTitle,
+        message: t.gallery.emptyMessage,
+        action: Some(FilledButton(onPressed: () {}, child: Text(t.gallery.emptyAction))),
+      ),
       const SizedBox(height: VxSpacing.tapTarget, child: VxLoader()),
       VxSkeletonizer(
         child: VxListCard(

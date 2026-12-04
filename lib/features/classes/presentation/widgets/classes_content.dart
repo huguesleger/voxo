@@ -6,6 +6,7 @@ import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/entities/year_overview.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_list.dart';
+import 'package:voxo/features/classes/presentation/widgets/classes_new_class_button.dart';
 
 class ClassesContent extends StatelessWidget {
   const ClassesContent({required this.overview, required this.writeFailure, super.key});
@@ -22,11 +23,11 @@ class ClassesContent extends StatelessWidget {
         (AppFailure failure) => <Widget>[FailureView(failure: failure), const SizedBox(height: VxSpacing.medium)],
       ),
       if (overview.classes.isEmpty)
-        VxMessageView(
-          placement: VxMessagePlacement.tab,
-          icon: const Some(VxIcons.classes),
-          title: Some(t.classes.emptyTitle),
+        VxEmptyState(
+          illustration: Assets.illustrations.classesEmpty,
+          title: t.classes.emptyTitle,
           message: t.classes.emptyMessage,
+          action: Some(ClassesNewClassButton(label: t.classes.firstClass, compact: true)),
         )
       else ...<Widget>[
         VxSectionTitle(title: t.classes.yourClasses(count: overview.classes.length)),

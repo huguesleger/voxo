@@ -9,6 +9,7 @@ class VxRoundIconButton extends StatelessWidget {
     this.style = VxRoundIconStyle.outlined,
     this.tooltip = const None(),
     this.size = 36,
+    this.enabled = true,
     super.key,
   });
 
@@ -17,6 +18,7 @@ class VxRoundIconButton extends StatelessWidget {
   final VxRoundIconStyle style;
   final Option<String> tooltip;
   final double size;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -29,18 +31,21 @@ class VxRoundIconButton extends StatelessWidget {
     };
     return SizedBox.square(
       dimension: VxSpacing.tapTarget,
-      child: Center(
-        child: Material(
-          color: background,
-          shape: CircleBorder(side: BorderSide(color: border)),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onPressed,
-            child: Tooltip(
-              message: tooltip.getOrElse(() => ''),
-              child: SizedBox.square(
-                dimension: size,
-                child: Icon(icon, size: size * 0.5, color: foreground),
+      child: Opacity(
+        opacity: enabled ? 1 : 0.4,
+        child: Center(
+          child: Material(
+            color: background,
+            shape: CircleBorder(side: BorderSide(color: border)),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: enabled ? onPressed : null,
+              child: Tooltip(
+                message: tooltip.getOrElse(() => ''),
+                child: SizedBox.square(
+                  dimension: size,
+                  child: Icon(icon, size: size * 0.5, color: foreground),
+                ),
               ),
             ),
           ),

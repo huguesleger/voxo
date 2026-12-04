@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/core.dart';
+import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/classes/domain/rules/class_progress_rules.dart';
@@ -21,7 +22,8 @@ class ClassesScreen extends StatelessWidget {
   Widget build(BuildContext context) => BlocBuilder<ClassesCubit, ClassesState>(
     builder: (BuildContext context, ClassesState state) => VxBandPage(
       footer: switch (state) {
-        ClassesLoaded() => const Some(ClassesNewClassButton()),
+        ClassesLoaded(:final overview) when overview.classes.isEmpty => const None(),
+        ClassesLoaded() => Some(ClassesNewClassButton(label: t.classes.newClass)),
         ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
       },
       header: ClassesHeader(

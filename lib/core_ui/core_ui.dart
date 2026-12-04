@@ -38,6 +38,7 @@ export 'package:voxo/core_ui/widgets/display/vx_radio_dot.dart';
 export 'package:voxo/core_ui/widgets/display/vx_stat_figure.dart';
 export 'package:voxo/core_ui/widgets/display/vx_status_dot.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_icon_badge.dart';
+export 'package:voxo/core_ui/widgets/feedback/vx_empty_state.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_loader.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_message_action.dart';
 export 'package:voxo/core_ui/widgets/feedback/vx_message_placement.dart';
