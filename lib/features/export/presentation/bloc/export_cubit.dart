@@ -10,10 +10,12 @@ import 'package:voxo/features/classes/domain/entities/school_class.dart';
 import 'package:voxo/features/classes/domain/entities/year_overview.dart';
 import 'package:voxo/features/classes/domain/use_cases/watch_year_overview.dart';
 import 'package:voxo/features/export/domain/entities/export_document.dart';
+import 'package:voxo/features/export/domain/entities/export_file.dart';
 import 'package:voxo/features/export/domain/entities/export_format.dart';
 import 'package:voxo/features/export/domain/entities/export_sheet.dart';
 import 'package:voxo/features/export/domain/export_repository.dart';
 import 'package:voxo/features/export/domain/rules/export_rules.dart';
+import 'package:voxo/features/export/presentation/exported_file.dart';
 import 'package:voxo/features/school_years/domain/entities/school_year.dart';
 
 part 'package:voxo/features/export/presentation/bloc/export_state.dart';
@@ -83,44 +85,77 @@ final class ExportCubit extends SafeCubit<ExportState> {
     if (state case final ExportReady ready) emit(ready.copyWith(format: format, failure: const None()));
   }
 
-  Future<void> exportSelected({required ExportHeaders headers, required String title}) => switch (state) {
-    final ExportReady ready => _share(
-      ready,
-      headers,
-      title,
-      ready.classes.where((SchoolClass c) => c.id == ready.selected).toList(),
-    ),
-    ExportLoading() || ExportEmpty() || ExportFailed() => Future<void>.value(),
-  };
-
-  Future<void> exportAll({required ExportHeaders headers, required String title}) => switch (state) {
-    final ExportReady ready => _share(ready, headers, title, ready.classes),
-    ExportLoading() || ExportEmpty() || ExportFailed() => Future<void>.value(),
-  };
-
-  Future<void> _share(ExportReady ready, ExportHeaders headers, String title, List<SchoolClass> classes) => _export
-      .share(
-        ExportDocument(
-          fileName: exportFileName(title, ready.format),
-          format: ready.format,
-          headers: headers,
-          sheets: uniqueSheetNames(<ExportSheet>[
-            for (final SchoolClass schoolClass in classes)
-              ExportSheet(
-                name: schoolClass.name,
-                rows: Option<ClassProgress>.fromNullable(ready.data[schoolClass.id]).match(
-                  () => const <ExportRow>[],
-                  (ClassProgress data) => exportRows(data.students, data.appreciations),
-                ),
-              ),
-          ]),
+  Future<Option<ExportedFile>> exportSelected({required ExportHeaders headers, required String title}) =>
+      switch (state) {
+        final ExportReady ready => _build(
+          ready,
+          headers,
+          title,
+          ready.classes.where((SchoolClass c) => c.id == ready.selected).toList(),
+          Option<SchoolClass>.fromNullable(
+            ready.classes.where((SchoolClass c) => c.id == ready.selected).firstOrNull,
+          ).map((SchoolClass c) => c.name),
         ),
-      )
-      .match<Option<AppFailure>>(Some.new, (_) => const None())
-      .map((Option<AppFailure> failure) {
-        if (state case final ExportReady current) emit(current.copyWith(failure: failure));
-      })
-      .run();
+        ExportLoading() || ExportEmpty() || ExportFailed() => Future<Option<ExportedFile>>.value(const None()),
+      };
+
+  Future<Option<ExportedFile>> exportAll({required ExportHeaders headers, required String title}) => switch (state) {
+    final ExportReady ready => _build(ready, headers, title, ready.classes, const None()),
+    ExportLoading() || ExportEmpty() || ExportFailed() => Future<Option<ExportedFile>>.value(const None()),
+  };
+
+  Future<Option<ExportedFile>> _build(
+    ExportReady ready,
+    ExportHeaders headers,
+    String title,
+    List<SchoolClass> classes,
+    Option<String> className,
+  ) {
+    final List<ExportSheet> sheets = uniqueSheetNames(<ExportSheet>[
+      for (final SchoolClass schoolClass in classes)
+        ExportSheet(
+          name: schoolClass.name,
+          rows: Option<ClassProgress>.fromNullable(ready.data[schoolClass.id]).match(
+            () => const <ExportRow>[],
+            (ClassProgress data) => exportRows(data.students, data.appreciations),
+          ),
+        ),
+    ]);
+    final List<ExportRow> rows = <ExportRow>[for (final ExportSheet sheet in sheets) ...sheet.rows];
+    return _export
+        .build(
+          ExportDocument(
+            fileName: exportFileName(title, ready.format),
+            format: ready.format,
+            headers: headers,
+            sheets: sheets,
+          ),
+        )
+        .map(
+          (ExportFile file) => ExportedFile(
+            file: file,
+            className: className,
+            students: rows.length,
+            appreciations: writtenRows(rows),
+            format: ready.format,
+          ),
+        )
+        .match<Option<ExportedFile>>(
+          (AppFailure failure) {
+            _showFailure(Some(failure));
+            return const None();
+          },
+          (ExportedFile exported) {
+            _showFailure(const None());
+            return Some(exported);
+          },
+        )
+        .run();
+  }
+
+  void _showFailure(Option<AppFailure> failure) {
+    if (state case final ExportReady current) emit(current.copyWith(failure: failure));
+  }
 
   @override
   Future<void> close() async {

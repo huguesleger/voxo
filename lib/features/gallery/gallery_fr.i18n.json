@@ -70,5 +70,7 @@
   "featureTitle": "Uniquement quand vous dictez",
   "featureText": "Le micro s’active seulement pendant la dictée.",
   "stepLead": "Ouvrez les ",
-  "stepEmphasis": "Réglages"
+  "stepEmphasis": "Réglages",
+  "closeTitle": "Export",
+  "closeLabel": "Fermer"
 }

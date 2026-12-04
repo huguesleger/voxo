@@ -11,6 +11,7 @@ import 'package:voxo/features/students/presentation/bloc/students_cubit.dart';
 import 'package:voxo/features/students/presentation/students_bone_mock.dart';
 import 'package:voxo/features/students/presentation/widgets/students_content.dart';
 import 'package:voxo/features/students/presentation/widgets/students_header.dart';
+import 'package:voxo/features/students/presentation/widgets/students_top_bar.dart';
 import 'package:voxo/features/students/presentation/widgets/students_list.dart';
 import 'package:voxo/features/students/presentation/widgets/students_next_action.dart';
 
@@ -26,6 +27,15 @@ class StudentsScreen extends StatelessWidget {
         final StudentsLoaded loaded => Some(StudentsNextAction(loaded: loaded, location: location)),
         StudentsLoading() || StudentsMissing() || StudentsFailed() => const None(),
       },
+      topBar: Some(
+        StudentsTopBar(
+          location: location,
+          loaded: switch (state) {
+            StudentsLoaded() => true,
+            StudentsLoading() || StudentsMissing() || StudentsFailed() => false,
+          },
+        ),
+      ),
       header: StudentsHeader(
         location: location,
         loaded: switch (state) {

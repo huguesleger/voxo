@@ -14,6 +14,7 @@ List<RouteBase> get $appRoutes => [
   $registerPageRoute,
   $forgotPasswordPageRoute,
   $dictationPageRoute,
+  $exportFilePageRoute,
   $exportPageRoute,
   $galleryPageRoute,
   $rosterImportPageRoute,
@@ -267,6 +268,34 @@ mixin $DictationPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/dictation');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $exportFilePageRoute => GoRouteData.$route(
+  path: '/export-file',
+  hasOverriddenOnExit: false,
+  factory: $ExportFilePageRoute._fromState,
+);
+
+mixin $ExportFilePageRoute on GoRouteData {
+  static ExportFilePageRoute _fromState(GoRouterState state) =>
+      ExportFilePageRoute($extra: state.extra as ExportedFile);
+
+  ExportFilePageRoute get _self => this as ExportFilePageRoute;
+
+  @override
+  String get location => GoRouteData.$location('/export-file');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);

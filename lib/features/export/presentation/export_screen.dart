@@ -9,6 +9,7 @@ import 'package:voxo/features/export/presentation/bloc/export_cubit.dart';
 import 'package:voxo/features/export/presentation/widgets/export_actions.dart';
 import 'package:voxo/features/export/presentation/widgets/export_content.dart';
 import 'package:voxo/features/export/presentation/widgets/export_header.dart';
+import 'package:voxo/features/export/presentation/widgets/export_top_bar.dart';
 
 class ExportScreen extends StatelessWidget {
   const ExportScreen({super.key});
@@ -20,6 +21,7 @@ class ExportScreen extends StatelessWidget {
         final ExportReady ready => Some(ExportActions(ready: ready)),
         ExportLoading() || ExportEmpty() || ExportFailed() => const None(),
       },
+      topBar: Navigator.of(context).canPop() ? const Some(ExportTopBar()) : const None(),
       header: const ExportHeader(),
       child: switch (state) {
         ExportLoading() => const VxLoader(),

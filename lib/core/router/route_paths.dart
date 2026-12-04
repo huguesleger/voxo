@@ -14,3 +14,4 @@ const String appreciationPath = '/years/:yearId/classes/:classId/students/:stude
 const String exportPath = '/years/:yearId/export';
 const String exportTabPath = '/export';
 const String classCompletedPath = '/class-completed';
+const String exportFilePath = '/export-file';

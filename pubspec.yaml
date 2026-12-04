@@ -57,6 +57,7 @@ flutter:
     - assets/illustrations/class_completed.svg
     - assets/illustrations/create_account.svg
     - assets/illustrations/email_sent.svg
+    - assets/illustrations/export_ready.svg
     - assets/illustrations/forgot_password.svg
     - assets/illustrations/microphone_access.svg
     - assets/illustrations/microphone_off.svg

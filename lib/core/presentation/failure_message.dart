@@ -36,5 +36,7 @@ String failureMessage(AppFailure failure) => switch (failure) {
   AppreciationsUnavailable() => t.appreciations.unavailable,
   AppreciationsAccessDenied() => t.appreciations.accessDenied,
   ExportShareFailure() => t.export.shareFailure,
+  ExportBuildFailure() => t.export.buildFailure,
+  ExportSaveFailure() => t.export.saveFailure,
   _ => t.failures.unknown,
 };

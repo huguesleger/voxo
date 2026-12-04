@@ -622,11 +622,11 @@ class Translations$export$fr {
 	/// fr: 'Exporter toutes les classes'
 	String get exportAll => 'Exporter toutes les classes';
 
-	/// fr: 'Voxo - {name} - {period}'
-	String fileClass({required Object name, required Object period}) => 'Voxo - ${name} - ${period}';
+	/// fr: 'Appreciations_{name}_{period}'
+	String fileClass({required Object name, required Object period}) => 'Appreciations_${name}_${period}';
 
-	/// fr: 'Voxo - {year} - {period}'
-	String fileAll({required Object year, required Object period}) => 'Voxo - ${year} - ${period}';
+	/// fr: 'Appreciations_{year}_{period}'
+	String fileAll({required Object year, required Object period}) => 'Appreciations_${year}_${period}';
 
 	/// fr: 'Aucune classe à exporter'
 	String get noClassTitle => 'Aucune classe à exporter';
@@ -645,6 +645,81 @@ class Translations$export$fr {
 
 	/// fr: 'vide'
 	String get empty => 'vide';
+
+	/// fr: 'T1'
+	String get periodT1 => 'T1';
+
+	/// fr: 'T2'
+	String get periodT2 => 'T2';
+
+	/// fr: 'T3'
+	String get periodT3 => 'T3';
+
+	/// fr: 'S1'
+	String get periodS1 => 'S1';
+
+	/// fr: 'S2'
+	String get periodS2 => 'S2';
+
+	/// fr: 'Le fichier n’a pas pu être créé. Réessayez dans un instant.'
+	String get buildFailure => 'Le fichier n’a pas pu être créé. Réessayez dans un instant.';
+
+	/// fr: 'Le fichier n’a pas pu être enregistré. Réessayez dans un instant.'
+	String get saveFailure => 'Le fichier n’a pas pu être enregistré. Réessayez dans un instant.';
+
+	/// fr: 'Export'
+	String get readyTopTitle => 'Export';
+
+	/// fr: 'Fermer'
+	String get close => 'Fermer';
+
+	/// fr: 'Fichier prêt !'
+	String get readyTitle => 'Fichier prêt !';
+
+	/// fr: 'Les appréciations de la '
+	String get readyStartClass => 'Les appréciations de la ';
+
+	/// fr: 'Les appréciations de '
+	String get readyStartAll => 'Les appréciations de ';
+
+	/// fr: 'toutes vos classes'
+	String get readyAll => 'toutes vos classes';
+
+	/// fr: ' ont été exportées.'
+	String get readyEnd => ' ont été exportées.';
+
+	/// fr: '1 élève'
+	String get studentsSingle => '1 élève';
+
+	/// fr: '{count} élèves'
+	String studentsSeveral({required Object count}) => '${count} élèves';
+
+	/// fr: 'aucune appréciation'
+	String get appreciationsZero => 'aucune appréciation';
+
+	/// fr: '1 appréciation'
+	String get appreciationsSingle => '1 appréciation';
+
+	/// fr: '{count} appréciations'
+	String appreciationsSeveral({required Object count}) => '${count} appréciations';
+
+	/// fr: '{students} · {appreciations} · {format}'
+	String fileSummary({required Object students, required Object appreciations, required Object format}) => '${students} · ${appreciations} · ${format}';
+
+	/// fr: 'Astuce : envoyez-vous-le par e-mail pour copier les appréciations depuis votre ordinateur.'
+	String get readyTip => 'Astuce : envoyez-vous-le par e-mail pour copier les appréciations depuis votre ordinateur.';
+
+	/// fr: 'Partager le fichier'
+	String get shareFile => 'Partager le fichier';
+
+	/// fr: 'Enregistrer dans Fichiers'
+	String get saveIos => 'Enregistrer dans Fichiers';
+
+	/// fr: 'Enregistrer sur l’appareil'
+	String get saveAndroid => 'Enregistrer sur l’appareil';
+
+	/// fr: 'Fichier enregistré.'
+	String get saved => 'Fichier enregistré.';
 }
 
 // Path: failures
@@ -882,6 +957,12 @@ class Translations$gallery$fr {
 
 	/// fr: 'Réglages'
 	String get stepEmphasis => 'Réglages';
+
+	/// fr: 'Export'
+	String get closeTitle => 'Export';
+
+	/// fr: 'Fermer'
+	String get closeLabel => 'Fermer';
 }
 
 // Path: rosterImport
@@ -1375,14 +1456,39 @@ extension on Translations {
 			'export.appreciation' => 'Appréciation',
 			'export.exportClass' => ({required Object name, required Object extension}) => 'Exporter la ${name} en .${extension}',
 			'export.exportAll' => 'Exporter toutes les classes',
-			'export.fileClass' => ({required Object name, required Object period}) => 'Voxo - ${name} - ${period}',
-			'export.fileAll' => ({required Object year, required Object period}) => 'Voxo - ${year} - ${period}',
+			'export.fileClass' => ({required Object name, required Object period}) => 'Appreciations_${name}_${period}',
+			'export.fileAll' => ({required Object year, required Object period}) => 'Appreciations_${year}_${period}',
 			'export.noClassTitle' => 'Aucune classe à exporter',
 			'export.noClassMessage' => 'Créez une classe et ajoutez vos élèves pour pouvoir exporter leurs appréciations.',
 			'export.shareFailure' => 'Le fichier n’a pas pu être partagé. Réessayez dans un instant.',
 			'export.subtitle' => 'Vos appréciations dans un tableur, prêtes à copier',
 			'export.noStudents' => 'Aucun élève',
 			'export.empty' => 'vide',
+			'export.periodT1' => 'T1',
+			'export.periodT2' => 'T2',
+			'export.periodT3' => 'T3',
+			'export.periodS1' => 'S1',
+			'export.periodS2' => 'S2',
+			'export.buildFailure' => 'Le fichier n’a pas pu être créé. Réessayez dans un instant.',
+			'export.saveFailure' => 'Le fichier n’a pas pu être enregistré. Réessayez dans un instant.',
+			'export.readyTopTitle' => 'Export',
+			'export.close' => 'Fermer',
+			'export.readyTitle' => 'Fichier prêt !',
+			'export.readyStartClass' => 'Les appréciations de la ',
+			'export.readyStartAll' => 'Les appréciations de ',
+			'export.readyAll' => 'toutes vos classes',
+			'export.readyEnd' => ' ont été exportées.',
+			'export.studentsSingle' => '1 élève',
+			'export.studentsSeveral' => ({required Object count}) => '${count} élèves',
+			'export.appreciationsZero' => 'aucune appréciation',
+			'export.appreciationsSingle' => '1 appréciation',
+			'export.appreciationsSeveral' => ({required Object count}) => '${count} appréciations',
+			'export.fileSummary' => ({required Object students, required Object appreciations, required Object format}) => '${students} · ${appreciations} · ${format}',
+			'export.readyTip' => 'Astuce : envoyez-vous-le par e-mail pour copier les appréciations depuis votre ordinateur.',
+			'export.shareFile' => 'Partager le fichier',
+			'export.saveIos' => 'Enregistrer dans Fichiers',
+			'export.saveAndroid' => 'Enregistrer sur l’appareil',
+			'export.saved' => 'Fichier enregistré.',
 			'failures.unknown' => 'Une erreur est survenue. Réessayez dans un instant.',
 			'gallery.title' => 'Galerie',
 			'gallery.subtitle' => 'Composants du design system Voxo',
@@ -1456,6 +1562,8 @@ extension on Translations {
 			'gallery.featureText' => 'Le micro s’active seulement pendant la dictée.',
 			'gallery.stepLead' => 'Ouvrez les ',
 			'gallery.stepEmphasis' => 'Réglages',
+			'gallery.closeTitle' => 'Export',
+			'gallery.closeLabel' => 'Fermer',
 			'rosterImport.title' => 'Importer une liste',
 			'rosterImport.pickFile' => 'Choisir le fichier CSV',
 			'rosterImport.pickFileDetail' => 'Export de la liste de la classe depuis Pronote',

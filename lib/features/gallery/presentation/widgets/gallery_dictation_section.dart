@@ -28,6 +28,8 @@ class GalleryDictationSection extends StatelessWidget {
             const SizedBox(height: VxSpacing.large),
             const VxBrandTopBar(),
             const SizedBox(height: VxSpacing.large),
+            VxCloseTopBar(title: t.gallery.closeTitle, closeLabel: t.gallery.closeLabel, onClose: () {}),
+            const SizedBox(height: VxSpacing.large),
             VxHeroPanel(
               children: <Widget>[
                 VxFeatureRow(icon: VxIcons.microphone, title: t.gallery.featureTitle, text: t.gallery.featureText),

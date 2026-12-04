@@ -66,3 +66,7 @@ List<ExportSheet> uniqueSheetNames(List<ExportSheet> sheets) {
 
 String exportFileName(String title, ExportFormat format) =>
     '${title.replaceAll(RegExp(r'[/\\:*?"<>|]'), '-').trim()}.${format.extension}';
+
+String compactFileName(String name) => name.replaceAll(RegExp(r'\s+'), '');
+
+int writtenRows(List<ExportRow> rows) => rows.where((ExportRow row) => row.appreciation.isNotEmpty).length;

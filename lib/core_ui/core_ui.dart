@@ -57,6 +57,7 @@ export 'package:voxo/core_ui/widgets/layout/vx_card.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_content_width.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_form_card.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_brand_top_bar.dart';
+export 'package:voxo/core_ui/widgets/layout/vx_close_top_bar.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_hero_intro.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_hero_message.dart';
 export 'package:voxo/core_ui/widgets/layout/vx_hero_page.dart';

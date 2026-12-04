@@ -9,9 +9,15 @@ import 'package:voxo/features/appreciations/presentation/bloc/appreciation_cubit
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_content.dart';
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_footer.dart';
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_header.dart';
+import 'package:voxo/features/appreciations/presentation/widgets/appreciation_top_bar.dart';
 
 class AppreciationScreen extends StatelessWidget {
   const AppreciationScreen({super.key});
+
+  Option<AppreciationEditing> _editing(AppreciationState state) => switch (state) {
+    final AppreciationEditing editing => Some(editing),
+    AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => const None(),
+  };
 
   @override
   Widget build(BuildContext context) => BlocBuilder<AppreciationCubit, AppreciationState>(
@@ -20,12 +26,8 @@ class AppreciationScreen extends StatelessWidget {
         final AppreciationEditing editing => Some(AppreciationFooter(editing: editing)),
         AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => const None(),
       },
-      header: AppreciationHeader(
-        editing: switch (state) {
-          final AppreciationEditing editing => Some(editing),
-          AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => const None(),
-        },
-      ),
+      topBar: Some(AppreciationTopBar(editing: _editing(state))),
+      header: AppreciationHeader(editing: _editing(state)),
       child: switch (state) {
         AppreciationLoading() => const VxLoader(),
         AppreciationMissing() => VxMessageView(

@@ -17,7 +17,9 @@ import 'package:voxo/features/dictation/domain/speech_recognizer.dart';
 import 'package:voxo/features/classes/data/data_sources/firestore_classes_data_source.dart';
 import 'package:voxo/features/classes/data/repositories/classes_repository_impl.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
+import 'package:voxo/features/export/data/data_sources/save_file_data_source.dart';
 import 'package:voxo/features/export/data/data_sources/share_data_source.dart';
+import 'package:voxo/features/export/data/data_sources/spreadsheet_data_source.dart';
 import 'package:voxo/features/export/data/repositories/export_repository_impl.dart';
 import 'package:voxo/features/export/domain/export_repository.dart';
 import 'package:voxo/features/roster_import/data/data_sources/roster_file_data_source.dart';
@@ -52,4 +54,6 @@ void configureDependencies(AppVersion version) => getIt
   ..registerLazySingleton<SpeechRecognizer>(SpeechToTextRecognizer.new)
   ..registerLazySingleton<MicrophonePermission>(PermissionHandlerMicrophonePermission.new)
   ..registerLazySingleton<ShareDataSource>(ShareDataSource.new)
-  ..registerLazySingleton<ExportRepository>(() => ExportRepositoryImpl(getIt.get()));
+  ..registerLazySingleton<SaveFileDataSource>(SaveFileDataSource.new)
+  ..registerLazySingleton<SpreadsheetDataSource>(SpreadsheetDataSource.new)
+  ..registerLazySingleton<ExportRepository>(() => ExportRepositoryImpl(getIt.get(), getIt.get(), getIt.get()));

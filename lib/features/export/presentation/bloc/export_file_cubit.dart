@@ -1,0 +1,42 @@
+import 'package:flutter/foundation.dart';
+import 'package:voxo/config/setup_get_it.dart';
+import 'package:voxo/core/core.dart';
+import 'package:voxo/features/export/domain/entities/export_file.dart';
+import 'package:voxo/features/export/domain/entities/file_save_outcome.dart';
+import 'package:voxo/features/export/domain/export_repository.dart';
+
+part 'package:voxo/features/export/presentation/bloc/export_file_state.dart';
+
+final class ExportFileCubit extends SafeCubit<ExportFileState> {
+  ExportFileCubit({required ExportFile file, ExportRepository? export})
+    : _file = file,
+      _export = export ?? getIt.get<ExportRepository>(),
+      super(const ExportFileIdle());
+
+  final ExportFile _file;
+  final ExportRepository _export;
+
+  Future<void> share() {
+    emit(const ExportFileIdle());
+    return _export
+        .share(_file)
+        .match<ExportFileState>(ExportFileFailed.new, (_) => const ExportFileIdle())
+        .map(emit)
+        .run();
+  }
+
+  Future<void> save() {
+    emit(const ExportFileIdle());
+    return _export
+        .save(_file)
+        .match<ExportFileState>(
+          ExportFileFailed.new,
+          (FileSaveOutcome outcome) => switch (outcome) {
+            FileSaveOutcome.saved => const ExportFileSaved(),
+            FileSaveOutcome.cancelled => const ExportFileIdle(),
+          },
+        )
+        .map(emit)
+        .run();
+  }
+}

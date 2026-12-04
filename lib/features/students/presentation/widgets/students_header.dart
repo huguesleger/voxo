@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
-import 'package:voxo/core/router/routes.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/classes/domain/entities/class_location.dart';
@@ -36,33 +35,6 @@ class StudentsHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            VxRoundIconButton(
-              icon: VxIcons.back,
-              style: VxRoundIconStyle.onBlue,
-              size: VxSpacing.tapTarget + 6,
-              onPressed: () => Navigator.of(context).maybePop(),
-            ),
-            const Spacer(),
-            ...loaded.match(
-              () => const <Widget>[],
-              (_) => <Widget>[
-                VxRoundIconButton(
-                  icon: VxIcons.download,
-                  style: VxRoundIconStyle.onBlue,
-                  size: VxSpacing.tapTarget + 6,
-                  tooltip: Some(t.students.export),
-                  onPressed: () => ExportPageRoute(
-                    yearId: location.year.value,
-                    classId: location.schoolClass.value,
-                  ).push<void>(context),
-                ),
-              ],
-            ),
-          ],
-        ),
-        const SizedBox(height: VxSpacing.large),
         Semantics(
           header: true,
           child: Text(

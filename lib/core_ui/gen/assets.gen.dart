@@ -27,6 +27,9 @@ class $AssetsIllustrationsGen {
   /// File path: assets/illustrations/email_sent.svg
   SvgGenImage get emailSent => const SvgGenImage('assets/illustrations/email_sent.svg');
 
+  /// File path: assets/illustrations/export_ready.svg
+  SvgGenImage get exportReady => const SvgGenImage('assets/illustrations/export_ready.svg');
+
   /// File path: assets/illustrations/forgot_password.svg
   SvgGenImage get forgotPassword => const SvgGenImage('assets/illustrations/forgot_password.svg');
 
@@ -44,6 +47,7 @@ class $AssetsIllustrationsGen {
     classCompleted,
     createAccount,
     emailSent,
+    exportReady,
     forgotPassword,
     microphoneAccess,
     microphoneOff,

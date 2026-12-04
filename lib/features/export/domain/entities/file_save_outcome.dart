@@ -1,0 +1,1 @@
+enum FileSaveOutcome { saved, cancelled }
