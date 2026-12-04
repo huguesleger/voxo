@@ -9,6 +9,7 @@ abstract final class VxIcons {
   static const IconData forward = LucideIcons.arrowRight;
   static const IconData chevron = LucideIcons.chevronRight;
   static const IconData microphone = LucideIcons.mic;
+  static const IconData text = LucideIcons.textAlignStart;
   static const IconData download = LucideIcons.download;
   static const IconData search = LucideIcons.search;
   static const IconData check = LucideIcons.check;

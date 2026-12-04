@@ -26,6 +26,15 @@ class GalleryDictationSection extends StatelessWidget {
             const SizedBox(height: VxSpacing.large),
             const VxWaveform(active: true),
             const SizedBox(height: VxSpacing.large),
+            const VxBrandTopBar(),
+            const SizedBox(height: VxSpacing.large),
+            VxHeroPanel(
+              children: <Widget>[
+                VxFeatureRow(icon: VxIcons.microphone, title: t.gallery.featureTitle, text: t.gallery.featureText),
+                VxNumberedStep(number: 1, lead: t.gallery.stepLead, emphasis: t.gallery.stepEmphasis),
+              ],
+            ),
+            const SizedBox(height: VxSpacing.large),
             VxTextField(label: t.gallery.fieldLabel, hint: Some(t.gallery.fieldHint), onBlue: true),
             const SizedBox(height: VxSpacing.medium),
             FilledButton(style: VxTheme.mintButton, onPressed: null, child: Text(t.gallery.mintAction)),

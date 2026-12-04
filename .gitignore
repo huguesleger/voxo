@@ -57,3 +57,6 @@ app.*.map.json
 /config/app_check.json
 
 *-debug.log
+
+# Firebase Hosting (cache de déploiement)
+.firebase/

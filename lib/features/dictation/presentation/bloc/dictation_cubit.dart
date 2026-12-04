@@ -6,25 +6,55 @@ import 'package:voxo/config/setup_get_it.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
 import 'package:voxo/features/dictation/domain/dictation_failure.dart';
+import 'package:voxo/features/dictation/domain/microphone_access.dart';
+import 'package:voxo/features/dictation/domain/microphone_permission.dart';
 import 'package:voxo/features/dictation/domain/speech_event.dart';
 import 'package:voxo/features/dictation/domain/speech_recognizer.dart';
 
 part 'package:voxo/features/dictation/presentation/bloc/dictation_state.dart';
 
 final class DictationCubit extends SafeCubit<DictationState> {
-  DictationCubit({String initialText = '', SpeechRecognizer? recognizer, Stream<void>? ticks})
-    : _initialText = initialText.trim(),
-      _recognizer = recognizer ?? getIt.get<SpeechRecognizer>(),
-      _ticks = ticks ?? Stream<void>.periodic(const Duration(seconds: 1)),
-      super(const DictationStarting());
+  DictationCubit({
+    String initialText = '',
+    SpeechRecognizer? recognizer,
+    MicrophonePermission? permission,
+    Stream<void>? ticks,
+  }) : _initialText = initialText.trim(),
+       _recognizer = recognizer ?? getIt.get<SpeechRecognizer>(),
+       _permission = permission ?? getIt.get<MicrophonePermission>(),
+       _ticks = ticks ?? Stream<void>.periodic(const Duration(seconds: 1)),
+       super(const DictationStarting());
 
   final String _initialText;
   final SpeechRecognizer _recognizer;
+  final MicrophonePermission _permission;
   final Stream<void> _ticks;
   StreamSubscription<SpeechEvent>? _speech;
   StreamSubscription<void>? _clock;
 
-  Future<void> start() => _recognizer.prepare().match((AppFailure failure) => emit(DictationBlocked(failure)), (_) {
+  Future<void> start() => _permission.check().match(_blocked, _onAccess).flatMap<void>(identity).run();
+
+  Future<void> allow() => _permission.request().match(_blocked, _onAccess).flatMap<void>(identity).run();
+
+  Future<void> recheck() => switch (state) {
+    DictationMicrophoneOff() => start(),
+    DictationStarting() ||
+    DictationPermissionNeeded() ||
+    DictationActive() ||
+    DictationBlocked() => Future<void>.value(),
+  };
+
+  Future<void> openSettings() => _permission.openSettings().run();
+
+  Task<void> _blocked(AppFailure failure) => Task<void>(() async => _block(failure));
+
+  Task<void> _onAccess(MicrophoneAccess access) => switch (access) {
+    MicrophoneAccess.granted => _prepare(),
+    MicrophoneAccess.askable => Task<void>(() async => emit(const DictationPermissionNeeded())),
+    MicrophoneAccess.blocked => Task<void>(() async => emit(const DictationMicrophoneOff())),
+  };
+
+  Task<void> _prepare() => _recognizer.prepare().match(_block, (_) {
     emit(
       DictationActive(
         confirmed: _initialText,
@@ -34,14 +64,19 @@ final class DictationCubit extends SafeCubit<DictationState> {
         interruption: const None(),
       ),
     );
+    unawaited(_clock?.cancel());
     _clock = _ticks.listen((_) => _tick());
-  }).run();
+  });
 
   void _tick() => switch (state) {
     final DictationActive active when active.listening => emit(
       active.copyWith(elapsed: active.elapsed + const Duration(seconds: 1)),
     ),
-    DictationActive() || DictationStarting() || DictationBlocked() => null,
+    DictationActive() ||
+    DictationStarting() ||
+    DictationPermissionNeeded() ||
+    DictationMicrophoneOff() ||
+    DictationBlocked() => null,
   };
 
   void _listen() {
@@ -64,7 +99,10 @@ final class DictationCubit extends SafeCubit<DictationState> {
     (final DictationActive active, SpeechFailed(:final AppFailure failure)) => emit(
       _committed(active).copyWith(listening: false, interruption: Some(failure)),
     ),
-    (DictationStarting(), _) || (DictationBlocked(), _) => null,
+    (DictationStarting(), _) ||
+    (DictationPermissionNeeded(), _) ||
+    (DictationMicrophoneOff(), _) ||
+    (DictationBlocked(), _) => null,
   };
 
   void _continue(DictationActive active) {
@@ -74,7 +112,10 @@ final class DictationCubit extends SafeCubit<DictationState> {
 
   void _block(AppFailure failure) {
     unawaited(_speech?.cancel());
-    emit(DictationBlocked(failure));
+    emit(switch (failure) {
+      SpeechPermissionDenied() => const DictationMicrophoneOff(),
+      _ => DictationBlocked(failure),
+    });
   }
 
   DictationActive _committed(DictationActive active) =>
@@ -82,7 +123,11 @@ final class DictationCubit extends SafeCubit<DictationState> {
 
   void hold() => switch (state) {
     final DictationActive active when !active.listening => _hold(active),
-    DictationActive() || DictationStarting() || DictationBlocked() => null,
+    DictationActive() ||
+    DictationStarting() ||
+    DictationPermissionNeeded() ||
+    DictationMicrophoneOff() ||
+    DictationBlocked() => null,
   };
 
   void _hold(DictationActive active) {
@@ -92,7 +137,11 @@ final class DictationCubit extends SafeCubit<DictationState> {
 
   Future<void> release() => switch (state) {
     final DictationActive active when active.listening => _release(active),
-    DictationActive() || DictationStarting() || DictationBlocked() => Future<void>.value(),
+    DictationActive() ||
+    DictationStarting() ||
+    DictationPermissionNeeded() ||
+    DictationMicrophoneOff() ||
+    DictationBlocked() => Future<void>.value(),
   };
 
   Future<void> _release(DictationActive active) {
@@ -111,7 +160,10 @@ final class DictationCubit extends SafeCubit<DictationState> {
   Future<String> finish() async {
     final String text = switch (state) {
       final DictationActive active => appendDictation(active.confirmed, active.pending),
-      DictationStarting() || DictationBlocked() => _initialText,
+      DictationStarting() ||
+      DictationPermissionNeeded() ||
+      DictationMicrophoneOff() ||
+      DictationBlocked() => _initialText,
     };
     await _recognizer.stop().run();
     await _speech?.cancel();

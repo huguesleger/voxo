@@ -27,11 +27,17 @@ class $AssetsIllustrationsGen {
   /// File path: assets/illustrations/forgot_password.svg
   SvgGenImage get forgotPassword => const SvgGenImage('assets/illustrations/forgot_password.svg');
 
+  /// File path: assets/illustrations/microphone_access.svg
+  SvgGenImage get microphoneAccess => const SvgGenImage('assets/illustrations/microphone_access.svg');
+
+  /// File path: assets/illustrations/microphone_off.svg
+  SvgGenImage get microphoneOff => const SvgGenImage('assets/illustrations/microphone_off.svg');
+
   /// File path: assets/illustrations/sign_in.svg
   SvgGenImage get signIn => const SvgGenImage('assets/illustrations/sign_in.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [createAccount, emailSent, forgotPassword, signIn];
+  List<SvgGenImage> get values => [createAccount, emailSent, forgotPassword, microphoneAccess, microphoneOff, signIn];
 }
 
 class $AssetsLogoGen {

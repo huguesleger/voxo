@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/features/dictation/domain/dictation_failure.dart';
+import 'package:voxo/features/dictation/domain/microphone_access.dart';
+import 'package:voxo/features/dictation/domain/microphone_permission.dart';
 import 'package:voxo/features/dictation/domain/speech_event.dart';
 import 'package:voxo/features/dictation/domain/speech_recognizer.dart';
 import 'package:voxo/features/dictation/presentation/bloc/dictation_cubit.dart';
@@ -37,12 +40,17 @@ final class FakeRecognizer implements SpeechRecognizer {
   });
 }
 
+class MockMicrophonePermission extends Mock implements MicrophonePermission {}
+
 void main() {
   late FakeRecognizer recognizer;
+  late MockMicrophonePermission permission;
   late StreamController<void> ticks;
 
   setUp(() {
     recognizer = FakeRecognizer();
+    permission = MockMicrophonePermission();
+    when(() => permission.check()).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.granted));
     ticks = StreamController<void>.broadcast();
   });
 
@@ -51,7 +59,7 @@ void main() {
   DictationActive active(DictationCubit cubit) => cubit.state as DictationActive;
 
   test('waits for the button before listening', () async {
-    final DictationCubit cubit = DictationCubit(recognizer: recognizer, ticks: ticks.stream);
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
     await cubit.start();
     expect(active(cubit).listening, isFalse);
     expect(recognizer.sessions, isEmpty);
@@ -62,7 +70,7 @@ void main() {
   });
 
   test('listens while the button is held, across the pauses of the recognizer', () async {
-    final DictationCubit cubit = DictationCubit(recognizer: recognizer, ticks: ticks.stream);
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
     await cubit.start();
     cubit.hold();
     recognizer.session.add(const SpeechHeard(words: 'léa a fourni', isFinal: false));
@@ -84,7 +92,7 @@ void main() {
   });
 
   test('stops as soon as the button is released and keeps the last words', () async {
-    final DictationCubit cubit = DictationCubit(recognizer: recognizer, ticks: ticks.stream);
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
     await cubit.start();
     cubit.hold();
     recognizer.session.add(const SpeechHeard(words: 'bon trimestre', isFinal: false));
@@ -110,6 +118,7 @@ void main() {
 
   test('starts from the text already written and adds the dictation to it', () async {
     final DictationCubit cubit = DictationCubit(
+      permission: permission,
       initialText: 'Bon trimestre.',
       recognizer: recognizer,
       ticks: ticks.stream,
@@ -124,16 +133,78 @@ void main() {
   });
 
   blocTest<DictationCubit, DictationState>(
-    'explains when the microphone is not allowed',
-    build: () => DictationCubit(recognizer: FakeRecognizer(ready: false), ticks: ticks.stream),
+    'shows the microphone off when the recognizer is refused',
+    build: () => DictationCubit(permission: permission, recognizer: FakeRecognizer(ready: false), ticks: ticks.stream),
     act: (DictationCubit cubit) => cubit.start(),
-    expect: () => <Matcher>[
-      isA<DictationBlocked>().having((DictationBlocked s) => s.failure, 'failure', const SpeechPermissionDenied()),
-    ],
+    expect: () => <Matcher>[isA<DictationMicrophoneOff>()],
   );
 
+  blocTest<DictationCubit, DictationState>(
+    'asks for the microphone before the system prompt, then starts once allowed',
+    setUp: () {
+      when(
+        () => permission.check(),
+      ).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.askable));
+      when(
+        () => permission.request(),
+      ).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.granted));
+    },
+    build: () => DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream),
+    act: (DictationCubit cubit) async {
+      await cubit.start();
+      await cubit.allow();
+    },
+    expect: () => <Matcher>[isA<DictationPermissionNeeded>(), isA<DictationActive>()],
+    verify: (_) => verify(() => permission.request()).called(1),
+  );
+
+  blocTest<DictationCubit, DictationState>(
+    'shows the microphone off when the prompt is refused',
+    setUp: () {
+      when(
+        () => permission.check(),
+      ).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.askable));
+      when(
+        () => permission.request(),
+      ).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.blocked));
+    },
+    build: () => DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream),
+    act: (DictationCubit cubit) async {
+      await cubit.start();
+      await cubit.allow();
+    },
+    expect: () => <Matcher>[isA<DictationPermissionNeeded>(), isA<DictationMicrophoneOff>()],
+  );
+
+  test('opens the settings and starts when the microphone comes back', () async {
+    when(() => permission.check()).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.blocked));
+    when(() => permission.openSettings()).thenReturn(TaskEither<AppFailure, Unit>.right(unit));
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
+    await cubit.start();
+    expect(cubit.state, isA<DictationMicrophoneOff>());
+
+    await cubit.openSettings();
+    verify(() => permission.openSettings()).called(1);
+
+    await cubit.recheck();
+    expect(cubit.state, isA<DictationMicrophoneOff>());
+
+    when(() => permission.check()).thenReturn(TaskEither<AppFailure, MicrophoneAccess>.right(MicrophoneAccess.granted));
+    await cubit.recheck();
+    expect(cubit.state, isA<DictationActive>());
+    await cubit.close();
+  });
+
+  test('does not check again while dictating', () async {
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
+    await cubit.start();
+    await cubit.recheck();
+    verify(() => permission.check()).called(1);
+    await cubit.close();
+  });
+
   test('stops for good when on-device recognition is not available', () async {
-    final DictationCubit cubit = DictationCubit(recognizer: recognizer, ticks: ticks.stream);
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
     await cubit.start();
     cubit.hold();
     recognizer.session.add(const SpeechFailed(SpeechOnDeviceUnavailable()));
@@ -147,7 +218,7 @@ void main() {
   });
 
   test('keeps the text and waits after a passing interruption', () async {
-    final DictationCubit cubit = DictationCubit(recognizer: recognizer, ticks: ticks.stream);
+    final DictationCubit cubit = DictationCubit(permission: permission, recognizer: recognizer, ticks: ticks.stream);
     await cubit.start();
     cubit.hold();
     recognizer.session.add(const SpeechHeard(words: 'élève attentive', isFinal: false));

@@ -10,7 +10,9 @@ import 'package:voxo/features/account/domain/teacher_data_repository.dart';
 import 'package:voxo/features/auth/data/data_sources/firebase_auth_data_source.dart';
 import 'package:voxo/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:voxo/features/auth/domain/auth_repository.dart';
+import 'package:voxo/features/dictation/data/permission_handler_microphone_permission.dart';
 import 'package:voxo/features/dictation/data/speech_to_text_recognizer.dart';
+import 'package:voxo/features/dictation/domain/microphone_permission.dart';
 import 'package:voxo/features/dictation/domain/speech_recognizer.dart';
 import 'package:voxo/features/classes/data/data_sources/firestore_classes_data_source.dart';
 import 'package:voxo/features/classes/data/repositories/classes_repository_impl.dart';
@@ -48,5 +50,6 @@ void configureDependencies(AppVersion version) => getIt
   ..registerLazySingleton<FirestoreAppreciationsDataSource>(() => FirestoreAppreciationsDataSource(getIt.get()))
   ..registerLazySingleton<AppreciationsRepository>(() => AppreciationsRepositoryImpl(getIt.get()))
   ..registerLazySingleton<SpeechRecognizer>(SpeechToTextRecognizer.new)
+  ..registerLazySingleton<MicrophonePermission>(PermissionHandlerMicrophonePermission.new)
   ..registerLazySingleton<ShareDataSource>(ShareDataSource.new)
   ..registerLazySingleton<ExportRepository>(() => ExportRepositoryImpl(getIt.get()));

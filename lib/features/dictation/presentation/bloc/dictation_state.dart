@@ -43,3 +43,11 @@ final class DictationBlocked extends DictationState {
   const DictationBlocked(this.failure);
   final AppFailure failure;
 }
+
+final class DictationPermissionNeeded extends DictationState {
+  const DictationPermissionNeeded();
+}
+
+final class DictationMicrophoneOff extends DictationState {
+  const DictationMicrophoneOff();
+}

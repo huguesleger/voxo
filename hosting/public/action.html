@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2B3A8C">
+  <title>Voxo · Nouveau mot de passe</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/action.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="top-bar">
+      <img class="logo" src="/assets/voxo_logo.svg" alt="Voxo">
+    </header>
+
+    <section id="loading" class="state" aria-live="polite">
+      <div class="loader" role="progressbar" aria-label="Vérification du lien"></div>
+    </section>
+
+    <section id="form-state" class="state" hidden>
+      <div class="intro">
+        <img class="illustration" src="/assets/new_password.svg" alt="">
+        <h1>Nouveau mot de passe</h1>
+        <p class="subtitle">Choisissez un mot de passe que vous n’utilisez pas ailleurs.</p>
+      </div>
+      <form id="form" class="form" novalidate>
+        <input type="email" id="email" name="email" autocomplete="username" hidden>
+        <label class="label" for="password">Nouveau mot de passe</label>
+        <div class="field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="password" type="password" autocomplete="new-password" placeholder="Votre nouveau mot de passe" required>
+          <button type="button" class="eye" data-target="password" aria-label="Afficher le mot de passe"></button>
+        </div>
+        <ul class="rules" aria-label="Règles du mot de passe">
+          <li data-rule="minLength">Au moins 8 caractères</li>
+          <li data-rule="digit">Un chiffre</li>
+          <li data-rule="uppercase">Une majuscule</li>
+          <li data-rule="special">Un caractère spécial</li>
+        </ul>
+        <label class="label" for="confirmation">Confirmer le mot de passe</label>
+        <div class="field" id="confirmation-field">
+          <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input id="confirmation" type="password" autocomplete="new-password" placeholder="Saisissez-le à nouveau" required>
+          <button type="button" class="eye" data-target="confirmation" aria-label="Afficher le mot de passe"></button>
+        </div>
+        <p id="mismatch" class="field-error" hidden>Les mots de passe ne correspondent pas.</p>
+        <p id="form-error" class="banner" role="alert" hidden></p>
+        <div class="footer">
+          <button id="submit" class="primary" type="submit" disabled>Enregistrer le mot de passe</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="done-state" class="state" hidden>
+      <div class="intro grow">
+        <img class="illustration large" src="/assets/password_changed.svg" alt="">
+        <h1>Mot de passe modifié</h1>
+        <p class="subtitle">C’est tout bon ! Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.</p>
+      </div>
+      <p class="banner">Retournez dans l’app Voxo et touchez « Se connecter ».</p>
+    </section>
+
+    <section id="error-state" class="state" hidden>
+      <div class="intro grow">
+        <img class="illustration large" src="/assets/link_invalid.svg" alt="">
+        <h1 id="error-title"></h1>
+        <p id="error-message" class="subtitle"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

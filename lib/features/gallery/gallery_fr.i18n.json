@@ -66,5 +66,9 @@
   "emptyCell": "vide",
   "actionTitle": "Se déconnecter",
   "actionDetail": "Vos données restent enregistrées",
-  "prompt": "Vous vous en souvenez ?"
+  "prompt": "Vous vous en souvenez ?",
+  "featureTitle": "Uniquement quand vous dictez",
+  "featureText": "Le micro s’active seulement pendant la dictée.",
+  "stepLead": "Ouvrez les ",
+  "stepEmphasis": "Réglages"
 }

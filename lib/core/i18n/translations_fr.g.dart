@@ -474,6 +474,63 @@ class Translations$dictation$fr {
 
 	/// fr: 'Maintenez le bouton pour parler'
 	String get holdHint => 'Maintenez le bouton pour parler';
+
+	/// fr: 'Autorisez le micro'
+	String get permissionTitle => 'Autorisez le micro';
+
+	/// fr: 'Voxo a besoin du micro pour transformer votre voix en appréciations.'
+	String get permissionMessage => 'Voxo a besoin du micro pour transformer votre voix en appréciations.';
+
+	/// fr: 'Uniquement quand vous dictez'
+	String get permissionOnlyTitle => 'Uniquement quand vous dictez';
+
+	/// fr: 'Le micro s’active seulement pendant que vous maintenez le bouton de dictée.'
+	String get permissionOnlyText => 'Le micro s’active seulement pendant que vous maintenez le bouton de dictée.';
+
+	/// fr: 'Vous gardez la main'
+	String get permissionControlTitle => 'Vous gardez la main';
+
+	/// fr: 'Vous relisez et corrigez chaque texte avant de valider.'
+	String get permissionControlText => 'Vous relisez et corrigez chaque texte avant de valider.';
+
+	/// fr: 'Autoriser le micro'
+	String get allowMicrophone => 'Autoriser le micro';
+
+	/// fr: 'Plus tard'
+	String get later => 'Plus tard';
+
+	/// fr: 'Le micro est désactivé'
+	String get microphoneOffTitle => 'Le micro est désactivé';
+
+	/// fr: 'Pour dicter vos appréciations, réactivez-le dans les réglages de votre téléphone.'
+	String get microphoneOffMessage => 'Pour dicter vos appréciations, réactivez-le dans les réglages de votre téléphone.';
+
+	/// fr: 'Ouvrez les '
+	String get stepOpenLead => 'Ouvrez les ';
+
+	/// fr: 'Réglages'
+	String get stepOpenEmphasis => 'Réglages';
+
+	/// fr: 'Touchez '
+	String get stepAppLead => 'Touchez ';
+
+	/// fr: 'Voxo'
+	String get stepAppEmphasis => 'Voxo';
+
+	/// fr: 'Activez '
+	String get stepEnableLead => 'Activez ';
+
+	/// fr: 'Micro et Reconnaissance vocale'
+	String get stepEnableIos => 'Micro et Reconnaissance vocale';
+
+	/// fr: 'Dans Autorisations, activez '
+	String get stepEnableAndroidLead => 'Dans Autorisations, activez ';
+
+	/// fr: 'Micro'
+	String get stepEnableAndroid => 'Micro';
+
+	/// fr: 'Ouvrir les Réglages'
+	String get openSettings => 'Ouvrir les Réglages';
 }
 
 // Path: export
@@ -774,6 +831,18 @@ class Translations$gallery$fr {
 
 	/// fr: 'Vous vous en souvenez ?'
 	String get prompt => 'Vous vous en souvenez ?';
+
+	/// fr: 'Uniquement quand vous dictez'
+	String get featureTitle => 'Uniquement quand vous dictez';
+
+	/// fr: 'Le micro s’active seulement pendant la dictée.'
+	String get featureText => 'Le micro s’active seulement pendant la dictée.';
+
+	/// fr: 'Ouvrez les '
+	String get stepLead => 'Ouvrez les ';
+
+	/// fr: 'Réglages'
+	String get stepEmphasis => 'Réglages';
 }
 
 // Path: rosterImport
@@ -1221,6 +1290,25 @@ extension on Translations {
 			'dictation.hold' => 'Maintenez pour dicter',
 			'dictation.release' => 'Relâchez pour arrêter',
 			'dictation.holdHint' => 'Maintenez le bouton pour parler',
+			'dictation.permissionTitle' => 'Autorisez le micro',
+			'dictation.permissionMessage' => 'Voxo a besoin du micro pour transformer votre voix en appréciations.',
+			'dictation.permissionOnlyTitle' => 'Uniquement quand vous dictez',
+			'dictation.permissionOnlyText' => 'Le micro s’active seulement pendant que vous maintenez le bouton de dictée.',
+			'dictation.permissionControlTitle' => 'Vous gardez la main',
+			'dictation.permissionControlText' => 'Vous relisez et corrigez chaque texte avant de valider.',
+			'dictation.allowMicrophone' => 'Autoriser le micro',
+			'dictation.later' => 'Plus tard',
+			'dictation.microphoneOffTitle' => 'Le micro est désactivé',
+			'dictation.microphoneOffMessage' => 'Pour dicter vos appréciations, réactivez-le dans les réglages de votre téléphone.',
+			'dictation.stepOpenLead' => 'Ouvrez les ',
+			'dictation.stepOpenEmphasis' => 'Réglages',
+			'dictation.stepAppLead' => 'Touchez ',
+			'dictation.stepAppEmphasis' => 'Voxo',
+			'dictation.stepEnableLead' => 'Activez ',
+			'dictation.stepEnableIos' => 'Micro et Reconnaissance vocale',
+			'dictation.stepEnableAndroidLead' => 'Dans Autorisations, activez ',
+			'dictation.stepEnableAndroid' => 'Micro',
+			'dictation.openSettings' => 'Ouvrir les Réglages',
 			'export.title' => 'Exporter',
 			'export.classes' => 'Classe',
 			'export.written' => ({required Object written, required Object total}) => '${written} / ${total} rédigées',
@@ -1312,6 +1400,10 @@ extension on Translations {
 			'gallery.actionTitle' => 'Se déconnecter',
 			'gallery.actionDetail' => 'Vos données restent enregistrées',
 			'gallery.prompt' => 'Vous vous en souvenez ?',
+			'gallery.featureTitle' => 'Uniquement quand vous dictez',
+			'gallery.featureText' => 'Le micro s’active seulement pendant la dictée.',
+			'gallery.stepLead' => 'Ouvrez les ',
+			'gallery.stepEmphasis' => 'Réglages',
 			'rosterImport.title' => 'Importer une liste',
 			'rosterImport.pickFile' => 'Choisir le fichier CSV',
 			'rosterImport.pickFileDetail' => 'Export de la liste de la classe depuis Pronote',

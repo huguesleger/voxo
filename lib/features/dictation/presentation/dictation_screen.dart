@@ -7,8 +7,13 @@ import 'package:voxo/features/dictation/presentation/bloc/dictation_cubit.dart';
 import 'package:voxo/features/dictation/presentation/dictation_request.dart';
 import 'package:voxo/features/dictation/presentation/widgets/dictation_blocked_view.dart';
 import 'package:voxo/features/dictation/presentation/widgets/dictation_controls.dart';
-import 'package:voxo/features/dictation/presentation/widgets/dictation_header.dart';
 import 'package:voxo/features/dictation/presentation/widgets/dictation_live_view.dart';
+import 'package:voxo/features/dictation/presentation/widgets/dictation_microphone_off_actions.dart';
+import 'package:voxo/features/dictation/presentation/widgets/dictation_microphone_off_view.dart';
+import 'package:voxo/features/dictation/presentation/widgets/dictation_permission_actions.dart';
+import 'package:voxo/features/dictation/presentation/widgets/dictation_permission_view.dart';
+import 'package:voxo/features/dictation/presentation/widgets/dictation_session_layout.dart';
+import 'package:voxo/features/dictation/presentation/widgets/dictation_settings_watcher.dart';
 
 class DictationScreen extends StatelessWidget {
   const DictationScreen({required this.request, super.key});
@@ -20,21 +25,24 @@ class DictationScreen extends StatelessWidget {
     builder: (BuildContext context, DictationState state) => VxHeroPage(
       footer: switch (state) {
         final DictationActive active => Some(DictationControls(active: active)),
+        DictationPermissionNeeded() => const Some(DictationPermissionActions()),
+        DictationMicrophoneOff() => const Some(DictationMicrophoneOffActions()),
         DictationStarting() || DictationBlocked() => const None(),
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          DictationHeader(request: request),
-          const SizedBox(height: VxSpacing.large),
-          Expanded(
-            child: switch (state) {
-              DictationStarting() => const VxLoader(onBlue: true),
-              final DictationActive active => DictationLiveView(active: active, limit: request.characterLimit),
-              DictationBlocked(:final AppFailure failure) => DictationBlockedView(failure: failure),
-            },
+      child: DictationSettingsWatcher(
+        child: switch (state) {
+          DictationPermissionNeeded() => const DictationPermissionView(),
+          DictationMicrophoneOff() => const DictationMicrophoneOffView(),
+          DictationStarting() => DictationSessionLayout(request: request, body: const VxLoader(onBlue: true)),
+          final DictationActive active => DictationSessionLayout(
+            request: request,
+            body: DictationLiveView(active: active, limit: request.characterLimit),
           ),
-        ],
+          DictationBlocked(:final AppFailure failure) => DictationSessionLayout(
+            request: request,
+            body: DictationBlockedView(failure: failure),
+          ),
+        },
       ),
     ),
   );

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 
-class ForgotPasswordMessage extends StatelessWidget {
-  const ForgotPasswordMessage({required this.text, super.key});
+class VxHeroMessage extends StatelessWidget {
+  const VxHeroMessage({required this.text, super.key});
 
   final String text;
 

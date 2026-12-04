@@ -8,8 +8,6 @@ import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/auth/presentation/bloc/forgot_password_cubit.dart';
 import 'package:voxo/features/auth/presentation/widgets/forgot_password_actions.dart';
 import 'package:voxo/features/auth/presentation/widgets/forgot_password_form.dart';
-import 'package:voxo/features/auth/presentation/widgets/forgot_password_intro.dart';
-import 'package:voxo/features/auth/presentation/widgets/forgot_password_message.dart';
 import 'package:voxo/features/auth/presentation/widgets/forgot_password_sent_actions.dart';
 import 'package:voxo/features/auth/presentation/widgets/forgot_password_sent_message.dart';
 
@@ -40,15 +38,17 @@ class ForgotPasswordScreen extends StatelessWidget {
             ),
             const SizedBox(height: VxSpacing.medium),
             switch (state) {
-              ForgotPasswordSent(:final String email) => ForgotPasswordIntro(
+              ForgotPasswordSent(:final String email) => VxHeroIntro(
                 illustration: Assets.illustrations.emailSent,
+                illustrationHeight: 210,
                 title: t.auth.resetSentTitle,
                 message: ForgotPasswordSentMessage(email: email),
               ),
-              ForgotPasswordEditing() || ForgotPasswordSending() || ForgotPasswordFailed() => ForgotPasswordIntro(
+              ForgotPasswordEditing() || ForgotPasswordSending() || ForgotPasswordFailed() => VxHeroIntro(
                 illustration: Assets.illustrations.forgotPassword,
+                illustrationHeight: 210,
                 title: t.auth.forgotTitle,
-                message: ForgotPasswordMessage(text: t.auth.forgotSubtitle),
+                message: VxHeroMessage(text: t.auth.forgotSubtitle),
               ),
             },
             const SizedBox(height: VxSpacing.extraLarge),
