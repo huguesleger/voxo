@@ -36,4 +36,5 @@ abstract final class VxIcons {
   static const IconData paste = LucideIcons.clipboardPaste;
   static const IconData copy = LucideIcons.copy;
   static const IconData delete = LucideIcons.trash2;
+  static const IconData close = LucideIcons.x;
 }

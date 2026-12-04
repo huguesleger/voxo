@@ -18,6 +18,9 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIllustrationsGen {
   const $AssetsIllustrationsGen();
 
+  /// File path: assets/illustrations/class_completed.svg
+  SvgGenImage get classCompleted => const SvgGenImage('assets/illustrations/class_completed.svg');
+
   /// File path: assets/illustrations/create_account.svg
   SvgGenImage get createAccount => const SvgGenImage('assets/illustrations/create_account.svg');
 
@@ -37,7 +40,15 @@ class $AssetsIllustrationsGen {
   SvgGenImage get signIn => const SvgGenImage('assets/illustrations/sign_in.svg');
 
   /// List of all assets
-  List<SvgGenImage> get values => [createAccount, emailSent, forgotPassword, microphoneAccess, microphoneOff, signIn];
+  List<SvgGenImage> get values => [
+    classCompleted,
+    createAccount,
+    emailSent,
+    forgotPassword,
+    microphoneAccess,
+    microphoneOff,
+    signIn,
+  ];
 }
 
 class $AssetsLogoGen {

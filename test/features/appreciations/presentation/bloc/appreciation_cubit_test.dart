@@ -6,6 +6,7 @@ import 'package:voxo/features/appreciations/domain/appreciations_repository.dart
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/appreciations/presentation/bloc/appreciation_cubit.dart';
+import 'package:voxo/features/appreciations/presentation/bloc/validation_result.dart';
 import 'package:voxo/features/auth/domain/entities/account.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
@@ -113,7 +114,7 @@ void main() {
 
   test('validates and moves to the next student with her saved text', () async {
     cubit.edit('Excellent trimestre.');
-    await cubit.validateAndNext();
+    expect(await cubit.validateAndNext(), ValidationResult.nextStudent);
     final Appreciation saved = savedLast();
     expect((saved.student, saved.status), (ines.id, AppreciationStatus.done));
     expect(editing().current.id, lea.id);
@@ -123,6 +124,27 @@ void main() {
   test('does not save an untouched empty appreciation', () async {
     await cubit.next();
     verifyNever(() => appreciations.saveAppreciation(any(), any(), any(), any()));
+    expect(editing().current.id, lea.id);
+  });
+
+  test('says the class is completed when the last appreciation to write is validated', () async {
+    cubit.edit('Excellent trimestre.');
+    await cubit.validateAndNext();
+    expect(await cubit.validateAndNext(), ValidationResult.classCompleted);
+  });
+
+  test('stays on the last student when the class was already completed', () async {
+    cubit.edit('Excellent trimestre.');
+    await cubit.validateAndNext();
+    await cubit.validateAndNext();
+    await cubit.previous();
+    await cubit.next();
+    expect(await cubit.validateAndNext(), ValidationResult.lastStudent);
+  });
+
+  test('goes back to the list after the last student when others are left to write', () async {
+    await cubit.next();
+    expect(await cubit.validateAndNext(), ValidationResult.lastStudent);
     expect(editing().current.id, lea.id);
   });
 }

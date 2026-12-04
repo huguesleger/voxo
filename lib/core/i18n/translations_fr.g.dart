@@ -189,6 +189,45 @@ class Translations$appreciations$fr {
 
 	/// fr: 'Passer cet élève pour l’instant'
 	String get skip => 'Passer cet élève pour l’instant';
+
+	/// fr: 'Fermer'
+	String get close => 'Fermer';
+
+	/// fr: 'Classe terminée !'
+	String get completedTitle => 'Classe terminée !';
+
+	/// fr: 'Les '
+	String get completedStart => 'Les ';
+
+	/// fr: '{count} appréciations'
+	String completedCount({required Object count}) => '${count} appréciations';
+
+	/// fr: 'L’'
+	String get completedStartSingle => 'L’';
+
+	/// fr: 'appréciation'
+	String get completedCountSingle => 'appréciation';
+
+	/// fr: ' de la '
+	String get completedOf => ' de la ';
+
+	/// fr: ' sont rédigées. Il ne reste plus qu’à les exporter.'
+	String get completedEnd => ' sont rédigées. Il ne reste plus qu’à les exporter.';
+
+	/// fr: ' est rédigée. Il ne reste plus qu’à l’exporter.'
+	String get completedEndSingle => ' est rédigée. Il ne reste plus qu’à l’exporter.';
+
+	/// fr: 'Appréciations rédigées'
+	String get completedProgress => 'Appréciations rédigées';
+
+	/// fr: '{written} / {total}'
+	String completedRatio({required Object written, required Object total}) => '${written} / ${total}';
+
+	/// fr: 'Exporter la {schoolClass}'
+	String completedExport({required Object schoolClass}) => 'Exporter la ${schoolClass}';
+
+	/// fr: 'Retour à mes classes'
+	String get completedBack => 'Retour à mes classes';
 }
 
 // Path: auth
@@ -1204,6 +1243,19 @@ extension on Translations {
 			'appreciations.copied' => 'Appréciation copiée : collez-la dans l’ENT.',
 			'appreciations.studentPosition' => ({required Object index, required Object total}) => 'Élève ${index} sur ${total}',
 			'appreciations.skip' => 'Passer cet élève pour l’instant',
+			'appreciations.close' => 'Fermer',
+			'appreciations.completedTitle' => 'Classe terminée !',
+			'appreciations.completedStart' => 'Les ',
+			'appreciations.completedCount' => ({required Object count}) => '${count} appréciations',
+			'appreciations.completedStartSingle' => 'L’',
+			'appreciations.completedCountSingle' => 'appréciation',
+			'appreciations.completedOf' => ' de la ',
+			'appreciations.completedEnd' => ' sont rédigées. Il ne reste plus qu’à les exporter.',
+			'appreciations.completedEndSingle' => ' est rédigée. Il ne reste plus qu’à l’exporter.',
+			'appreciations.completedProgress' => 'Appréciations rédigées',
+			'appreciations.completedRatio' => ({required Object written, required Object total}) => '${written} / ${total}',
+			'appreciations.completedExport' => ({required Object schoolClass}) => 'Exporter la ${schoolClass}',
+			'appreciations.completedBack' => 'Retour à mes classes',
 			'auth.signIn' => 'Se connecter',
 			'auth.register' => 'Créer un compte',
 			'auth.name' => 'Nom',

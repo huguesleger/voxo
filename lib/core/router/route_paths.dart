@@ -13,3 +13,4 @@ const String dictationPath = '/dictation';
 const String appreciationPath = '/years/:yearId/classes/:classId/students/:studentId';
 const String exportPath = '/years/:yearId/export';
 const String exportTabPath = '/export';
+const String classCompletedPath = '/class-completed';

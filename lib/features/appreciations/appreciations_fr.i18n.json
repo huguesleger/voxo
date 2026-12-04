@@ -21,5 +21,18 @@
   "copy": "Copier",
   "copied": "Appréciation copiée : collez-la dans l’ENT.",
   "studentPosition": "Élève {index} sur {total}",
-  "skip": "Passer cet élève pour l’instant"
+  "skip": "Passer cet élève pour l’instant",
+  "close": "Fermer",
+  "completedTitle": "Classe terminée !",
+  "completedStart": "Les ",
+  "completedCount": "{count} appréciations",
+  "completedStartSingle": "L’",
+  "completedCountSingle": "appréciation",
+  "completedOf": " de la ",
+  "completedEnd": " sont rédigées. Il ne reste plus qu’à les exporter.",
+  "completedEndSingle": " est rédigée. Il ne reste plus qu’à l’exporter.",
+  "completedProgress": "Appréciations rédigées",
+  "completedRatio": "{written} / {total}",
+  "completedExport": "Exporter la {schoolClass}",
+  "completedBack": "Retour à mes classes"
 }

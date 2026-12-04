@@ -9,6 +9,7 @@ part of 'routes.dart';
 List<RouteBase> get $appRoutes => [
   $mainShellRoute,
   $appreciationPageRoute,
+  $classCompletedPageRoute,
   $signInPageRoute,
   $registerPageRoute,
   $forgotPasswordPageRoute,
@@ -147,6 +148,34 @@ mixin $AppreciationPageRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $classCompletedPageRoute => GoRouteData.$route(
+  path: '/class-completed',
+  hasOverriddenOnExit: false,
+  factory: $ClassCompletedPageRoute._fromState,
+);
+
+mixin $ClassCompletedPageRoute on GoRouteData {
+  static ClassCompletedPageRoute _fromState(GoRouterState state) =>
+      ClassCompletedPageRoute($extra: state.extra as ClassCompletion);
+
+  ClassCompletedPageRoute get _self => this as ClassCompletedPageRoute;
+
+  @override
+  String get location => GoRouteData.$location('/class-completed');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
 }
 
 RouteBase get $signInPageRoute => GoRouteData.$route(

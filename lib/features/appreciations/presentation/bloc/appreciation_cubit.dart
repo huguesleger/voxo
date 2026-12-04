@@ -9,6 +9,7 @@ import 'package:voxo/features/appreciations/domain/appreciations_repository.dart
 import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/appreciations/domain/rules/appreciation_rules.dart';
+import 'package:voxo/features/appreciations/presentation/bloc/validation_result.dart';
 import 'package:voxo/features/auth/domain/entities/account.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
@@ -152,10 +153,26 @@ final class AppreciationCubit extends SafeCubit<AppreciationState> {
 
   Future<void> keepDraft() => _save(AppreciationStatus.draft);
 
-  Future<void> validateAndNext() async {
+  Future<ValidationResult> validateAndNext() async {
+    final bool wasCompleted = _classCompleted();
     await _save(AppreciationStatus.done);
-    _goTo(1);
+    final ValidationResult result = switch (state) {
+      AppreciationEditing() when !wasCompleted && _classCompleted() => ValidationResult.classCompleted,
+      final AppreciationEditing editing => neighbour(
+        editing.students,
+        editing.current.id,
+        1,
+      ).match(() => ValidationResult.lastStudent, (_) => ValidationResult.nextStudent),
+      AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => ValidationResult.lastStudent,
+    };
+    if (result == ValidationResult.nextStudent) _goTo(1);
+    return result;
   }
+
+  bool _classCompleted() => switch (state) {
+    final AppreciationEditing editing => writtenCount(editing.students, editing.saved) == editing.students.length,
+    AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => false,
+  };
 
   Future<void> previous() async {
     await _saveKeepingStatus();
