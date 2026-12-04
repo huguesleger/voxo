@@ -207,4 +207,26 @@ void main() {
     await tester.pumpAndSettle();
     verify(() => students.deleteStudent(teacher, year, classId, lea.id)).called(1);
   });
+
+  testWidgets('shows skeletons of the header, the search and the list while loading', (WidgetTester tester) async {
+    final StudentsCubit cubit = StudentsCubit(
+      teacher: teacher,
+      year: year,
+      schoolClass: classId,
+      years: MockSchoolYearRepository(),
+      classes: classes,
+      students: students,
+      appreciations: MockAppreciationsRepository(),
+      minimalLoading: Duration.zero,
+    );
+    await pumpScreen(
+      tester,
+      BlocProvider<StudentsCubit>.value(
+        value: cubit,
+        child: const StudentsScreen(location: (year: year, schoolClass: classId)),
+      ),
+    );
+    expect(find.byType(VxSkeletonizer), findsNWidgets(3));
+    expect(find.text('Tous · 6'), findsOneWidget);
+  });
 }

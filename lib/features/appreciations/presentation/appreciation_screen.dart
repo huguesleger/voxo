@@ -5,6 +5,7 @@ import 'package:voxo/core/core.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/appreciations/presentation/appreciation_bone_mock.dart';
 import 'package:voxo/features/appreciations/presentation/bloc/appreciation_cubit.dart';
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_content.dart';
 import 'package:voxo/features/appreciations/presentation/widgets/appreciation_footer.dart';
@@ -27,9 +28,17 @@ class AppreciationScreen extends StatelessWidget {
         AppreciationLoading() || AppreciationMissing() || AppreciationFailed() => const None(),
       },
       topBar: Some(AppreciationTopBar(editing: _editing(state))),
-      header: AppreciationHeader(editing: _editing(state)),
+      header: switch (state) {
+        AppreciationLoading() => VxSkeletonizer(
+          onBlue: true,
+          child: AppreciationHeader(editing: Some(appreciationBoneMock)),
+        ),
+        AppreciationEditing() || AppreciationMissing() || AppreciationFailed() => AppreciationHeader(
+          editing: _editing(state),
+        ),
+      },
       child: switch (state) {
-        AppreciationLoading() => const VxLoader(),
+        AppreciationLoading() => VxSkeletonizer(child: AppreciationContent(editing: appreciationBoneMock)),
         AppreciationMissing() => VxMessageView(
           placement: VxMessagePlacement.tab,
           title: Some(t.appreciations.missingTitle),

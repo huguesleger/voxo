@@ -41,6 +41,16 @@ class GalleryFeedbackSection extends StatelessWidget {
           leading: const Some(VxAvatar(initials: 'IB')),
         ),
       ),
+      DecoratedBox(
+        decoration: const BoxDecoration(color: VxColors.blue, borderRadius: VxRadius.card),
+        child: Padding(
+          padding: const EdgeInsets.all(VxSpacing.medium),
+          child: VxSkeletonizer(
+            onBlue: true,
+            child: Text(t.gallery.studentDone, style: VxTextStyles.display),
+          ),
+        ),
+      ),
     ],
   );
 }

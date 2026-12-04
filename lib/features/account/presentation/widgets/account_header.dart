@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/account/presentation/account_bone_mock.dart';
 import 'package:voxo/features/account/presentation/widgets/account_profile.dart';
 import 'package:voxo/features/auth/domain/entities/account.dart';
 import 'package:voxo/features/session/presentation/bloc/session_cubit.dart';
@@ -30,12 +30,11 @@ class AccountHeader extends StatelessWidget {
       Semantics(header: true, child: Text(t.account.title, style: VxTextStyles.display)),
       BlocBuilder<SessionCubit, SessionState>(
         builder: (BuildContext context, SessionState state) => switch (state) {
-          SignedIn(:final Account account) => AccountProfile(
-            initials: account.initials,
-            name: account.name.getOrElse(() => t.account.noName),
-            email: account.email,
+          SignedIn(:final Account account) => AccountProfile(account: account),
+          SessionUnknown() || SignedOut() => const VxSkeletonizer(
+            onBlue: true,
+            child: AccountProfile(account: accountBoneMock),
           ),
-          SessionUnknown() || SignedOut() => const SizedBox.shrink(),
         },
       ),
     ],

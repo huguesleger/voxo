@@ -13,7 +13,6 @@ import 'package:voxo/features/students/presentation/students_bone_mock.dart';
 import 'package:voxo/features/students/presentation/widgets/students_content.dart';
 import 'package:voxo/features/students/presentation/widgets/students_empty_actions.dart';
 import 'package:voxo/features/students/presentation/widgets/students_header.dart';
-import 'package:voxo/features/students/presentation/widgets/students_list.dart';
 import 'package:voxo/features/students/presentation/widgets/students_next_action.dart';
 import 'package:voxo/features/students/presentation/widgets/students_top_bar.dart';
 
@@ -59,15 +58,23 @@ class StudentsScreen extends StatelessWidget {
           },
         ),
       ),
-      header: StudentsHeader(
-        location: location,
-        loaded: switch (state) {
-          final StudentsLoaded loaded => Some(loaded),
-          StudentsDeletingClass(:final StudentsLoaded previous) => Some(previous),
-          StudentsLoading() || StudentsMissing() || StudentsFailed() || StudentsClassDeleted() => const None(),
-        },
-      ),
+      header: switch (state) {
+        StudentsLoading() => VxSkeletonizer(
+          onBlue: true,
+          child: StudentsHeader(location: location, loaded: Some(studentsLoadedBoneMock)),
+        ),
+        final StudentsLoaded loaded => StudentsHeader(location: location, loaded: Some(loaded)),
+        StudentsDeletingClass(:final StudentsLoaded previous) => StudentsHeader(
+          location: location,
+          loaded: Some(previous),
+        ),
+        StudentsMissing() || StudentsFailed() || StudentsClassDeleted() => StudentsHeader(
+          location: location,
+          loaded: const None(),
+        ),
+      },
       overlap: switch (state) {
+        StudentsLoading() => Some(VxSkeletonizer(child: VxSearchField(hint: t.students.search, floating: true))),
         final StudentsLoaded loaded when presentStudents(loaded.students).isNotEmpty => Some(
           VxSearchField(
             hint: t.students.search,
@@ -76,7 +83,6 @@ class StudentsScreen extends StatelessWidget {
           ),
         ),
         StudentsLoaded() ||
-        StudentsLoading() ||
         StudentsMissing() ||
         StudentsFailed() ||
         StudentsDeletingClass() ||
@@ -84,7 +90,7 @@ class StudentsScreen extends StatelessWidget {
       },
       child: switch (state) {
         StudentsLoading() => VxSkeletonizer(
-          child: StudentsList(location: location, students: studentsBoneMock, appreciations: const {}),
+          child: StudentsContent(loaded: studentsLoadedBoneMock, location: location),
         ),
         StudentsMissing() => VxMessageView(
           placement: VxMessagePlacement.tab,

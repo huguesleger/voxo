@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core_ui/core_ui.dart';
+import 'package:voxo/features/auth/domain/entities/account.dart';
 
 class AccountProfile extends StatelessWidget {
-  const AccountProfile({required this.initials, required this.name, required this.email, super.key});
+  const AccountProfile({required this.account, super.key});
 
-  final String initials;
-  final String name;
-  final String email;
+  final Account account;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -15,11 +16,11 @@ class AccountProfile extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(shape: BoxShape.circle, color: VxColors.mint.withValues(alpha: 0.4)),
-        child: VxAvatar(initials: initials, size: VxSpacing.avatarProfile, onBlue: true),
+        child: VxAvatar(initials: account.initials, size: VxSpacing.avatarProfile, onBlue: true),
       ),
       const SizedBox(height: VxSpacing.medium),
       Text(
-        name,
+        account.name.getOrElse(() => t.account.noName),
         textAlign: TextAlign.center,
         style: VxTextStyles.title.copyWith(color: VxColors.onBlue),
       ),
@@ -31,7 +32,7 @@ class AccountProfile extends StatelessWidget {
           const SizedBox(width: VxSpacing.small),
           Flexible(
             child: Text(
-              email,
+              account.email,
               style: VxTextStyles.body.copyWith(color: VxColors.onBlueMuted),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

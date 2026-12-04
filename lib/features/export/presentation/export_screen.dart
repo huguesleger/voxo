@@ -6,6 +6,7 @@ import 'package:voxo/core/i18n/translations.g.dart';
 import 'package:voxo/core/presentation/widgets/failure_view.dart';
 import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/export/presentation/bloc/export_cubit.dart';
+import 'package:voxo/features/export/presentation/export_bone_mock.dart';
 import 'package:voxo/features/export/presentation/widgets/export_actions.dart';
 import 'package:voxo/features/export/presentation/widgets/export_content.dart';
 import 'package:voxo/features/export/presentation/widgets/export_header.dart';
@@ -24,7 +25,7 @@ class ExportScreen extends StatelessWidget {
       topBar: Navigator.of(context).canPop() ? const Some(ExportTopBar()) : const None(),
       header: const ExportHeader(),
       child: switch (state) {
-        ExportLoading() => const VxLoader(),
+        ExportLoading() => VxSkeletonizer(child: ExportContent(ready: exportBoneMock)),
         ExportEmpty() => VxMessageView(
           placement: VxMessagePlacement.tab,
           icon: const Some(VxIcons.file),

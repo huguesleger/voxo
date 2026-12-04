@@ -10,7 +10,6 @@ import 'package:voxo/features/classes/presentation/bloc/classes_cubit.dart';
 import 'package:voxo/features/classes/presentation/classes_bone_mock.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_content.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_header.dart';
-import 'package:voxo/features/classes/presentation/widgets/classes_list.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_new_class_button.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_no_year_view.dart';
 import 'package:voxo/features/classes/presentation/widgets/classes_resume_card.dart';
@@ -26,20 +25,22 @@ class ClassesScreen extends StatelessWidget {
         ClassesLoaded() => Some(ClassesNewClassButton(label: t.classes.newClass)),
         ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
       },
-      header: ClassesHeader(
-        overview: switch (state) {
-          ClassesLoaded(:final overview) => Some(overview),
-          ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
-        },
-      ),
+      header: ClassesHeader(state: state),
       overlap: switch (state) {
         ClassesLoaded(:final overview) => resumePoint(
           overview,
         ).map((ResumePoint point) => ClassesResumeCard(year: overview.year.id, point: point)),
-        ClassesLoading() || ClassesWithoutYear() || ClassesFailed() => const None(),
+        ClassesLoading() => Some(
+          VxSkeletonizer(
+            child: ClassesResumeCard(year: classesBoneMock.year.id, point: classesResumeBoneMock),
+          ),
+        ),
+        ClassesWithoutYear() || ClassesFailed() => const None(),
       },
       child: switch (state) {
-        ClassesLoading() => VxSkeletonizer(child: ClassesList(overview: classesBoneMock)),
+        ClassesLoading() => VxSkeletonizer(
+          child: ClassesContent(overview: classesBoneMock, writeFailure: const None()),
+        ),
         ClassesWithoutYear() => const ClassesNoYearView(),
         ClassesLoaded(:final overview, :final writeFailure) => ClassesContent(
           overview: overview,

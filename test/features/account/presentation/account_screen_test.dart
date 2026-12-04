@@ -5,6 +5,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
 import 'package:voxo/core/domain/app_version.dart';
+import 'package:voxo/core_ui/core_ui.dart';
 import 'package:voxo/features/account/domain/teacher_data_repository.dart';
 import 'package:voxo/features/account/presentation/account_screen.dart';
 import 'package:voxo/features/account/presentation/bloc/account_cubit.dart';
@@ -22,13 +23,15 @@ void main() {
   late MockAuthRepository repository;
   late MockTeacherDataRepository teacherData;
 
-  Future<void> pumpAccount(WidgetTester tester) async {
+  Future<void> pumpAccount(WidgetTester tester, {Stream<Option<Account>>? sessions}) async {
     repository = MockAuthRepository();
     teacherData = MockTeacherDataRepository();
     when(() => repository.watchSession()).thenAnswer(
-      (_) => Stream<Option<Account>>.value(
-        const Some(Account(id: AccountId('claire'), email: 'claire@example.test', name: Some('Claire Dupont'))),
-      ),
+      (_) =>
+          sessions ??
+          Stream<Option<Account>>.value(
+            const Some(Account(id: AccountId('claire'), email: 'claire@example.test', name: Some('Claire Dupont'))),
+          ),
     );
     final SessionCubit session = SessionCubit(authRepository: repository);
     addTearDown(session.close);
@@ -61,6 +64,13 @@ void main() {
     expect(find.text('Supprimer mon compte'), findsOneWidget);
     expect(find.text('Vos données restent enregistrées'), findsOneWidget);
     expect(find.text('Voxo · version 1.0.0'), findsOneWidget);
+  });
+
+  testWidgets('shows a skeleton of the profile while the session is unknown', (WidgetTester tester) async {
+    await pumpAccount(tester, sessions: const Stream<Option<Account>>.empty());
+    expect(find.byType(VxSkeletonizer), findsOneWidget);
+    expect(find.text('Claire Dupont'), findsNothing);
+    expect(find.text('Se déconnecter'), findsOneWidget);
   });
 
   testWidgets('asks the password before deleting the account', (WidgetTester tester) async {

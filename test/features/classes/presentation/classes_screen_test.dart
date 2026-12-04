@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:voxo/core_ui/core_ui.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:voxo/core/core.dart';
@@ -132,5 +133,28 @@ void main() {
     expect(find.text('Vide'), findsOneWidget);
     expect(find.text('Aucun élève'), findsOneWidget);
     expect(find.text('Importer la liste'), findsOneWidget);
+  });
+
+  testWidgets('shows skeletons of the header, the resume card and the classes while loading', (
+    WidgetTester tester,
+  ) async {
+    final MockSchoolYearRepository years = MockSchoolYearRepository();
+    final MockClassesRepository classes = MockClassesRepository();
+    final ClassesCubit cubit = ClassesCubit(
+      teacher: teacher,
+      overview: WatchYearOverview(
+        years: years,
+        classes: classes,
+        students: MockStudentsRepository(),
+        appreciations: MockAppreciationsRepository(),
+      ),
+      years: years,
+      classes: classes,
+      minimalLoading: Duration.zero,
+    );
+    await pumpScreen(tester, BlocProvider<ClassesCubit>.value(value: cubit, child: const ClassesScreen()));
+    expect(find.text('Mes classes'), findsOneWidget);
+    expect(find.byType(VxSkeletonizer), findsNWidgets(4));
+    expect(find.text('Reprendre là où vous en étiez'), findsOneWidget);
   });
 }

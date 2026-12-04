@@ -40,7 +40,7 @@
   - Forms: `VxTextField`, `VxSearchField`, `VxFormCard` (white floating card whose fields get a light background) around a form
   - The design system is shown in the debug gallery (`GalleryPageRoute`, long press on the logo of the welcome screen in debug): a new component gets an example there
   - Loading:
-    - A list read from Firestore shows its real view filled with a bone mock inside `VxSkeletonizer`. The bone mock is a top-level value in `<feature>_bone_mock.dart`, in the presentation layer, never in the state
+    - A list read from Firestore shows its real view filled with a bone mock inside `VxSkeletonizer`. The bone mock is a top-level value in `<feature>_bone_mock.dart`, in the presentation layer, never in the state. A screen read from Firestore (classes, class, student sheet, export) shows its whole real layout as a skeleton while loading: the header on the blue band inside `VxSkeletonizer(onBlue: true)` (the static title stays real), the overlap card and the content inside `VxSkeletonizer`
     - Any other wait (sending a form, signing out) shows `VxLoader`
     - So that the skeleton or the loader does not flash, the cubit waits `VxSkeletonizer.minDuration` before showing the first data of a stream, and wraps a `TaskEither` shown with a loader in `withMinimalDelay(VxLoader.minDuration)`. A silent write while the data stays on screen never waits. The duration is injected (`Duration? minimalLoading`) and the tests pass `Duration.zero`
   - The empty state of a light screen with an illustration (no class, no student) is a `VxEmptyState` (illustration, title, message, optional centred action)

@@ -9,6 +9,7 @@ import 'package:voxo/features/appreciations/domain/entities/appreciation.dart';
 import 'package:voxo/features/appreciations/domain/entities/appreciation_status.dart';
 import 'package:voxo/features/appreciations/presentation/appreciation_screen.dart';
 import 'package:voxo/features/appreciations/presentation/bloc/appreciation_cubit.dart';
+import 'package:voxo/features/appreciations/presentation/widgets/appreciation_content.dart';
 import 'package:voxo/features/auth/domain/entities/account.dart';
 import 'package:voxo/features/classes/domain/classes_repository.dart';
 import 'package:voxo/features/classes/domain/entities/school_class.dart';
@@ -135,5 +136,24 @@ void main() {
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
     verify(() => students.updateStudent(teacher, year, classId, ines.id, any())).called(1);
+  });
+
+  testWidgets('shows skeletons of the student and the appreciation while loading', (WidgetTester tester) async {
+    final AppreciationCubit cubit = AppreciationCubit(
+      teacher: teacher,
+      year: year,
+      schoolClass: classId,
+      student: ines.id,
+      years: MockSchoolYearRepository(),
+      classes: MockClassesRepository(),
+      students: MockStudentsRepository(),
+      appreciations: MockAppreciationsRepository(),
+      minimalLoading: Duration.zero,
+    );
+    await pumpScreen(tester, BlocProvider<AppreciationCubit>.value(value: cubit, child: const AppreciationScreen()));
+    expect(find.byType(VxSkeletonizer), findsNWidgets(2));
+    expect(find.byType(AppreciationContent), findsOneWidget);
+    expect(find.text('Dicter l’appréciation'), findsOneWidget);
+    expect(find.text('Redicter'), findsNothing);
   });
 }
